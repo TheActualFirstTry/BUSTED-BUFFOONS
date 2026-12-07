@@ -9,7 +9,9 @@ Install [Amulet](https://github.com/frostice482/amulet) and [Spectrallib](https:
 
 [UNIK's Mod](https://github.com/70UNIK/UNIKs-mod)
 
-[Mayhem](https://codeberg.org/BalatroMayhem/Mayhem)
+[Mayhem](https://codeberg.org/BalatroMayhem/MayhemLegacy)
+
+[CardSleeves](https://github.com/larswijn/CardSleeves)
 
 ## WARNING: This mod contains flashing lights and visual effects that may trigger seizures in people with photosensitive epilepsy or other light sensitivities. Viewer discretion is advised.
 
