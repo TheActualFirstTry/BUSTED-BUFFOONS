@@ -91,7 +91,7 @@ SMODS.Joker{
     config = {
         extra = { vm = 2
         },
-        immutable = { odds = 25, timer = 0, interval = .1, superodds = 5 }
+        immutable = { odds = 25, timer = 0, interval = .1, superodds = 5 }, extra_slots_used = -1e100
     },
     loc_vars = function(self, info_queue, card)
       local gaiarare, gaiaodds = SMODS.get_probability_vars(card, 1, card.ability.immutable.odds, 'busterb_gaiarare')
@@ -99,6 +99,13 @@ SMODS.Joker{
           " ",
           GaiaYap[math.random(#GaiaYap)], gaiarare, gaiaodds,
           colours = {SMODS.Gradients["busterb_technopotentgradient"], SMODS.Gradients["busterb_epileptic"]}} }
+    end,
+    add_to_deck = function(self, card, from_debuff)
+      card:add_sticker("busterb_omega",true)
+      if not card.ability.busterb_omega then
+        card.ability.busterb_omega = true
+        card:set_omega(true)
+      end
     end,
   update = function(self, card, dt)
     if G.GAME.busterb_gaia == true then
@@ -148,7 +155,8 @@ SMODS.Joker{
         end
     end
 end,
-    use = function(self, card, area, copier)
+--[[
+use = function(self, card, area, copier)
       if G.GAME.busterb_gaia == true then
                 local c = SMODS.add_card({ key = "c_busterb_admin" })
                 play_sound('busterb_vineboom',1,1.2)
@@ -193,7 +201,11 @@ end,
         can_use = function(self, card)
         return true
         end,
+--]]
 calculate = function(self, card, context)
+  if context.gaiaconsole then
+        BustB.busterb_begin_test()
+  end
 -- Joker
     if context.gaiajoker then
       gjoker()

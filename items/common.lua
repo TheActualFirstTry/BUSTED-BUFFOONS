@@ -334,14 +334,14 @@ demicolon_compat = true,
     end,
     calculate = function(self, card, context)
         local nyan = pseudorandom_element(G.hand.cards, 'busterb_nyancat')
-        local card = nyan
         if context.end_of_round and context.main_eval or context.forcetrigger then
+            if not nyan then SMODS.add_card{set = "Playing Card", edition = "e_holo"} else 
             G.E_MANAGER:add_event(Event({
             trigger = 'after',
             delay = 0.4,
             func = function()
                 play_sound('tarot1')
-                card:juice_up(0.3, 0.5)
+                nyan:juice_up(0.3, 0.5)
                 return true
             end
         }))
@@ -393,6 +393,7 @@ demicolon_compat = true,
         }))
         delay(0.5)
         end
+    end
     end,
 }
 SMODS.Joker {
@@ -607,6 +608,15 @@ demicolon_compat = true,
         return { vars = { number_format(ghostrare), number_format(ghostodds) } }
     end,
     calculate = function(self, card, context)
+        if context.forcetrigger then
+            G.E_MANAGER:add_event(Event({
+                func = function()
+                    SMODS.add_card{set="Spectral",soulable=true}
+                    play_sound("tarot1")
+                    return true
+                end
+            }))
+        end
             local five = false
             if context.joker_main then
         for k, v in ipairs(context.scoring_hand) do

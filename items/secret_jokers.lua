@@ -162,6 +162,7 @@ SMODS.Joker{
 to_big = to_big or function(x) return x end
 
 SMODS.Joker{
+    slib_credits = {art = {"Camostar34"}, code = {"Camostar34"}},
     display = {name = "Samson", colour = G.C.GOLD},
     key = "samsonoc",
     atlas = "secjkr",
@@ -413,8 +414,8 @@ SMODS.Joker{
 end
 }
 SMODS.Joker{
-    display = {name = "Ruby", colour = Spectrallib.emult},
-    key = "ruby",
+    display = {name = "Crimbo", colour = SMODS.Gradients["busterb_crimbograd"]},
+    key = "crimbo",
     atlas = "secjkr",
     rarity = "busterb_Eldritch",
     pools = { ["all_bb_joker"] = true},
@@ -426,14 +427,60 @@ SMODS.Joker{
     blueprint_compat = false,
     demicolon_compat = true,
     eternal_compat = true,
-    attributes = { "eldritch", "bustj", "all_bb", "consumeables", "generation"},
+    attributes = { "eldritch", "bustj", "all_bb", "boss_blind", "passive"},
     config = { extra = {}, immutable = { number = 5 } },
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = { key = 'e_negative_consumable', set = 'Edition', config = { extra = 1 } }
         return { vars = { card.ability.immutable.number } }
     end,
+    add_to_deck = function(self,card,from_debuff)
+        Spectrallib.add_bonus_effect(card, BustB.poll_busted_eff("busterb_busted_effects") )
+    end,
     calculate = function (self, card, context)
-                if ((context.using_consumeable and not (context.consumeable.edition or {}).negative) and not context.blueprint) or context.forcetrigger then
+    if (context.end_of_round and (context.main_eval and (context.beat_boss or context.boss_mythical_beaten))) or context.forcetrigger then
+                        Spectrallib.add_bonus_effect(card, BustB.poll_busted_eff("busterb_busted_effects") )
+                          G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_bang")
+                           return true
+                       end
+                    }))
+                    delay(0.4)
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_note")
+                            play_sound("busterb_gonerlaugh")
+                            G.ROOM.jiggle = G.ROOM.jiggle + 100
+                           return true
+                       end
+                    }))
+            G.E_MANAGER:add_event(Event({
+						trigger = 'before',
+						delay = 0.5 + math.random() * 0.4,
+						func = function()
+							attention_text({
+								text = localize("k_busterb_upgrade"),
+								scale = 7.5,
+                                hold = 4,
+                                backdrop_colour = HEX("3f3f3f"),
+								colour = G.C.GRANDIOSE,
+								align = 'cm',
+								major = card,
+								offset = {x = 0, y = 0}
+							})
+							play_sound('busterb_mus',1, 0.5)
+							card:juice_up(1, 0.2)
+							G.ROOM.jiggle = G.ROOM.jiggle + 35
+							return true
+                        end
+						}))
+    end
+
+--[[                if ((context.using_consumeable and not (context.consumeable.edition or {}).negative) and not context.blueprint) or context.forcetrigger then
                     for i = 1, card.ability.immutable.number do
                     local pool = {}
                     for _,v in ipairs(G.P_CENTER_POOLS.Consumeables) do
@@ -443,6 +490,7 @@ SMODS.Joker{
                     if random_key then SMODS.add_card{key = random_key, edition = "e_negative"} end
         end
     end
+--]]
 end
 }
 
@@ -637,7 +685,7 @@ SMODS.Joker{
     loc_vars = function(self, info_queue, card)
         local tribvalue = 0
             if G.deck then
-               for _, c in ipairs(G.deck.cards) do
+               for _, c in ipairs(G.playing_cards or {}) do
                     if c:is_face() then tribvalue = tribvalue + 1 end
             end else tribvalue = 0
         end
@@ -655,14 +703,16 @@ SMODS.Joker{
         -- Perkeo's Spirit
         if context.ending_shop and not context.blueprint then
             SMODS.add_card{key="j_perkeo",edition="e_negative"}
+            SMODS.calculate_effect({message = localize("k_busterb_added"), colour = G.C.GREEN},card)
         end
         -- Triboulet's Wits
         if context.individual and context.cardarea == G.play and context.other_card:is_face() then
             local tribvalue = 0
-                for _, c in ipairs(G.deck.cards) do
+                for _, c in ipairs(G.playing_cards or {}) do
                     if c:is_face() then tribvalue = tribvalue + 1 end
             end
             if tribvalue > 0 then
+            SMODS.calculate_effect({message = tostring(tribvalue).." "..localize("k_busterb_triboulet").." = ^"..tostring(tribvalue).." Mult", colour = G.C.BLUE},card)
             return {
                 emult = tribvalue
             }
@@ -671,10 +721,11 @@ SMODS.Joker{
         -- Canio's Madness
         if context.individual and context.cardarea == 'unscored' then
             local tribvalue = 0
-                for _, c in ipairs(G.deck.cards) do
+                for _, c in ipairs(G.playing_cards or {}) do
                     if c:is_face() then tribvalue = tribvalue + 1 end
         end
         if tribvalue > 0 then
+        SMODS.calculate_effect({message = "$X"..tostring(tribvalue), colour = G.C.UI.TEXT_INACTIVE},card)
         ease_x_dollars(tribvalue)
         end
         end
@@ -686,9 +737,8 @@ SMODS.Joker{
                 SMODS.change_play_limit(card.ability.extra.select_mod)
         		SMODS.change_discard_limit(card.ability.extra.select_mod)
                 return {
-                    message = "+" .. card.ability.extra.select_mod,
-                    colour = SMODS.Gradients["busterb_SecretG"],
-                    delay = 0.2
+                    message = "+" .. card.ability.extra.select_mod .." ".. localize("k_busterb_csl"),
+                    colour = G.C.FILTER,
                 }
             else
                 card.ability.immutable.discards_remaining = card.ability.immutable.discards_remaining - 1
@@ -700,6 +750,7 @@ SMODS.Joker{
             G.E_MANAGER:add_event(Event({
                     func = function()
                         G.GAME.blind.chips = G.GAME.blind.chips * card.ability.immutable.reduce
+                        SMODS.calculate_effect({message = localize("k_busterb_chicot"), colour = G.C.RED},card)
                         G.hand_text_area.blind_chips:juice_up()
                         play_sound('tarot1')
                         return true
@@ -710,8 +761,8 @@ end
 }
 
 SMODS.Joker{
-    display = {name = "Triangle", colour = HEX("BC1006")},
-    key = "notmario",
+    display = {name = "SMG9000", colour = SMODS.Gradients["busterb_virusgrad"]},
+    key = "smg",
     atlas = "secjkr",
     rarity = "busterb_Eldritch",
     pools = { ["all_bb_joker"] = true},
@@ -723,43 +774,140 @@ SMODS.Joker{
     blueprint_compat = false,
     demicolon_compat = true,
     eternal_compat = true,
-    attributes = { "eldritch", "bustj", "all_bb", "mod_chance", "emult", "scaling", "passive"},
-    config = { extra = { emult = 1, vmod = 1 }, immutable = { vmod = 1 } },
+    attributes = { "eldritch", "bustj", "all_bb", "chance", "echips", "editions", "passive"},
+    config = { val = 1, immutable = { odds = 2 } },
     loc_vars = function(self, info_queue, card)
-        return { vars = { number_format(card.ability.extra.vmod), colours = { HEX("BC1006") }  } }
+    info_queue[#info_queue + 1] = G.P_CENTERS.e_busterb_virus
+    local count = 0
+        if G.I and G.I.CARD then
+            for _, c in ipairs(G.I.CARD) do
+                if c.area and c.edition and c.edition.key == "e_busterb_virus" then
+                    count = count + 1
+                end
+            end
+        end
+        local infect, not_infect = SMODS.get_probability_vars(card, 1, card.ability.immutable.odds, 'busterb_infection', nil, true)
+        return { vars = { card.ability.val, count * card.ability.val, infect, not_infect }  }
     end,
     calculate = function (self, card, context)
-        if context.scaling_card and context.scalar > 0 then
-            local new_scale = context.scalar
-            card.ability.extra.vmod = card.ability.extra.vmod + new_scale
-        return{ message = "+".. card.ability.extra.vmod, colour = HEX("BC1006"), card = card }
-    end
-    if (context.end_of_round and context.main_eval) or context.forcetrigger then
-        for i, joker in ipairs(G.jokers.cards) do
-            if joker.config.center.key ~= "j_busterb_notmario" then
-                Spectrallib.manipulate(joker, { value = card.ability.extra.vmod, type = "+" })
-                SMODS.calculate_effect({message = "+" ..card.ability.extra.vmod, colour = HEX("BC1006"), card = joker})
+            if context.modify_scoring_hand and not context.blueprint then
+                if context.other_card.edition and context.other_card.edition.key == "e_busterb_virus" then
+                    return {
+                        add_to_hand = true,
+                    }
+                end
+            end
+        if context.press_play then
+            for k,v in ipairs(G.hand.cards) do
+                if not v.edition then
+                    if SMODS.pseudorandom_probability(card, 'busterb_infection', 1, card.ability.immutable.odds, 'busterb_infection', true) then
+                        G.E_MANAGER:add_event(Event({
+                        func = function()
+                        v:set_edition("e_busterb_virus",nil,true)
+                        SMODS.calculate_effect({message = localize("busterb_virus"), colour = G.C.BBBLACK, text_colour = G.C.VIRUS},v)
+                        return true
+                        end,
+                        }))
+                    end
             end
         end
     end
---[[
-        if context.mod_probability and not context.blueprint then
-            return {
-                numerator = context.denominator / 2
-            }
+            if context.end_of_round and context.main_eval then
+            for k,v in ipairs(G.jokers.cards) do
+                if not v.edition then
+                    if SMODS.pseudorandom_probability(card, 'busterb_infection', 1, card.ability.immutable.odds, 'busterb_infection', true) then
+                        G.E_MANAGER:add_event(Event({
+                        func = function()
+                        v:set_edition("e_busterb_virus",nil,true)
+                        SMODS.calculate_effect({message = localize("busterb_virus"), colour = G.C.BBBLACK, text_colour = G.C.VIRUS, card = v})
+                        return true
+                        end,
+                        }))
+                    end
+            end
         end
-        if context.pseudorandom_result and context.result then
-        SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
-                ref_value = "emult",
-                scalar_table = {val = context.numerator},
-                scalar_value = "val"
-            })
+    end
+        		if
+			context.other_joker
+			and context.other_joker.edition
+			and context.other_joker.edition.key == "e_busterb_virus"
+			and card ~= context.other_joker
+		then
+			if not Talisman.config_file.disable_anims then
+				G.E_MANAGER:add_event(Event({
+					func = function()
+						context.other_joker:juice_up(0.5, 0.5)
+						return true
+					end,
+				}))
+			end
+            local count = 0
+            for _, c in ipairs(G.I.CARD) do
+                if c.area and c.edition and c.edition.key == "e_busterb_virus" then
+                    count = count + 1
+                end
+            end
+            if count > 0 then
+                return {
+                    echips = lenient_bignum(count * card.ability.val), card = context.other_card
+                }
+            end
+		end
+		if context.individual and context.cardarea == G.play then
+			if context.other_card.edition and context.other_card.edition.key == "e_busterb_virus" then
+            local count = 0
+            for _, c in ipairs(G.I.CARD) do
+                if c.area and c.edition and c.edition.key == "e_busterb_virus" then
+                    count = count + 1
+                end
+            end
+            if count > 0 then
+                return {
+                    echips = lenient_bignum(count * card.ability.val), card = card
+                }
+            end
+		end
+    end
+		if
+			context.individual
+			and context.cardarea == G.hand
+			and context.other_card.edition
+			and context.other_card.edition.key == "e_busterb_virus"
+			and not context.end_of_round
+		then
+			if context.other_card.debuff then
+				return {
+					message = localize("k_debuffed"),
+					colour = G.C.RED,
+					card = card,
+				}
+			else
+            local count = 0
+            for _, c in ipairs(G.I.CARD) do
+                if c.area and c.edition and c.edition.key == "e_busterb_virus" then
+                    count = count + 1
+                end
+            end
+            if count > 0 then
+                return {
+                    echips = lenient_bignum(count * card.ability.val), card = card
+                }
+            end
         end
-        if context.joker_main then
-            return { emult = card.ability.extra.emult}
-        end
-]]
+	end
+		if context.forcetrigger then
+		local count = 0
+            for _, c in ipairs(G.I.CARD) do
+                if c.area and c.edition and c.edition.key == "e_busterb_virus" then
+                    count = count + 1
+                end
+            end
+            if count > 0 then
+                return {
+                    echips = lenient_bignum(count * card.ability.val), card = card
+                }
+            end
+		end
     end
 }
 
@@ -967,9 +1115,10 @@ SMODS.Joker{
 
 }
 
+
 SMODS.Joker{
-    display = { name = "Jade", colour = SMODS.Gradients["busterb_technopotentgradient"]},
-    key = "jade",
+    display = { name = "Kori Singularis", colour = SMODS.Gradients["busterb_bigbang"]},
+    key = "kori",
     atlas = "secjkr",
     rarity = "busterb_Eldritch",
     pools = { ["all_bb_joker"] = true},
@@ -981,79 +1130,254 @@ SMODS.Joker{
     blueprint_compat = true,
     demicolon_compat = true,
     eternal_compat = false,
-    attributes = { "eldritch", "bustj", "all_bb",  },
-    config = { minimum = 100, maximum = 100000000, immutable = { supermin = 5, supermax = 25 } },
+    attributes = { "eldritch", "bustj", "all_bb", "planet", "asc_power", "echips", "emult", "hand_type", "hand_level", "space", "tarot", "spectral" },
+    config = { extra = { pkr = 1, pkrup = 0.1 }, immutable = { switch = "nebular" } },
   loc_vars = function(self, info_queue, card)
-    return {vars = { }}
-  end,
+                        local main_end = nil
+        if card.area and (card.area == G.jokers) then
+            local booltrue = card.ability.immutable.switch == "nebular"
+            main_end = {
+                {
+                    n = G.UIT.C,
+                    config = { align = "bm", minh = 0.4 },
+                    nodes = {
+                        {
+                            n = G.UIT.C,
+                            config = { ref_table = card, align = "m", colour = booltrue and G.C.SECONDARY_SET.Planet or G.C.GOLD, r = 0.05, padding = 0.06 },
+                            nodes = {
+                                { n = G.UIT.T, config = { text = ' ' .. localize(booltrue and 'k_busterb_kori_n' or 'k_busterb_kori_s') .. ' ', colour = booltrue and G.C.WHITE or G.C.WHITE, scale = 0.32 * 0.9 } },
+                            }
+                        }
+                    }
+                }
+            }
+        end
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_busterb_interloper
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_busterb_splendor
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_busterb_eden
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_busterb_supernova
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_black_hole
+        return { main_end = main_end, vars = { card.ability.extra.pkr,card.ability.extra.pkrup } }
+    end,
+    use = function(self, card, area, copier)
+        if card.ability.immutable.switch == "nebular" then
+            card.ability.immutable.switch = "solar"
+        SMODS.add_card{key="c_busterb_interloper",edition = "e_negative"}
+        SMODS.add_card{key="c_busterb_eden",edition = "e_negative"}
+        elseif card.ability.immutable.switch == "solar" then
+            card.ability.immutable.switch = "nebular"
+        SMODS.add_card{key="c_busterb_splendor",edition = "e_negative"}
+        SMODS.add_card{key="c_busterb_supernova",edition = "e_negative"}
+        end
+    end,
+    can_use = function(self, card)
+        return true
+	end,
   calculate = function(self, card, context)
-    if context.setting_blind or context.forcetrigger then
-        if SMODS.pseudorandom_probability(card, 'busterb_jaderare', 1, math.random(card.ability.immutable.supermin,card.ability.immutable.supermax), 'busterb_jaderare', true) then
-                        Spectrallib.add_bonus_effect(card, BustB.poll_busted_eff("busterb_busted_effects") )
-                          G.E_MANAGER:add_event(Event({
-                        trigger = 'after',
-                        delay = 0.2,
-                           func = function()
-                            play_sound("busterb_bang")
-                           return true
-                       end
-                    }))
-                    delay(0.4)
-                    G.E_MANAGER:add_event(Event({
-                        trigger = 'after',
-                        delay = 0.2,
-                           func = function()
-                            play_sound("busterb_note")
-                            play_sound("busterb_gonerlaugh")
-                            G.ROOM.jiggle = G.ROOM.jiggle + 100
-                           return true
-                       end
-                    }))
-            G.E_MANAGER:add_event(Event({
-						trigger = 'before',
-						delay = 0.5 + math.random() * 0.4,
-						func = function()
-							attention_text({
-								text = localize("k_busterb_upgrade"),
-								scale = 7.5,
-                                hold = 4,
-                                backdrop_colour = HEX("3f3f3f"),
-								colour = G.C.GRANDIOSE,
-								align = 'cm',
-								major = card,
-								offset = {x = 0, y = 0}
-							})
-							play_sound('busterb_mus',1, 0.5)
-							card:juice_up(1, 0.2)
-							G.ROOM.jiggle = G.ROOM.jiggle + 35
-							return true
-                        end
-						}))
-    else
-        Spectrallib.add_bonus_effect(card, BustB.poll_BB_effect_jade("busterb_jade") )
-                        G.E_MANAGER:add_event(Event({
-						trigger = 'before',
-						delay = 0.5 + math.random() * 0.4,
-						func = function()
-							attention_text({
-								text = localize("k_upgrade_ex"),
-								scale = 5,
-                                hold = 1.5,
-                                backdrop_colour = HEX("3f3f3f"),
-								colour = SMODS.Gradients["busterb_technopotentgradient"],
-								align = 'cm',
-								major = card,
-								offset = {x = 0, y = 0}
-							})
-							play_sound('busterb_mus',1, 0.5)
-							card:juice_up(1, 0.2)
-							G.ROOM.jiggle = G.ROOM.jiggle + 35
-							return true
-                        end
-						}))   
-                    end
+    if context.using_consumeable and context.consumeable.config.center.key == "c_black_hole" then
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "pkr",
+                scalar_value = "pkrup",
+                scaling_message = {
+                message = "+"..(card.ability.extra.pkr+card.ability.extra.pkrup),
+                colour = G.C.BBBLACK,
+                text_colour = SMODS.Gradients["busterb_bigbang"]
+            }})
     end
-end  
+    if context.individual and context.cardarea == G.play then
+        if SMODS.has_enhancement(context.other_card, "m_busterb_solar") and context.other_card:get_seal() == "busterb_sun" then
+            if (G.GAME.hands[context.scoring_name].AscensionPower + G.GAME.asc_power_hand) > 1 then
+            return { echips = ((G.GAME.hands[context.scoring_name].AscensionPower + G.GAME.asc_power_hand)) }
+            end
+        end
+        if SMODS.has_enhancement(context.other_card, "m_busterb_nebular") and context.other_card:get_seal() == "busterb_galaxy" then
+            if G.GAME.hands[context.scoring_name].level > 1 then
+            return { emult = ((G.GAME.hands[context.scoring_name].level)) }
+            end
+        end
+    end
+if to_big(card.ability.extra.pkr) > 1 then
+    if context.forcetrigger then
+                    update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
+            { handname = most_played, chips = '...', mult = '...', level = '' })
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.2,
+            func = function()
+                play_sound('tarot1')
+                G.TAROT_INTERRUPT_PULSE = true
+                return true
+            end
+        }))
+        delay(1.3)
+        update_hand_text({ delay = 0 }, { chips = '^^'})
+        ease_colour(G.C.UI_CHIPS, SMODS.Gradients["busterb_bigbang"])
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.9,
+            func = function()
+            attention_text({
+                text = "^^"..card.ability.extra.pkr,
+                scale = 1.2, 
+                hold = 1,
+                cover = G.HUD:get_UIE_by_ID('hand_chips').parent,
+                cover_colour = G.C.BBBLACK,
+                colour = SMODS.Gradients["busterb_bigbang"],
+                align = 'cm',
+                offset = { x = 0, y = 0.02}
+              })
+                play_sound('slib_eechips')
+                return true
+            end
+        }))
+        delay(1.3)
+        update_hand_text({ delay = 0 }, { mult = '^^'})
+        ease_colour(G.C.UI_MULT, SMODS.Gradients["busterb_bigbang"])
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.9,
+            func = function()
+            attention_text({
+                text = "^^"..card.ability.extra.pkr,
+                scale = 1.2, 
+                hold = 1,
+                cover = G.HUD:get_UIE_by_ID('hand_mult').parent,
+                cover_colour = G.C.BBBLACK,
+                colour = SMODS.Gradients["busterb_bigbang"],
+                align = 'cm',
+                offset = { x = 0, y = 0.02}
+              })
+                play_sound('slib_eemult')
+                G.TAROT_INTERRUPT_PULSE = nil
+                return true
+            end
+        }))
+        delay(1.3)
+                        SMODS.upgrade_poker_hands{
+                        from = card,
+                        parameters = { "chips", "mult"},
+                        level_up = false,
+                        instant = true,
+                        StatusText = "^^"..card.ability.extra.pkr,
+                        func = function (base, hand, param)
+                            return to_big(base):arrow(2, card.ability.extra.pkr)
+                        end
+                    }
+
+            G.E_MANAGER:add_event(Event({
+              trigger = "after",
+              blockable = false,
+              blocking = false,
+              delay = 1.2,
+              func = function()
+                ease_colour(G.C.UI_CHIPS, G.C.BLUE, 1)
+                ease_colour(G.C.UI_MULT, G.C.RED, 1)
+                return true
+              end,
+            }))
+            update_hand_text({ sound = 'button', volume = 0.7, pitch = 1.1, delay = 0 },
+        { mult = 0, chips = 0, handname = '', level = '' })
+
+    end
+if context.press_play then
+    local has_nebular = false
+    local has_solar = false
+    for _, card in ipairs(G.hand.highlighted) do
+        if SMODS.has_enhancement(card, "m_busterb_nebular") and card:get_seal() == "busterb_galaxy" then
+            has_nebular = true
+        elseif SMODS.has_enhancement(card, "m_busterb_solar") and card:get_seal() == "busterb_sun" then
+            has_solar = true
+        end
+        if has_nebular and has_solar then
+            break
+        end
+    end
+
+    if has_nebular and has_solar then
+            update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
+            { handname = most_played, chips = '...', mult = '...', level = '' })
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.2,
+            func = function()
+                play_sound('tarot1')
+                G.TAROT_INTERRUPT_PULSE = true
+                return true
+            end
+        }))
+        delay(1.3)
+        update_hand_text({ delay = 0 }, { chips = '^^'})
+        ease_colour(G.C.UI_CHIPS, SMODS.Gradients["busterb_bigbang"])
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.9,
+            func = function()
+            attention_text({
+                text = "^^"..card.ability.extra.pkr,
+                scale = 1.2, 
+                hold = 1,
+                cover = G.HUD:get_UIE_by_ID('hand_chips').parent,
+                cover_colour = G.C.BBBLACK,
+                colour = SMODS.Gradients["busterb_bigbang"],
+                align = 'cm',
+                offset = { x = 0, y = 0.02}
+              })
+                play_sound('slib_eechips')
+                return true
+            end
+        }))
+        delay(1.3)
+        update_hand_text({ delay = 0 }, { mult = '^^'})
+        ease_colour(G.C.UI_MULT, SMODS.Gradients["busterb_bigbang"])
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.9,
+            func = function()
+            attention_text({
+                text = "^^"..card.ability.extra.pkr,
+                scale = 1.2, 
+                hold = 1,
+                cover = G.HUD:get_UIE_by_ID('hand_mult').parent,
+                cover_colour = G.C.BBBLACK,
+                colour = SMODS.Gradients["busterb_bigbang"],
+                align = 'cm',
+                offset = { x = 0, y = 0.02}
+              })
+                play_sound('slib_eemult')
+                G.TAROT_INTERRUPT_PULSE = nil
+                return true
+            end
+        }))
+        delay(1.3)
+                        SMODS.upgrade_poker_hands{
+                        from = card,
+                        parameters = { "chips", "mult"},
+                        level_up = false,
+                        instant = true,
+                        StatusText = "^^"..card.ability.extra.pkr,
+                        func = function (base, hand, param)
+                            return to_big(base):arrow(2, card.ability.extra.pkr)
+                        end
+                    }
+
+            G.E_MANAGER:add_event(Event({
+              trigger = "after",
+              blockable = false,
+              blocking = false,
+              delay = 1.2,
+              func = function()
+                ease_colour(G.C.UI_CHIPS, G.C.BLUE, 1)
+                ease_colour(G.C.UI_MULT, G.C.RED, 1)
+                return true
+              end,
+            }))
+            update_hand_text({ sound = 'button', volume = 0.7, pitch = 1.1, delay = 0 },
+        { mult = 0, chips = 0, handname = '', level = '' })
+        end
+    end
+end
+end
 }
 
 SMODS.Joker{
@@ -1068,7 +1392,8 @@ SMODS.Joker{
     discovered = true,
     unlocked = true,
     blueprint_compat = false,
-    eternal_compat = false,
+    demicolon_compat = true,
+    eternal_compat = true,
     attributes = { "eldritch", "bustj", "all_bb", "passive", "asc", "xasc", "scaling"},
     config = { extra = { asc = 1, x_asc = 1, stack = 2, stack_mod = 1, stack_re = 1 }, immutable = { final_stack = 1 } },
   loc_vars = function(self, info_queue, card)
@@ -1088,44 +1413,72 @@ SMODS.Joker{
                 add_to_hand = true
             }
         end
-        if context.individual and context.cardarea == G.play then
-            card.ability.extra.stack = card.ability.extra.stack * 2
-            local total_asc = (card.ability.extra.stack * card.ability.extra.x_asc)
-            if context.other_card == context.scoring_hand[#context.scoring_hand] then
-                local ret = {}
-                local c = context.other_card
-                G.E_MANAGER:add_event(Event({
-						trigger = 'before',
-						delay = 0.5 + math.random() * 0.4,
-						func = function()
-							attention_text({
-								text = "[ ]",
-								scale = 5,
-                                hold = 1.5,
-                                backdrop_colour = G.C.BLACK,
-								colour = SMODS.Gradients["busterb_GoldenFreddyGradient"],
-								align = 'cm',
-								major = c,
-								offset = {x = 0, y = 0}
-							})
-							play_sound('busterb_gigapunch',1, 0.5)
-							c:juice_up(1, 0.2)
-							G.ROOM.jiggle = G.ROOM.jiggle + 35
-							return true
-                        end
-						}))   
-                        ret.x_asc = total_asc
-                        return ret     
-            end
-            return {
+        if context.before and not context.blueprint then
+    local last_card = context.scoring_hand[#context.scoring_hand]
+    for _, played_card in ipairs(context.scoring_hand) do
+        card.ability.extra.stack = card.ability.extra.stack * 2
+        local total_asc = card.ability.extra.stack * card.ability.extra.x_asc
+        if played_card == last_card then
+            G.E_MANAGER:add_event(Event({
+                trigger = 'before',
+                delay = 0.5 + math.random() * 0.4,
+                func = function()
+                    attention_text({
+                        text = "[ ]",
+                        scale = 5,
+                        hold = 1.5,
+                        backdrop_colour = G.C.BLACK,
+                        colour = SMODS.Gradients["busterb_GoldenFreddyGradient"],
+                        align = 'cm',
+                        major = played_card,
+                        offset = { x = 0, y = 0 }
+                    })
+                    play_sound('busterb_gigapunch', 1, 0.5)
+                    played_card:juice_up(1, 0.2)
+                    G.ROOM.jiggle = G.ROOM.jiggle + 35
+                    return true
+                end
+            }))
+--            SMODS.calculate_effect({ x_asc = total_asc, card = played_card })
+        else
+            SMODS.calculate_effect({
                 asc = card.ability.extra.asc,
-                message = "Accumulating X" .. total_asc .. " Asc Power",
+                message = "X" .. total_asc .. " Asc",
                 colour = G.C.BLACK,
-                text_colour = SMODS.Gradients["busterb_GoldenFreddyGradient"],
-                card = card
-            }
+                text_colour = SMODS.Gradients["busterb_GoldenFreddyGradient"]
+            }, played_card)
+        end
     end
-            if context.after then
+end
+
+
+if context.joker_main then
+        local total_asc = card.ability.extra.stack * card.ability.extra.x_asc
+                 G.E_MANAGER:add_event(Event({
+                    trigger = 'after',
+                    delay = 0.2,
+                       func = function()
+                play_sound("busterb_bang", 1, 0.9)
+                attention_text({
+                       text = "X"..tostring(total_asc).. " Asc",
+                       scale = 2,
+                       hold = 2,
+                       backdrop_colour = G.C.BBBLACK,
+                       colour = SMODS.Gradients["busterb_GoldenFreddyGradient"],
+                       align = 'cm',
+                       major = card,
+                       offset = {x = 0, y = G.CARD_H}
+                })
+                card:juice_up(0.3,0.5)
+                G.ROOM.jiggle = G.ROOM.jiggle + 35
+                       return true
+                   end
+                }))
+            SMODS.calculate_effect ({ asc = ((G.play and G.play.cards and #G.play.cards) or card.ability.extra.asc), remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR },card)
+            return { x_asc = total_asc, remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR, card = card }
+end
+
+if context.after then
             card.ability.extra.stack = card.ability.extra.stack_re
             return {
                 message = "Reset",
@@ -1152,3 +1505,37 @@ SMODS.Joker{
 end
   
 }
+
+--Unused Calcs
+--[[        if context.scaling_card and context.scalar > 0 then
+            local new_scale = context.scalar
+            card.ability.extra.vmod = card.ability.extra.vmod + new_scale
+        return{ message = "+".. card.ability.extra.vmod, colour = HEX("BC1006"), card = card }
+    end
+    if (context.end_of_round and context.main_eval) or context.forcetrigger then
+        for i, joker in ipairs(G.jokers.cards) do
+            if joker.config.center.key ~= "j_busterb_notmario" then
+                Spectrallib.manipulate(joker, { value = card.ability.extra.vmod, type = "+" })
+                SMODS.calculate_effect({message = "+" ..card.ability.extra.vmod, colour = HEX("BC1006"), card = joker})
+            end
+        end
+    end
+--]]
+--[[
+        if context.mod_probability and not context.blueprint then
+            return {
+                numerator = context.denominator / 2
+            }
+        end
+        if context.pseudorandom_result and context.result then
+        SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "emult",
+                scalar_table = {val = context.numerator},
+                scalar_value = "val"
+            })
+        end
+        if context.joker_main then
+            return { emult = card.ability.extra.emult}
+        end
+]]

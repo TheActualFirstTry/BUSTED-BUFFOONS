@@ -108,7 +108,9 @@ SMODS.Voucher {
         create_shop_card_ui(c, "Joker", G.shop_jokers)
         card:set_cost()
         else
-        local c = SMODS.create_card { set = "Joker", rarity = "busterb_Eldritch", edition = 'e_negative', stickers = {'busterb_omega'}, force_stickers = true }
+        local pool = G.P_JOKER_RARITY_POOLS["busterb_Eldritch"]
+        local chosen = pseudorandom_element(pool, pseudoseed("eldritch_spawn"))
+        local c = SMODS.create_card { set = "Joker", key = chosen.key, edition = 'e_negative', stickers = {'busterb_omega'}, force_stickers = true }
         G.shop_jokers:emplace(c)
         create_shop_card_ui(c, "Joker", G.shop_jokers)
         card:set_cost()
@@ -124,7 +126,9 @@ SMODS.Voucher {
         create_shop_card_ui(c, "Joker", G.shop_jokers)
         card:set_cost()
         else
-        local c = SMODS.create_card { set = "Joker", rarity = "busterb_Eldritch", edition = 'e_negative', stickers = {'busterb_omega'}, force_stickers = true }
+        local pool = G.P_JOKER_RARITY_POOLS["busterb_Eldritch"]
+        local chosen = pseudorandom_element(pool, pseudoseed("eldritch_spawn"))
+        local c = SMODS.create_card { set = "Joker", key = chosen.key, edition = 'e_negative', stickers = {'busterb_omega'}, force_stickers = true }
         G.shop_jokers:emplace(c)
         create_shop_card_ui(c, "Joker", G.shop_jokers)
         card:set_cost()
@@ -454,7 +458,7 @@ SMODS.Voucher {
 SMODS.Voucher {
     key = "treasure_hunter",
     atlas = "vouch",
-    pos = { x = 1, y = 2 },
+    pos = { x = 0, y = 2 },
     requires = { "v_busterb_endurance" },
     config = { extra = { shop_size = 5 }, immutable = { chance = 1, odds = 50 } },
     loc_vars = function(self, info_queue, card)
@@ -507,7 +511,7 @@ end,
 SMODS.Voucher {
     key = "thief",
     atlas = "vouch",
-    pos = { x = 1, y = 3 },
+    pos = { x = 0, y = 3 },
     requires = { "v_busterb_treasure_hunter" },
     config = { extra = { shop_size = 5 }, immutable = { odds = 5 } },
     loc_vars = function(self, info_queue, card)

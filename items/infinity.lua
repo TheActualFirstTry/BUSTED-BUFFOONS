@@ -21,12 +21,11 @@ loc_vars = function(self, info_queue, card)
 		return { vars = { " ", colours = { SMODS.Gradients["busterb_Secret"], SMODS.Gradients["busterb_epileptic"] } } }
 	end,
 can_use = function(self, card)
-    return #G.jokers.cards < G.jokers.config.card_limit
+    return true
   end,
 
   use = function(self, card, area, copier)
     busterb_use_consumable_animation(card, nil, function()
-      if #G.jokers.cards < G.jokers.config.card_limit then
         G.SETTINGS.paused = true
 
         local selectable_jokers = {}
@@ -65,7 +64,6 @@ can_use = function(self, card)
             }
           ),
         }
-      end
     end)
   end
 }
@@ -273,22 +271,20 @@ SMODS.Consumable {
     extra = 2
     },
 can_use = function(self, card)
-    return G.consumeables and #G.consumeables.cards < G.consumeables.config.card_limit
+    return true
     end,
 loc_vars = function(self, info_queue, card)
-		return { vars = { card.ability.extra, colours = {HEX('E36956')} } }
+		return { vars = { math.min(25, card.ability.extra), colours = {HEX('E36956')} } }
 	end,
   use = function(self, card, area, copier)
-    for i = 1, math.min(self.config.extra, G.consumeables.config.card_limit - #G.consumeables.cards) do
+    for i = 1, math.min(self.config.extra, 25) do
             G.E_MANAGER:add_event(Event({
                 trigger = 'after',
                 delay = 0.4,
                 func = function()
-                    if G.consumeables.config.card_limit > #G.consumeables.cards then
                         play_sound('timpani')
                         SMODS.add_card({ set = 'Infinity' })
                         card:juice_up(0.3, 0.5)
-                    end
                     return true
                 end
             }))

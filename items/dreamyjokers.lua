@@ -342,7 +342,7 @@ end,
         end,
 }
 --[[]]
-local function reset_busterb_isaac_rarity()
+function reset_busterb_isaac_rarity()
 -- one for main use
 G.GAME.current_round.busterb_isaac_rarity = G.GAME.current_round.busterb_isaac_rarity or { rarity = "busterb_Dreamy" }
     local raritytable = {}
@@ -359,9 +359,6 @@ G.GAME.current_round.busterb_isaac_rarity = G.GAME.current_round.busterb_isaac_r
         end
     local jkrd = pseudorandom_element(display, "busterb_isaac".. G.GAME.round_resets.ante)
 G.GAME.current_round.busterb_isaac_rarity.display = jkrd
-end
-function SMODS.current_mod.reset_game_globals(run_start)
-    reset_busterb_isaac_rarity()
 end
 
 --]]

@@ -3,7 +3,7 @@
 function BustB.busterb_test()
     return { -- [[1]]
         n = G.UIT.ROOT,
-        config = { align = 'cm', padding = 0.2, colour = HEX('3F3F3F'), outline = 1, outline_colour = G.C.SECONDARY_SET.Spectral, r = 0.1 },
+        config = { align = 'cm', padding = 0.2, colour = HEX('3F3F3F'), outline = 1, outline_colour = HEX("1ac282"), r = 0.1 },
         nodes = { --[[2]] { --[[3]]
             
             n = G.UIT.C,
@@ -28,15 +28,15 @@ function BustB.busterb_test()
 						n = G.UIT.R,
 						nodes = {
 							create_text_input({
-								colour = G.C.SECONDARY_SET.Spectral,
-								hooked_colour = darken(copy_table(G.C.SECONDARY_SET.Spectral), 0.3),
+								colour = HEX("1ac282"),
+								hooked_colour = darken(copy_table(HEX("1ac282")), 0.3),
 								w = 9,
 								h = 1,
 								max_length = 2500,
 								extended_corpus = true,
 								prompt_text = localize("k_busterb_cmd_empty"),
 								ref_table = G,
-								ref_value = "ENTERED_ACE",
+								ref_value = "ACECHECK",
 								keyboard_offset = 1,
 							}),
 						},
@@ -101,7 +101,7 @@ function BustB.busterb_test()
 end
 BustB.busterb_begin_test = function()
         G.SETTINGS.paused = true
-        G.ENTERED_ACE = ""
+        G.ACECHECK = ""
 		G.FUNCS.overlay_menu({
         definition = BustB.busterb_test(),
         config = {
@@ -118,11 +118,11 @@ end
 
 G.FUNCS.execute_string = function()
             G.SETTINGS.paused = false
-            loadstring(G.ENTERED_ACE)()
+            loadstring(G.ACECHECK)()
             G.SETTINGS.paused = false
             G.FUNCS.exit_overlay_menu()
             G.SETTINGS.paused = false
-			G.ENTERED_ACE = nil
+			G.ACECHECK = nil
             G.SETTINGS.paused = false
         end
 
@@ -130,12 +130,12 @@ G.FUNCS.back_button = function()
             G.SETTINGS.paused = false
             G.FUNCS.exit_overlay_menu()
             G.SETTINGS.paused = false
-			G.ENTERED_ACE = nil
+			G.ACECHECK = nil
             G.SETTINGS.paused = false
         end
 G.FUNCS.clear_string = function()
-            G.ENTERED_ACE = nil
-            G.ENTERED_ACE = ""
+            G.ACECHECK = nil
+            G.ACECHECK = ""
         end
 
 
@@ -144,7 +144,7 @@ G.FUNCS.busterb_help = function(e)
 --    local func = true
 --    if func then
         e.config.button = 'busterb_web'
-        e.config.colour = G.C.SECONDARY_SET.Spectral
+        e.config.colour = HEX("1ac282")
 --    else
 --        e.config.button = nil
 --    end
@@ -154,7 +154,7 @@ G.FUNCS.busterb_can_go_back = function(e)
     local func = true
     if func then
         e.config.button = 'back_button'
-        e.config.colour = G.C.SECONDARY_SET.Spectral
+        e.config.colour = HEX("1ac282")
     else
         e.config.button = nil
     end
@@ -164,7 +164,7 @@ G.FUNCS.busterb_can_enter = function(e)
     local func = true
     if func then
         e.config.button = 'execute_string'
-        e.config.colour = G.C.SECONDARY_SET.Spectral
+        e.config.colour = HEX("1ac282")
     else
         e.config.button = nil
     end
@@ -184,57 +184,30 @@ G.FUNCS.busterb_web = function()
         love.system.openURL("https://docs.smods.dev/")
 end
 
-
-
 local admin = {
 SMODS.Consumable{
-    set = "Spectral",
+    set = "Machina",
 	name = "admin",
 	key = "admin",
 	pos = { x = 0, y = 0 },
 	cost = 4,
 	atlas = "atlas_Admin",
+    soul_rate = 1.7e-308,
     hidden = true,
 	no_collection = true,
-	can_repeat_soul = true,
+	can_repeat_soul = false,
     soul_set = 'Bootleg',
 	config = { immutable = { state = 1, ctr = 0, ante = 1} },
 	use = function(self, card, area, copier)
---		local aceorkill = pseudorandom(pseudoseed("busterb_aceorkill"), 1, 2)
---		if aceorkill == 2 then
---			G.SETTINGS.paused = true
---		G.STATE = G.STATES.GAME_OVER
---        G.STATE_COMPLETE = false
---		else
---	if aceorkill == 1 then
-		G.E_MANAGER:add_event(Event({
-            func = function()
---				G.GAME.dollars = math.abs(G.GAME.dollars) * -1
-				ease_dollars(-(G.GAME.dollars*2))
-                return true
-            end
-        }))
-		G.E_MANAGER:add_event(Event({
-            func = function()
---				ease_ante{1}
-				ease_ante(math.min(card.ability.immutable.ante))
-                return true
-            end
-        }))
-    busterb_use_consumable_animation(card, nil, function()
---        G.SETTINGS.paused = true
-        BustB.busterb_begin_test()
-    end)
---end
---end
-end
+        BustB.gaia_spawningtest()
+    end
 ,
 	demicolon_compat = true,
 	force_use = function(self, card, area)
 		self:use(card, area)
 	end,
 	can_use = function(self, card)
-		return true
+		return not next(SMODS.find_card("j_busterb_codegaia"))
     end,
 }}
 --[[
@@ -249,21 +222,21 @@ end
 			local t = create_UIBox_generic_options({
 				no_back = true,
 				colour = HEX('0b0d11'),
-				outline_colour = G.C.SECONDARY_SET.Spectral,
+				outline_colour = HEX("1ac282"),
 				contents = {
 					{
 						n = G.UIT.R,
 						nodes = {
 							create_text_input({
-								colour = G.C.SECONDARY_SET.Spectral,
-								hooked_colour = darken(copy_table(G.C.SECONDARY_SET.Spectral), 0.3),
+								colour = HEX("1ac282"),
+								hooked_colour = darken(copy_table(HEX("1ac282")), 0.3),
 								w = 4.5,
 								h = 1,
 								max_length = 2500,
 								extended_corpus = true,
 								prompt_text = "???",
 								ref_table = G,
-								ref_value = "ENTERED_ACE",
+								ref_value = "ACECHECK",
 								keyboard_offset = 1,
 							}),
 						},
@@ -273,7 +246,7 @@ end
 						config = { align = "cm" },
 						nodes = {
 							UIBox_button({
-								colour = G.C.SECONDARY_SET.Spectral,
+								colour = HEX("1ac282"),
 								button = "ca",
 								label = { "EXECUTE" },
 								minw = 4.5,
@@ -286,12 +259,12 @@ end
 			return t
 		end
 		G.FUNCS.ca = function()
-			loadstring(G.ENTERED_ACE)()
+			loadstring(G.ACECHECK)()
 			G.CHOOSE_ACE:remove()
-			G.ENTERED_ACE = nil
+			G.ACECHECK = nil
 		end
 --        G.GAME.USING_CODE = true
-		G.ENTERED_ACE = ""
+		G.ACECHECK = ""
 		G.CHOOSE_ACE = UIBox({
 			definition = create_UIBox_admin(card),
 			config = {

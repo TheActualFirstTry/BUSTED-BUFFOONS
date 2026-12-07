@@ -109,20 +109,20 @@ G.FUNCS.busterb_select_joker = function(e)
           G.OVERLAY_MENU:remove()
           G.OVERLAY_MENU = nil
         end
-
-        SMODS.add_card {
+        
+        local c = SMODS.add_card {
           key = c1.config.center_key,
           area = e.config.data[1],
           edition = e.config.data[2] or nil
         }
-
+        SMODS.calculate_context({ mugen_spawn = true, sttgl = e.config.data[3], card = c })
         return true
       end
     }))
   end
 end
 
-function busterb_create_select_card_ui(card, area, edition)
+function busterb_create_select_card_ui(card, area, edition, bool)
   local t2 = {
     n = G.UIT.ROOT,
     config = {
@@ -136,7 +136,7 @@ function busterb_create_select_card_ui(card, area, edition)
       minh = 0.3,
       one_press = true,
       button = 'busterb_select_joker',
-      data = { area, edition },
+      data = { area, edition, bool },
       hover = true
     },
     nodes = {

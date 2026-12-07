@@ -37,6 +37,8 @@ SMODS.Atlas {
 }
 
 SMODS.Shader({ key = 'atomic', path = 'atomic.fs' })
+SMODS.Shader({ key = 'nuclear', path = 'nuclear.fs' })
+SMODS.Shader({ key = 'virus', path = 'virus.fs' })
 
 SMODS.Atlas({
 	key = 'atlas_Admin',
@@ -140,12 +142,58 @@ SMODS.Sound{
     path = "e_gilded.ogg"
 }
 
+SMODS.Sound{
+    key = "weird",
+    path = "snd_ominous.wav"
+}
+
 
 SMODS.Gradient{
     key = "technopotentgradient",
     colours = {
         HEX("1ac282"),
         HEX("97f1cf")
+    },
+    cycle = 1,
+    interpolation = 'trig',
+}
+
+SMODS.Gradient{
+    key = "crimbograd",
+    colours = {
+        HEX("a10000"),
+        HEX("00ffff")
+    },
+    cycle = 1,
+    interpolation = 'trig',
+}
+
+
+SMODS.Gradient{
+    key = "tgdark",
+    colours = {
+        HEX("FF16A36D"),
+        HEX("FF83D2B4")
+    },
+    cycle = 1,
+    interpolation = 'trig',
+}
+
+SMODS.Gradient{
+    key = "mach",
+    colours = {
+        HEX("23327f"),
+        HEX("664aaa")
+    },
+    cycle = 1,
+    interpolation = 'trig',
+}
+
+SMODS.Gradient{
+    key = "mach2",
+    colours = {
+        HEX("664aaa"),
+        HEX("23327f")
     },
     cycle = 1,
     interpolation = 'trig',
@@ -319,6 +367,16 @@ SMODS.Gradient{
     cycle = 1,
     interpolation = 'trig',
 }
+
+SMODS.Gradient{
+    key = "virusgrad",
+    colours = {
+        HEX('4358cc'),
+        HEX('9e62ad'),
+    },
+    cycle = 1,
+    interpolation = 'trig',
+}
 ----------------Other Colours------------------
 loc_colour("inactive")
 G.ARGS.LOC_COLOURS.busterb_epileptic = SMODS.Gradients["busterb_epileptic"]
@@ -338,8 +396,12 @@ G.ARGS.LOC_COLOURS.busterb_hedra = SMODS.Gradients["busterb_hedera"]
 G.ARGS.LOC_COLOURS.busterb_bigbang = SMODS.Gradients["busterb_bigbang"]
 G.ARGS.LOC_COLOURS.busterb_unstable = SMODS.Gradients["busterb_unstable"]
 G.ARGS.LOC_COLOURS.busterb_secrets = SMODS.Gradients["busterb_SecretG"]
-G.ARGS.LOC_COLOURS.busterb_technopotent = SMODS.Gradients["busterb_technopotent"]
+G.ARGS.LOC_COLOURS.busterb_technopotent = SMODS.Gradients["busterb_technopotentgradient"]
 G.ARGS.LOC_COLOURS.busterb_grahkon = SMODS.Gradients["busterb_grahkongradient"]
+G.ARGS.LOC_COLOURS.busterb_crimbograd = SMODS.Gradients["busterb_crimbograd"]
+G.ARGS.LOC_COLOURS.busterb_virusgrad = SMODS.Gradients["busterb_virusgrad"]
+G.ARGS.LOC_COLOURS.busterb_bloodred = HEX("FF1818")
+G.C.BLOODRED = HEX("FF1818")
 G.C.BBBLACK = HEX('3F3F3F')
 G.C.INFINITY = HEX('E36956')
 G.C.PIZZA = HEX('bc1006')
@@ -351,7 +413,9 @@ G.C.BALATRO = SMODS.Gradients["busterb_balatro"]
 G.C.EPILEPSY = SMODS.Gradients["busterb_epileptic"]
 G.C.GRAHKON = SMODS.Gradients["busterb_grahkongradient"]
 G.C.BBSECRET = SMODS.Gradients["busterb_SecretG"]
-G.C.TECHNO = SMODS.Gradients["busterb_technopotent"]
+G.C.TECHNO = SMODS.Gradients["busterb_technopotentgradient"]
+G.C.CRIMBO = SMODS.Gradients["busterb_crimbograd"]
+G.C.VIRUS = SMODS.Gradients["busterb_virusgrad"]
 -- Jokers Pool
 
 SMODS.ObjectType{
@@ -427,6 +491,25 @@ SMODS.ConsumableType{
     shop_rate = 0.05,
     select_card = 'consumeables'
 }
+
+SMODS.UndiscoveredSprite {
+    key = "Machina",
+    atlas = "atlas_undiscovered_boot",
+    pos = {
+        x = 0,
+        y = 0
+    },
+}
+SMODS.ConsumableType{
+    key = "Machina",
+    default = "c_busterb_admin",
+    cards = {},
+    collection_rows = { 4, 4 },
+    primary_colour = SMODS.Gradients["busterb_mach"],
+    secondary_colour = SMODS.Gradients["busterb_mach2"],
+    shop_rate = 0.05,
+}
+
 SMODS.Atlas({
     key = "atlas_undiscovered_boot",
     path = "UndiscoveredBootleg.png",
@@ -435,6 +518,7 @@ SMODS.Atlas({
 	frames = 2,
 	fps = 2
 })
+
 SMODS.UndiscoveredSprite {
     key = "Bootleg",
     atlas = "atlas_undiscovered_boot",
@@ -541,7 +625,7 @@ SMODS.ObjectType{
 
 local start_dissolveref = Card.start_dissolve
 function Card:start_dissolve(...)
-    if ((not self.ability.busterb_omega) or self.ability.bypass_omega or self.bypass_selfdestruct or self.children.price ) and self.config.center.key ~= "j_busterb_codegaia" then
+    if ((not self.ability.busterb_omega) or self.ability.bypass_omega or self.bypass_selfdestruct or self.children.price ) and (self.config.center.key ~= "j_busterb_codegaia" or self.config.center.key ~= "j_busterb_gaia_true") then
         return start_dissolveref(self, ...)
     end
 end
@@ -906,6 +990,9 @@ if next(SMODS.find_mod("mayhem")) then assert(SMODS.load_file("items/crossmodshi
 
 -- Cryptid
 --if next(SMODS.find_mod("Cryptid")) then return nil else assert(SMODS.load_file("items/uiforace.lua"))() end
+
+-- CardSleeves
+if next(SMODS.find_mod("CardSleeves")) then assert(SMODS.load_file("items/crossmodshit/silencedenhancement.lua"))() assert(SMODS.load_file("items/crossmodshit/sleeves.lua"))() end
 
 -- Entropy
 --[[

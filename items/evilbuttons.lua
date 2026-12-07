@@ -125,21 +125,32 @@ local function single_action_button(label, scale, minw, minh, colour, button)
 end
 
 local function gaia_buttons()
+    --[[
+        local buttons = {
+        { label = localize("k_busterb_gbutton1"), button = 'gaiajoker' },
+        { label = localize("k_busterb_gbutton2"), button = 'gaiaconsumable' },
+        { label = localize("k_busterb_gbutton3"), button = 'gaiabooster' },
+        { label = localize("k_busterb_gbutton4"), button = 'gaiavoucher' },
+        { label = localize("k_busterb_gbutton5"), button = 'gaiaability' },
+        { label = localize("k_busterb_gbutton6"), button = 'gaiaconsole' },
+    }
+    ]]
     local buttons = {
         { label = "Joker", button = 'gaiajoker' },
         { label = "Consumable", button = 'gaiaconsumable' },
         { label = "Booster", button = 'gaiabooster' },
         { label = "Voucher", button = 'gaiavoucher' },
         { label = "Ability", button = 'gaiaability' },
+        { label = "Console", button = 'gaiaconsole' },
     }
     local nodes = {}
     for i = 1, #buttons do
         local button = buttons[i]
         nodes[i] = {
             n = G.UIT.R,
-            config = { minw = 1, minh = 0.5, padding = 0.01, align = 'cl', colour = G.C.CLEAR, button = button.button, r = 0.1 },
+            config = { minw = 1, minh = 0.05, padding = 0.01, align = 'cl', colour = G.C.CLEAR, button = button.button, r = 0.1 },
             nodes = {
-                UIBox_button { label = { button.label }, scale = 0.4, minw = 2, minh = 0.5, colour = HEX('3f3f3f'), text_colour = HEX('1ac282'), r = 0.1, button = button.button }
+                UIBox_button { label = { button.label }, scale = 0.3, minw = 1.8, minh = 0.35, colour = HEX('3f3f3f'), text_colour = HEX('1ac282'), r = 0.1, button = button.button }
             }
         }
     end
@@ -165,7 +176,7 @@ function Card:highlight(is_highlighted)
             config = {
                 parent = self,
                 align = 'cm',
-                offset = { x = -2.25 , y = 0 },
+                offset = { x = -2 , y = 0 },
                 colour = G.C.CLEAR
             }
         })
@@ -230,4 +241,7 @@ end
 
 function G.FUNCS.gaiaability()
     SMODS.calculate_context({gaiaability = true})
+end
+function G.FUNCS.gaiaconsole()
+    SMODS.calculate_context({gaiaconsole = true})
 end

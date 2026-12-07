@@ -9,7 +9,7 @@ local function g_loc_vars(_, _, _, eff_table)
 end
 
 local function hyper_loc_vars(_, _, _, eff_table)
-    return { vars = { eff_table.config.arrow, eff_table.config.num }}
+    return { vars = { eff_table.config.arrow, eff_table.config.num, "{", "}" }}
 end
 
 local function im_loc_vars(_, _, _, eff_table)
@@ -60,8 +60,59 @@ end
                     c:add_to_deck()
                     G.consumeables:emplace(c)
                 return {
-                    message = "Added!",
+                    message = localize("k_busterb_added"),
                     colour = G.C.FILTER,
+                   card = c
+                }
+            end
+        end,
+        loc_vars = s_loc_vars,
+        attributes = { "generation" }
+    }
+    Spectrallib.BonusEffect {
+        key = "tarot",
+        calculate = function(self, card, eff_table, context)
+        if context.joker_main or (context.main_scoring and context.cardarea == G.play) or context.forcetrigger then
+            local c = SMODS.create_card({set = "Tarot"})
+                    c:add_to_deck()
+                    G.consumeables:emplace(c)
+                return {
+                    message = localize("k_busterb_added"),
+                    colour = G.C.SECONDARY_SET.Tarot,
+                   card = c
+                }
+            end
+        end,
+        loc_vars = s_loc_vars,
+        attributes = { "generation" }
+    }
+    Spectrallib.BonusEffect {
+        key = "planet",
+        calculate = function(self, card, eff_table, context)
+        if context.joker_main or (context.main_scoring and context.cardarea == G.play) or context.forcetrigger then
+            local c = SMODS.create_card({set = "Planet"})
+                    c:add_to_deck()
+                    G.consumeables:emplace(c)
+                return {
+                    message = localize("k_busterb_added"),
+                    colour = G.C.SECONDARY_SET.Planet,
+                   card = c
+                }
+            end
+        end,
+        loc_vars = s_loc_vars,
+        attributes = { "generation" }
+    }
+    Spectrallib.BonusEffect {
+        key = "spectral",
+        calculate = function(self, card, eff_table, context)
+        if context.joker_main or (context.main_scoring and context.cardarea == G.play) or context.forcetrigger then
+            local c = SMODS.create_card({set = "Spectral"})
+                    c:add_to_deck()
+                    G.consumeables:emplace(c)
+                return {
+                    message = localize("k_busterb_added"),
+                    colour = G.C.SECONDARY_SET.Spectral,
                    card = c
                 }
             end
@@ -148,7 +199,9 @@ end
             return { hypermult = {eff_table.config.arrow, eff_table.config.num}, colour = G.C.BBBLACK, text_colour = Spectrallib.emult }
             end
         end,
-        loc_vars = hyper_loc_vars,
+        loc_vars = function(_, _, _, eff_table)
+            return { vars = { eff_table.config.arrow, eff_table.config.num, "{", "}" }}
+        end,
         attributes = { "hypermult" }
     }
     Spectrallib.BonusEffect {
@@ -158,7 +211,9 @@ end
             ease_hyper_dollars(eff_table.config.num, eff_table.config.arrow)
             end
         end,
-        loc_vars = hyper_loc_vars,
+        loc_vars = function(_, _, _, eff_table)
+            return { vars = { eff_table.config.arrow, eff_table.config.num, "{", "}" }}
+        end,
         attributes = { "economy" }
     }
     Spectrallib.BonusEffect {
@@ -168,7 +223,9 @@ end
             return { hyperchips = {eff_table.config.arrow, eff_table.config.num}, colour = G.C.BBBLACK, text_colour = Spectrallib.echips }
             end
         end,
-        loc_vars = hyper_loc_vars,
+        loc_vars = function(_, _, _, eff_table)
+            return { vars = { eff_table.config.arrow, eff_table.config.num, "{", "}" }}
+        end,
         attributes = { "hyperchips" }
     }
     Spectrallib.BonusEffect {
@@ -178,7 +235,9 @@ end
             return { hyper_asc = {eff_table.config.arrow, eff_table.config.num}, message = "{"..tostring(math.abs(eff_table.config.arrow)).."}"..tostring(math.abs(eff_table.config.num)).."Asc", remove_default_message = true, colour = G.C.BBBLACK, text_colour = SMODS.Gradients["busterb_GoldenFreddyGradient"] }
             end
         end,
-        loc_vars = hyper_loc_vars,
+        loc_vars = function(_, _, _, eff_table)
+            return { vars = { eff_table.config.arrow, eff_table.config.num, "{", "}" }}
+        end,
         attributes = { "hyperchips" }
     }
     Spectrallib.BonusEffect {
@@ -229,10 +288,17 @@ end
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.GRANDIOSE
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
         end,
+        calculate = function(self, card, eff_table, context)
+        if context.joker_type_destroyed and context.card == self then
+            self.config.opdown = true
+        end
+        end,
         remove_from_deck = function (self, card, eff_table)
+            if self.config.opdown == true then
                 change_operator(-1)
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+            end
         end,        loc_vars = im_loc_vars,
         attributes = { "passive" }
     }
@@ -686,18 +752,15 @@ end
     {key = "busterb_ascend", min = 1, max = 20},
     {key = "busterb_plus_hands", min = 1, max = 100},
     {key = "busterb_x_hands", min = 2, max = 10},
-    {key = "busterb_x_adj_joker", min = 12, max = 150, factor = 0.1},
-    {key = "busterb_plus_adj_joker", min = 1, max = 250},
-    {key = "busterb_e_adj_joker", min = 105, max = 1250, factor = 0.01},
-    {key = "busterb_x_selfmanip", min = 12, max = 150, factor = 0.1},
-    {key = "busterb_plus_selfmanip", min = 1, max = 250},
-    {key = "busterb_e_selfmanip", min = 105, max = 1250, factor = 0.01},
     {key = "busterb_forcetrigger"},
     {key = "busterb_all_asc", min = 1, max = 10},    
     {key = "busterb_all_hands", min = 1, max = 10},    
     {key = "busterb_random_jade"},    
     {key = "busterb_consumable"},
-    {key = "busterb_rare_card"},
+    {key = "busterb_tarot"},
+    {key = "busterb_planet"},
+    {key = "busterb_spectral"},
+--    {key = "busterb_rare_card"},
 }
 
 function BustB.poll_BB_effect_jade(seed)
@@ -724,6 +787,7 @@ end
     {key = "slib_xscore", min = 12, max = 150, factor = 0.1,},
     {key = "slib_x_asc", min = 12, max = 100, factor = 0.1,},
     {key = "slib_balance"},
+    {key = "busterb_plus_selfmanip", min = 1, max = 250},
     {key = "slib_partial_swap", min = 10, max = 100, factor = 0.01, },
     {key = "slib_hands", min = 1, max = 5,},
     {key = "slib_discards", min = 1, max = 5,},
@@ -736,11 +800,11 @@ end
     {key = "busterb_ascend", min = 1, max = 20},
     {key = "busterb_plus_hands", min = 1, max = 100},
     {key = "busterb_x_hands", min = 2, max = 10},
-    {key = "busterb_x_selfmanip", min = 12, max = 150, factor = 0.1},
-    {key = "busterb_plus_selfmanip", min = 1, max = 250},
-    {key = "busterb_e_selfmanip", min = 105, max = 1250, factor = 0.01},
     {key = "busterb_all_asc", min = 1, max = 10},
     {key = "busterb_all_hands", min = 1, max = 10},
+    {key = "busterb_tarot"},
+    {key = "busterb_planet"},
+    {key = "busterb_spectral"},
 }
 
 function BustB.poll_BB_effect(seed)
@@ -765,6 +829,8 @@ end
     {key = "slib_xscore", min = 12, max = 150, factor = 0.1,},
     {key = "slib_partial_swap", min = 10, max = 100, factor = 0.01, },
     {key = "slib_h_size", min = 1, max = 5,},
+    {key = "busterb_tarot"},
+    {key = "busterb_planet"},
     {key = "busterb_hand_level", min = 1, max = 10},
     {key = "busterb_ascend", min = 1, max = 5},
     {key = "busterb_plus_hands", min = 1, max = 10},
@@ -806,10 +872,15 @@ function BustB.poll_hestia(seed)
 end
 
 BustB.busted_effects = {
+    {key = "busterb_x_adj_joker", min = 12, max = 150, factor = 0.1},
+    {key = "busterb_plus_adj_joker", min = 1, max = 250},
+    {key = "busterb_e_adj_joker", min = 105, max = 1250, factor = 0.01},
     {key = "sbe_busterb_hypermoney", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
     {key = "sbe_busterb_hyperchips", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
     {key = "sbe_busterb_hypermult", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
-    {key = "sbe_busterb_hyperasc", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
+--    {key = "busterb_x_selfmanip", min = 12, max = 150, factor = 0.1},
+--    {key = "busterb_e_selfmanip", min = 105, max = 1250, factor = 0.01},
+--    {key = "sbe_busterb_hyperasc", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
     {key = "sbe_busterb_edollars", min = 11, max = 100, factor = 0.1},
     {key = "sbe_busterb_op_1"},
     {key = "sbe_busterb_m_power"},

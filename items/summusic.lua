@@ -30,7 +30,7 @@ SMODS.Sound({
 	volume = 0.4,
 	select_music_track = function()
 		return (
-        #Spectrallib.advanced_find_joker(nil, "busterb_Secret", nil, nil, true) ~= 0
+        #Spectrallib.advanced_find_joker(nil, "busterb_Eldritch", nil, nil, true) ~= 0
 		) and BustB.current_mod.config.BustedBuffoons.eldritch_theme == true and 1e101
 	end,
 })

@@ -708,7 +708,7 @@ SMODS.Joker{
                 if (context.before and not context.blueprint) or context.forcetrigger then
             local scalar = 0
 
-            for _, card in ipairs(context.scoring_hand) do
+            for _, card in ipairs(context.scoring_hand or {}) do
                 if next(SMODS.get_enhancements(card)) and not card.debuff and not card.vampired then
                     scalar = scalar + 1
                     card.vampired = true

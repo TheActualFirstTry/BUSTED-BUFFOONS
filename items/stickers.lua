@@ -117,7 +117,6 @@ SMODS.Sticker {
 		end
 	end,
 }
-
 function Card:calculate_fragile()
 	if not self.ability.frag then
 		if self.ability.busterb_fragile and SMODS.pseudorandom_probability(self, "busterb_fragile", 1, 10, "Fragile Sticker") then

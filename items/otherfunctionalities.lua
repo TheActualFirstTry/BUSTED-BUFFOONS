@@ -18,7 +18,7 @@ if not SMODS.ObjectTypes.Food then
 end
 
 local attributes = {
-    "consumeables", "pizza", "bootleg", "infinity", "bustj", "all_bb", "bustb_d", "bustb_s", "eldritch", "m_blind", "gem"
+    "consumeables", "pizza", "bootleg", "infinity", "bustj", "all_bb", "bustb_d", "bustb_s", "eldritch", "m_blind", "gem", "bonus_effects"
 }
 
 for _, v in ipairs(attributes) do
@@ -40,9 +40,23 @@ end
 
 BustB.clock = 30
 
+G.E_MANAGER.queues.q = {}
+
 --STOLEN FROM YAHIAMICE
 function DTE(type,tick)
---[[
+    if type == "Grandfind" and math.fmod(BustB.updoot,100) then
+    ease_colour(G.C.DYN_UI.MAIN, SMODS.Gradients["busterb_grand"])
+    ease_background_colour({new_colour = SMODS.Gradients["busterb_grand"], special_colour = darken(G.C.BLACK, 0.2), contrast = 1.5})
+    end
+    if type == "Gaiafind" and math.fmod(BustB.updoot,100) then
+        ease_colour(HEX("f3f3f3"), SMODS.Gradients["busterb_technopotentgradient"])
+		ease_background_colour({ new_colour = SMODS.Gradients["busterb_technopotentgradient"], special_colour = G.C.BBBLACK, contrast = 2 })
+    end
+    if type == "bgdark" and math.fmod(BustB.updoot,100) then
+        ease_colour(HEX("181818"), HEX("3f3f3f"))
+		ease_background_colour({ new_colour = HEX("181818"), special_colour = HEX("3f3f3f") })
+    end
+    --[[
     G.hermescheck = false
     if type == "G.hermesclock" and math.fmod(BustB.updoot,100) == 0 then
          if G.SETTINGS.paused == false and G.STATE ~= G.STATES.HAND_PLAYED and G.STATE ~= G.STATES.GAME_OVER then
@@ -85,6 +99,26 @@ function Game:update(dt)
     while BustB.dtc >= 0.010 do
         BustB.updoot = BustB.updoot + 1
         BustB.dtc = BustB.dtc - 0.010
+        if G.GAME.busterb_bgdark == true then DTE("bgdark",0) end
+        if G.jokers and G.jokers.cards then
+        G.GAME.gfind = false
+        G.GAME.gafind = false
+        for k,v in ipairs(G.jokers.cards) do
+            if not (G.GAME.blind and G.GAME.blind.in_blind and G.GAME.blind.config.blind.mblind == true) then
+            if (v.config.center.rarity == "busterb_Grandiose" or v.config.center.rarity == "busterb_Eldritch") and v.config.center.rarity ~= "busterb_technopotent" then
+                G.GAME.gfind = true
+                G.GAME.gafind = false
+                break
+            else G.GAME.gfind = false end
+            if v.config.center.key == "j_busterb_codegaia" then
+                G.GAME.gfind = false
+                G.GAME.gafind = true
+                break
+            end
+        end
+    end
+    else G.GAME.gafind = false end
+    if G.GAME.gfind == true and G.GAME.gafind == false then DTE("Grandfind",0) elseif G.GAME.gafind == true then DTE("Gaiafind",0) else return nil end
         if G.GAME.blind and not G.GAME.blind.disabled then
 --            if G.GAME.blind.name == 'Hermes' then DTE("G.hermesclock",0) end
         end
@@ -235,6 +269,7 @@ end
             trigger = 'after',
             delay = 0.2,
                func = function()
+                G.GAME.mdoubled = false
                 SMODS.calculate_context({ boss_mythical_beaten = true })
                return true
            end
@@ -293,31 +328,16 @@ end
 
 BustB.DionysusDrunk = nil
 
-BustB.mblinds = {
-    --[[]]
-                "bl_busterb_zeus",
-                "bl_busterb_hades",
-                "bl_busterb_hermes",
-                "bl_busterb_heracles",
-                "bl_busterb_poseidon",
-                "bl_busterb_ares",
-                "bl_busterb_artemis",
-                "bl_busterb_hephaestus",
-                "bl_busterb_aphrodite",
-                "bl_busterb_dionysus",
-                "bl_busterb_thanatos",
-                "bl_busterb_erebus",
-                "bl_busterb_apollo",
-                "bl_busterb_chronos",
-                "bl_busterb_hestia",
-                --]]
-}
-
-        for k,v in pairs(G.P_BLINDS) do
-            if v.mblind then
-                table.insert(BustB.mblinds, v.key)
-            end
+BustB.mblinds = {}
+function BustB.mblindstore()
+    BustB.mblinds = {}
+    for k, v in pairs(G.P_BLINDS) do
+        if v.mblind then
+            table.insert(BustB.mblinds, k)
         end
+    end
+    return BustB.mblinds
+end
 
 --[[
 function BustB.m_blind_randomizer(k)
@@ -330,11 +350,10 @@ k = pseudorandom_element(BustB.mblinds, "busterb_m_blind_seed")
 end
 --]]
 
-function blind_spawn(key)
-    local par = G.blind_select_opts.boss.parent
+function blind_spawn(key, state)
     G.GAME.round_resets.blind_choices.Boss = key
-
-    G.blind_select:remove()
+    if G.STATE == G.STATES.BLIND_SELECT then
+    local par = G.blind_select_opts.boss.parent
     G.blind_select_opts.boss = UIBox {
         T = {par.T.x, 0, 0, 0},
         definition = {
@@ -356,11 +375,19 @@ function blind_spawn(key)
             xy_bond = 'Weak'
         }
     }
+    G.E_MANAGER:add_event(Event({
+    func = function()
     par.config.object = G.blind_select_opts.boss
     par.config.object:recalculate()
     G.blind_select_opts.boss.parent = par
     G.blind_select_opts.boss.alignment.offset.y = 0
-    G.STATE_COMPLETE = false
+    return true
+    end,
+    }))
+    if state == false then
+        G.STATE_COMPLETE = false
+    end
+end
 --[[
     for i = 1, #G.GAME.tags do
         if G.GAME.tags[i]:apply_to_run({
@@ -409,173 +436,160 @@ end
 BustB.mythic = false
 
 function mythical_blind_spawn()
-            BustB.mythic = true
-            G.E_MANAGER:add_event(Event({
-            trigger = 'after',
-            delay = 0.2,
-            func = function()
---            local g = pseudorandom_element(BustB.mblinds, "busterb_trial")
+    BustB.mythic = true
+    if G.blind_select then
+        G.blind_select:remove()
+        G.blind_select = nil
+    end
+    if G.blind_prompt_box then
+        G.blind_prompt_box:remove()
+        G.blind_prompt_box = nil
+    end
+    if G.STATE == G.STATES.BLIND_SELECT then
+        G.STATE_COMPLETE = true
+    end
+
+    G.E_MANAGER:add_event(Event({
+        trigger = 'after',
+        delay = 0.2,
+        func = function()
             ease_colour(G.C.GRANDIOSE, HEX("3f3f3f"))
-	    	ease_background_colour({ new_colour = G.C.GRANDIOSE, special_colour = HEX("3f3f3f") })
-            G.E_MANAGER:add_event(Event({
-            trigger = 'after',
-            delay = 0.2,
-            func = function()
-            local g = pseudorandom_element(BustB.mblinds, "busterb_trial")
+            ease_background_colour({ new_colour = G.C.GRANDIOSE, special_colour = HEX("3f3f3f") })
             G.E_MANAGER:add_event(Event({
                 trigger = 'after',
                 delay = 0.2,
-                   func = function()
+                func = function()
+                    if not BustB.mblinds or #BustB.mblinds == 0 then
+                        BustB.mblindstore()
+                    end
+                    local g = pseudorandom_element(BustB.mblinds, pseudoseed("busterb_trial"))
                     G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
-                           func = function()
-                            play_sound("busterb_bang")
-                           return true
-                       end
+                        func = function()
+                            G.E_MANAGER:add_event(Event({
+                                trigger = 'after',
+                                delay = 0.2,
+                                func = function()
+                                    play_sound("busterb_bang")
+                                    return true
+                                end
+                            }))
+                            delay(0.4)
+                            G.E_MANAGER:add_event(Event({
+                                trigger = 'after',
+                                delay = 0.2,
+                                func = function()
+                                    play_sound("busterb_orch")
+                                    G.ROOM.jiggle = G.ROOM.jiggle + 100
+
+                                    local rad = 5
+                                    for y = -rad, rad do
+                                        for x = -rad, rad do
+                                            if math.abs(x) + math.abs(y) == rad then
+                                                attention_text({
+                                                    text = " ",
+                                                    scale = 0.25,
+                                                    hold = 1,
+                                                    major = G.ROOM_ATTACH,
+                                                    backdrop_colour = G.C.BBBLACK,
+                                                    colour = G.C.WHITE,
+                                                    align = "cm",
+                                                    offset = { x = x, y = y - 1 }
+                                                })
+                                            end
+                                        end
+                                    end
+
+                                    local rad2 = 10
+                                    for y = -rad2, rad2 do
+                                        for x = -rad2, rad2 do
+                                            if math.abs(x) + math.abs(y) == rad2 then
+                                                attention_text({
+                                                    text = " ",
+                                                    scale = 0.25,
+                                                    hold = 1,
+                                                    major = G.ROOM_ATTACH,
+                                                    backdrop_colour = G.P_BLINDS[g].boss_colour,
+                                                    colour = G.C.WHITE,
+                                                    align = "cm",
+                                                    offset = { x = x, y = y - 1 }
+                                                })
+                                            end
+                                        end
+                                    end
+
+                                    local rad3 = 15
+                                    for y = -rad3, rad3 do
+                                        for x = -rad3, rad3 do
+                                            if math.abs(x) + math.abs(y) == rad3 then
+                                                attention_text({
+                                                    text = " ",
+                                                    scale = 0.25,
+                                                    hold = 1,
+                                                    major = G.ROOM_ATTACH,
+                                                    backdrop_colour = G.C.WHITE,
+                                                    colour = G.C.WHITE,
+                                                    align = "cm",
+                                                    offset = { x = x, y = y - 1 }
+                                                })
+                                            end
+                                        end
+                                    end
+
+                                    attention_text({
+                                        text = tostring(G.P_BLINDS[g].name),
+                                        scale = 3,
+                                        hold = 1.5,
+                                        backdrop_colour = G.C.CLEAR,
+                                        colour = G.P_BLINDS[g].boss_colour,
+                                        align = 'cm',
+                                        major = G.ROOM_ATTACH,
+                                        offset = { x = 0, y = -2 }
+                                    })
+                                    attention_text({
+                                        text = localize("k_busterb_mythical_blind_select2"),
+                                        scale = 2,
+                                        hold = 1.5,
+                                        backdrop_colour = G.C.CLEAR,
+                                        colour = G.C.WHITE,
+                                        align = 'cm',
+                                        major = G.ROOM_ATTACH,
+                                        offset = { x = 0, y = 0.5 }
+                                    })
+                                    return true
+                                end
+                            }))
+                            delay(0.9)
+                            G.E_MANAGER:add_event(Event({
+                                trigger = 'after',
+                                delay = 0.2,
+                                func = function()
+                                    blind_spawn(g)
+                                    if G.STATE == G.STATES.BLIND_SELECT then
+                                        G.E_MANAGER:add_event(Event({
+                                            trigger = 'after',
+                                            delay = 0.6,
+                                            func = function()
+                                                G.STATE_COMPLETE = false
+                                                return true
+                                            end
+                                        }))
+                                    end
+                                    return true
+                                end
+                            }))
+                            return true
+                        end
                     }))
-                    delay(0.4)
-                    G.E_MANAGER:add_event(Event({
-                        trigger = 'after',
-                        delay = 0.2,
-                           func = function()
-                            play_sound("busterb_orch")
-                			G.ROOM.jiggle = G.ROOM.jiggle + 100
---[[
-local min = -10
-local max = 10
-local poop = 20
-                    for i = 1, poop do
-    local x = min + (i - 1) * ((max - min) / (poop - 1))    
-    attention_text({
-        text = tostring(""),
-        scale = 0.25, 
-        hold = 1,
-        major = G.ROOM_ATTACH,
-        backdrop_colour = G.C.WHITE,
-        colour = G.C.WHITE,
-        align = 'cm',
-        offset = { x = x, y = -4 }
-    })
-    attention_text({
-        text = tostring(""),
-        scale = 0.25, 
-        hold = 1,
-        major = G.ROOM_ATTACH,
-        backdrop_colour = G.C.WHITE,
-        colour = G.C.WHITE,
-        align = 'cm',
-        offset = { x = x, y = 2 }
-    })
-end
---]]
-local rad = 5
-for y = -rad, rad do
-    for x = -rad, rad do
-        if math.abs(x) + math.abs(y) == rad then
-            attention_text({
-                text = " ",
-                scale = 0.25,
-                hold = 1,
-                major = G.ROOM_ATTACH,
-                backdrop_colour = G.C.BBBLACK,
-                colour = G.C.WHITE,
-                align = "cm",
-                offset = {
-                    x = x,
-                    y = y - 1
-                }
-            })
-        end
-    end
-end
-
-local rad2 = 10
-for y = -rad2, rad2 do
-    for x = -rad2, rad2 do
-        if math.abs(x) + math.abs(y) == rad2 then
-            attention_text({
-                text = " ",
-                scale = 0.25,
-                hold = 1,
-                major = G.ROOM_ATTACH,
-                backdrop_colour = G.P_BLINDS[g].boss_colour,
-                colour = G.C.WHITE,
-                align = "cm",
-                offset = {
-                    x = x,
-                    y = y - 1
-                }
-            })
-        end
-    end
-end
-
-local rad3 = 15
-for y = -rad3, rad3 do
-    for x = -rad3, rad3 do
-        if math.abs(x) + math.abs(y) == rad3 then
-            attention_text({
-                text = " ",
-                scale = 0.25,
-                hold = 1,
-                major = G.ROOM_ATTACH,
-                backdrop_colour = G.C.WHITE,
-                colour = G.C.WHITE,
-                align = "cm",
-                offset = {
-                    x = x,
-                    y = y - 1
-                }
-            })
-        end
-    end
-end
-
-attention_text({
-                           text = tostring(G.P_BLINDS[g].name),
-                           scale = 3,
-                           hold = 1.5,
-                           backdrop_colour = G.C.CLEAR,
-                           colour = G.P_BLINDS[g].boss_colour,
-                           align = 'cm',
-                           major = G.ROOM_ATTACH,
-                           offset = {x = 0, y = -2}
-                    })
-                    attention_text({
-                           text = localize("k_busterb_mythical_blind_select2"),
-                           scale = 2,
-                           hold = 1.5,
-                           backdrop_colour = G.C.CLEAR,
-                           colour = G.C.WHITE,
-                           align = 'cm',
-                           major = G.ROOM_ATTACH,
-                           offset = {x = 0, y = 0.5}
-                    })
-                   return true
-               end
+                    return true
+                end
             }))
-            delay(0.9)
-            G.E_MANAGER:add_event(Event({
-            trigger = 'after',
-            delay = 0.2,
-            func = function()
-            blind_spawn(g)
             return true
-            end
-        }))     
-                           return true
-                       end
-                    }))
-
-        return true 
-    end    
-}))
-        return true 
-    end    
-}))
-
+        end
+    }))
 end
+
 
 --mythical_blind_spawn()
 
@@ -634,12 +648,48 @@ function BustB.flip_joker(card)
         end
 
 SMODS.current_mod.calculate = function(self, context)
+    local has_asriel = next(SMODS.find_card("j_busterb_asriel"))
+    for _, v in ipairs(G.P_CENTER_POOLS.Consumeables) do
+        if v.hidden and v.soul_rate then
+            v._og_soul_rate = v._og_soul_rate or v.soul_rate
+            v.soul_rate = has_asriel and 0.015 or v._og_soul_rate
+        end
+    end
     if context.fix_probability and Card.is(context.trigger_obj, Card) then
         if context.trigger_obj.ability.busterb_nilcard then
     return {denominator = 0}
         end
         if context.trigger_obj.ability.busterb_stevencard then
     return {numerator = 0}
+        end
+    end
+    if G.GAME.blind and G.GAME.blind.in_blind and G.GAME.blind.config.blind.mblind == true then
+        if G.GAME.blind.disabled and G.GAME.mdoubled ~= true then
+            G.GAME.mdoubled = true
+            G.ROOM.jiggle = G.ROOM.jiggle + 35
+            attention_text({
+            text = localize("k_busterb_mythical_blind_detect"),
+            scale = 2,
+            hold = 5,
+            backdrop_colour = G.C.BBBLACK,
+            colour = G.C.BLOODRED,
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = 0, y = -2}
+            })
+            attention_text({
+            text = localize("k_busterb_mythical_blind_detect2"),
+            scale = 1.5,
+            hold = 5,
+            backdrop_colour = G.C.BBBLACK,
+            colour = G.C.BLOODRED,
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = 0, y = 1}
+            })
+            play_sound("busterb_weird")
+            play_sound("slib_forcetrigger", 0.4)
+            return { eeblindsize = 1.5, card = G.GAME.blind }
         end
     end
 end
@@ -675,13 +725,13 @@ end
 
 ---@param card Card
 ---@param pool string Index of G.P_CENTER_POOLS
----@param strict? boolean If true, the card considered "previous" must actually be able to appear in gameplay.
+---@param strict? boolean If true, the card considered "next" must actually be able to appear in gameplay.
 ---@return integer
 function BustB.increment_index(card, pool, strict)
     local i = 0
     for x, v in pairs(G.P_CENTER_POOLS[pool]) do
         if card.config and v.key == card.config.center_key then
-            i = x + 1 -- previous
+            i = x + 1 -- next
             break
         end
     end
@@ -748,6 +798,7 @@ function BustB.upgrade_joker(card)
 end
 
 function BustB.tagspawning(seed)
+-- I'm gonna fucking kill whoever was responsible for this
     if next(SMODS.find_mod("Cryptid")) then
         			local tag_key
 			repeat
@@ -758,7 +809,6 @@ function BustB.tagspawning(seed)
 			if tag then
 				tag_key = tag
 			end
-
 			-- this is my first time seeing repeat... wtf
 			-- ^^ using repeat...until in this economy? absurd!
 			local tag = Tag(tag_key)
@@ -818,4 +868,313 @@ function BustB.tagspawning(seed)
         end
         add_tag(Tag(selected_tag, false, 'Small'))
     end
+end
+
+function SMODS.current_mod.reset_game_globals(run_start)
+    if run_start then
+        G.GAME.machina_rate = 0
+        G.GAME.busterb_hatestart = false
+    end
+    reset_busterb_isaac_rarity()
+end
+
+-- SUMMONING GAIA AT 3AM (GONE WRONG)
+
+BustB.adminchatter = {
+    "DOESN'T THIS FEEL FAMILIAR?",
+    "REMEMBER THIS?",
+    "KOSMOS COULD NEVER",
+    "HERE WE GO...",
+    "SOMEBODY STOP ME!!!",
+    "INTRODUCING, THE MARY SUE HERSELF...",
+    "ONLY I CAN BEAT GOKU",
+    "TO INFINITY AND BEYOND",
+    "HAPPY FEET, WOMBO COMBO",
+    "DAT AIN'T FALCO",
+    "SCREW THE LAWS OF BALANCE!",
+    "I AM REAWAKENED",
+    "FUCK YOU",
+    "UH OH!!!",
+    "HIT ME!",
+    "CHROMAKOPIA GREEN LIKE PICKLE RICK",
+    "> HORSE WALKS IN",
+    "I CAN DELIBERATELY SAVE YOUR VOLUME TO ZERO",
+    "I CAN ALSO DELIBERATELY FORCE YOUR VOLUME TO A SET VALUE",
+    "DRAMATIC ENTRANCE",
+    "HI POLTERWORX FANS, HERE'S A NEAT LITTLE HOMAGE",
+    "I FUCKING LOVE XCHIPS"
+}
+
+
+function BustB.gaia_spawningtest()
+            ease_colour(HEX("FF1818"), HEX("3f3f3f"))
+		ease_background_colour({ new_colour = HEX("FF1818"), special_colour = HEX("3f3f3f") })
+        local storedvol = math.max(G.SETTINGS.SOUND.music_volume, 100) or 100
+        G.SETTINGS.SOUND.music_volume = 0
+        play_sound("busterb_weird")
+        play_sound("slib_forcetrigger", 0.4)
+            attention_text({
+            text = BustB.adminchatter[math.random(#BustB.adminchatter)],
+            scale = .75,
+            hold = 4,
+            backdrop_colour = G.C.BBBLACK,
+            colour = HEX('FF1818'),
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = 0, y =0}
+            })
+        G.E_MANAGER:add_event(Event({
+        delay = 4,
+        trigger = 'before',
+        func = function()
+        return true
+        end,
+        }))
+        G.E_MANAGER:add_event(Event({
+        func = function()
+        ease_colour(HEX("f3f3f3"), SMODS.Gradients["busterb_technopotentgradient"])
+		ease_background_colour({ new_colour = SMODS.Gradients["busterb_technopotentgradient"], special_colour = G.C.BBBLACK, contrast = 2 })
+        return true
+        end,
+        }))
+        for i = 1, 10 do
+        G.E_MANAGER:add_event(Event({
+        delay = 1,
+        func = function()
+            for i = 1, 10 do
+            attention_text({
+            text = tostring(math.random(0,9)),
+            scale = tostring(math.random(0.1,9.9)),
+            hold = 0.5,
+            backdrop_colour = G.C.CLEAR,
+            colour = G.C.TECHNO,
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = math.random(-19.999, 19.999), y = math.random(-19.999, 19.999)}
+            })
+        end
+            return true
+        end,
+        }))
+                                G.E_MANAGER:add_event(Event({
+						trigger = 'before',
+						delay = 0.4,
+						func = function()
+							attention_text({
+                                text = BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)]..BustB.charUNT[math.random(#BustB.charUNT)],
+								scale = math.random(0.01,5),
+                                hold = 0.5,
+                                backdrop_colour = HEX("3f3f3f"),
+								align = 'cm',
+        						major = G.ROOM_ATTACH,
+								offset = {x = math.random(-5,5), y = math.random(-5,5)}
+							})
+                            	attention_text({
+                                text = "+"..math.random(1,100000).." Mult",
+								scale = math.random(0.01,5),
+                                hold = 0.5,
+                                backdrop_colour = G.C.TECHNO,
+								align = 'cm',
+        						major = G.ROOM_ATTACH,
+								offset = {x = math.random(-5,5), y = math.random(-5,5)}
+							})
+                            	attention_text({
+                                text = "+"..math.random(1,100000),
+								scale = math.random(0.01,5),
+                                hold = 0.5,
+                                backdrop_colour = G.C.TECHNO,
+								align = 'cm',
+        						major = G.ROOM_ATTACH,
+								offset = {x = math.random(-5,5), y = math.random(-5,5)}
+							})                            	
+                            attention_text({
+                                text = localize("slib_forcetrigger_ex"),
+								scale = math.random(0.01,5),
+                                hold = 0.5,
+                                backdrop_colour = G.C.TECHNO,
+								align = 'cm',
+        						major = G.ROOM_ATTACH,
+								offset = {x = math.random(-5,5), y = math.random(-5,5)}
+							})
+							play_sound('slib_forcetrigger')
+							play_sound('chips1',math.random(0.6,1.2))
+							play_sound('multhit1',math.random(0.6,1.2))
+							play_sound('busterb_mystery',1, 0.5)
+							G.ROOM.jiggle = G.ROOM.jiggle + 15
+							return true
+                        end
+						}))  
+    end
+        G.E_MANAGER:add_event(Event({
+        delay = 0,
+        trigger = 'after',
+        func = function()
+        G.GAME.busterb_bgdark = true
+        return true
+        end,
+        }))
+        G.E_MANAGER:add_event(Event({
+        delay = 4,
+        trigger = 'before',
+        func = function()
+        return true
+        end,
+        }))
+        delay(2)
+                        G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_bang")
+                            G.GAME.busterb_bgdark = false
+                           return true
+                       end
+                    }))
+                    delay(0.4)
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            local c = SMODS.add_card{key="j_busterb_codegaia"}
+                            c:juice_up(100,100)
+                            G.SETTINGS.SOUND.music_volume = storedvol or 100
+                            G.GAME.busterb_gaia = true
+                            play_sound("busterb_note")
+                            play_sound("busterb_gonerlaugh")
+                            G.ROOM.jiggle = G.ROOM.jiggle + 100
+                           return true
+                       end
+                    }))
+
+            G.E_MANAGER:add_event(Event({
+                    func = function()
+local rad = 5
+for y = -rad, rad do
+    for x = -rad, rad do
+        if math.abs(x) + math.abs(y) == rad then
+            attention_text({
+                text = " ",
+                scale = 0.25,
+                hold = 1,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = G.C.BBBLACK,
+                colour = G.C.WHITE,
+                align = "cm",
+                offset = {
+                    x = x,
+                    y = y - 1
+                }
+            })
+        end
+    end
+end
+
+local rad2 = 10
+for y = -rad2, rad2 do
+    for x = -rad2, rad2 do
+        if math.abs(x) + math.abs(y) == rad2 then
+            attention_text({
+                text = " ",
+                scale = 0.25,
+                hold = 1,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = HEX("1ac282"),
+                colour = G.C.WHITE,
+                align = "cm",
+                offset = {
+                    x = x,
+                    y = y - 1
+                }
+            })
+        end
+    end
+end
+
+local rad3 = 15
+for y = -rad3, rad3 do
+    for x = -rad3, rad3 do
+        if math.abs(x) + math.abs(y) == rad3 then
+            attention_text({
+                text = " ",
+                scale = 0.25,
+                hold = 1,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = HEX("97f1cf"),
+                colour = G.C.WHITE,
+                align = "cm",
+                offset = {
+                    x = x,
+                    y = y - 1
+                }
+            })
+        end
+    end
+end
+for i = 1, 5 do
+    for i = 1, 5 do
+            attention_text({
+            text = tostring(math.random(0,9)),
+            scale = tostring(math.random(0.1,9.9)),
+            hold = 0.5,
+            backdrop_colour = G.C.CLEAR,
+            colour = G.C.TECHNO,
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = math.random(-19.999, 19.999), y = math.random(-19.999, 19.999)}
+            })
+    end
+                    end
+
+    G.E_MANAGER:add_event(Event({
+        func = function()
+            G.ROOM.jiggle = G.ROOM.jiggle + 100
+            attention_text({
+                text = tostring(localize("k_busterb_gaia2")),
+                scale = 2.5, 
+                hold = 4,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = G.C.CLEAR,
+                colour = HEX('FF1818'),
+                align = 'cm',
+                offset = { x = 0, y = -2}
+              })
+            attention_text({
+                text = localize("k_busterb_gaia1"),
+                scale = 1, 
+                hold = 4,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = G.C.CLEAR,
+                colour = G.C.WHITE,
+                align = 'cm',
+                offset = { x = 0, y = 0.5}
+              })
+            attention_text({
+                text = localize("k_busterb_gaia"),
+--                text = "PLACEHOLDER",
+                scale = 1.5, 
+                hold = 4,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = G.C.BBBLACK,
+                colour = G.C.TECHNO,
+--                colour = G.C.WHITE,
+                align = 'cm',
+                offset = { x = 0, y = 2}
+              })
+            attention_text({
+                text = localize("k_busterb_mythical_blind_defeat3"),
+                scale = 1, 
+                hold = 4,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = G.C.CLEAR,
+                colour = G.C.WHITE,
+                align = 'cm',
+                offset = { x = 0, y = 3.5}
+              })
+              return true
+            end
+        }))
+              return true
+            end
+        }))
+
 end

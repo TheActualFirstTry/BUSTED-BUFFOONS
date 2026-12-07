@@ -391,11 +391,15 @@ SMODS.Consumable{
                 trigger = 'after',
                 delay = 0.4,
                 func = function()
-                    local rarity = ({'Common', 'Uncommon', 'Rare', 'Legendary'})[G.jokers.highlighted[i].config.center.rarity] or G.jokers.highlighted[i].config.center.rarity
-                    if G.jokers.highlighted[i].config.center.rarity == "busterb_Eldritch" then
-                    SMODS.add_card{set="Joker",rarity = "busterb_Eldritch"}
+                    local RARITIES = { 'Common', 'Uncommon', 'Rare', 'Legendary' }
+                        local r = G.jokers.highlighted[i].config.center.rarity
+                        local rarity = RARITIES[r] or r
+                        if rarity == "busterb_Eldritch" then
+                        local pool = G.P_JOKER_RARITY_POOLS["busterb_Eldritch"]
+                        local chosen = pseudorandom_element(pool, pseudoseed("eldritch_spawn"))
+                        SMODS.add_card { set = "Joker", key = chosen.key }
                     else
-                    SMODS.add_card{set="Joker",rarity=rarity}
+                        SMODS.add_card { set = "Joker", rarity = rarity }
                     end
                     play_sound('tarot1')
                     G.jokers.highlighted[i]:juice_up(0.3, 0.5)

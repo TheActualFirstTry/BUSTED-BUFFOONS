@@ -9,9 +9,13 @@ return {
 			["Legendary"] = "Legendary",
 		},
 		["dictionary"] = {
-			["k_busterb_Eldritch"] = "Eldritch",
+			["busterb_atomic"] = "Atomic",
+			["busterb_nuclear"] = "Nuclear",
+			["busterb_virus"] = "Infected!",
+			["k_busterb_eldritch"] = "Eldritch",
 			["k_busterb_fantastic"] = "Fantastic",
 			["k_infinity"] = "Infinity",
+			["k_machina"] = "Machina",
 			["k_busterb_dreamy"] = "Dreamy",
 			["k_busterb_grandiose"] = "Grandiose",
 			["k_busterb_technopotent"] = "Technopotent",
@@ -19,6 +23,7 @@ return {
 			["k_bootleg"] = "Bootleg",
 			["b_bootleg_cards"] = "Bootleg Cards",
 			["b_infinity_cards"] = "Infinity Cards",
+			["b_machina_cards"] = "Machina Cards",
 			["k_booster_group_p_busterb_s_pack_1"] = "Bootleg Cards",
 			["k_booster_group_p_busterb_s_pack_2"] = "Bootleg Cards",
 			["k_booster_group_p_busterb_s_pack_j"] = "Bootleg Cards",
@@ -46,12 +51,20 @@ return {
 			["k_busterb_help"] = "Help",
 			["k_busterb_mythical_blind"] = "Mythical Blind",
 			["k_busterb_mythical_blind_select"] = "MYTHICAL BLIND",
+			["k_busterb_gaia"] = "GAIA",
+			["k_busterb_gaia2"] = "DEUS EX MACHINA",
+			["k_busterb_mythical_blind_detect"] = "DEBUFF DEFLECTED",
+			["k_busterb_mythical_blind_detect2"] = "YOU'VE BEEN WARNED",
 			["k_busterb_mythical_blind_select2"] = "SELECTED",
+			["k_busterb_gaia1"] = "TECHNOPOTENT OVERLORD",
 			["k_busterb_mythical_blind_defeat"] = "BLIND DEFEATED",
 			["k_busterb_mythical_blind_defeat2"] = "ELDRITCH JOKER",
 			["k_busterb_mythical_blind_defeat3"] = "ACQUIRED",
 			["k_busterb_artemis_debuff"] = "Must include only scoring Clubs",
 			["k_busterb_dionysus_debuff"] = "Must Sell a Joker or Use a Consumable",
+			["k_busterb_triboulet"] = "Face Cards",
+			["k_busterb_csl"] = "Card Selection Limit",
+			["k_busterb_chicot"] = "Reduced!",
 			["k_busterb_dead"] = "Dead",
 			["k_busterb_dead_ex"] = "Dead!",
 			["k_busterb_music"] = "Music",
@@ -65,11 +78,15 @@ return {
 			["k_busterb_upgrade"] = "UPGRADED!",
 			["k_busterb_active"] = "Active",
 			["k_busterb_inactive"] = "Inactive",
+			["k_busterb_kori_n"] = "Nebular",
+			["k_busterb_kori_s"] = "Solar",
 			["k_busterb_added"] = "Added!"
 		},
 		["labels"] = {
-			["k_busterb_Eldritch"] = "Eldritch",
+			["k_busterb_eldritch"] = "Eldritch",
 			["busterb_atomic"] = "Atomic",
+			["busterb_nuclear"] = "Nuclear",
+			["busterb_virus"] = "Infected",
 			["k_busterb_fantastic"] = "Fantastic",
 			["k_busterb_grandiose"] = "Grandiose",
 			["k_busterb_technopotent"] = "Technopotent",
@@ -92,6 +109,12 @@ return {
 			["busterb_galaxy_seal"] = "Galaxy Seal",
 			["busterb_gateway_seal"] = "Gateway Seal",
 			["k_busterb_mythical_blind"] = "Mythical Blind",
+			["k_busterb_gbutton1"] = "Joker",
+			["k_busterb_gbutton2"] = "Consumable",
+			["k_busterb_gbutton3"] = "Booster",
+			["k_busterb_gbutton4"] = "Voucher",
+			["k_busterb_gbutton5"] = "Ability",
+			["k_busterb_gbutton6"] = "Console",
 		},
 	},
 	["descriptions"] = {
@@ -130,6 +153,7 @@ return {
 					"If played hand contains",
 					"A {C:attention}pair of suits",
 					"Discarded cards swap suits",
+					"{C:inactive}(Refer to Smeared Joker)"
 				},
 			},
 			["b_busterb_hate"] = {
@@ -143,13 +167,89 @@ return {
 			["b_busterb_sttgl"] = {
 				["name"] = "Super Tengen Toppa Deck",
 				["text"] =  {
-					"Start with an",
+					"Start with a {C:dark_edition}Negative",
 					"{C:busterb_secrets}Eldritch Joker",
 					"Of your choice",
 					"{C:red}-4{} Joker Slots"
 				},
 			},
+			["b_busterb_pep"] = {
+				["name"] = "Peppino's Play Set",
+				["text"] =  {
+					"{C:busterb_pizza}Pizzas{} appear in shop",
+					"more often",
+					"All {C:busterb_pizza}Pizzas{} have {C:green}+#1#{} Multiuse",
+					"{C:red}#2#{} Joker Slot"
+				},
+			},
 		},
+		["Sleeve"] = {
+			["sleeve_busterb_truekinda"] = {
+				["name"] = { "True Kinda Love Sleeve" },
+				["text"] = {
+					"Levels up the {C:attention}played suits",
+					"If played hand contains",
+					"A {C:attention}pair of suits",
+					"Discarded cards swap suits",
+					"{C:inactive}(Refer to Smeared Joker)"
+				}
+			},
+			["sleeve_busterb_truekinda_alt"] = {
+				["name"] = { "True Kinda Love Sleeve" },
+				["text"] = {
+					"Discarded pairs of suits",
+					"also {C:attention}level up",
+					"before switching suits"
+				}
+			},
+			["sleeve_busterb_hate"] = {
+				["name"] = { "Hateful Sleeve" },
+				["text"] = {
+					"Start with {C:busterb_Thomas,T:c_busterb_mugen}MUGEN{} and {C:busterb_secrets,T:c_busterb_trial}Trial",
+					"Beat a {C:busterb_gfreddy}Mythical Blind",
+					"to win instead"
+				},			},
+			["sleeve_busterb_hate_alt"] = {
+				["name"] = { "Hateful Sleeve" },
+				["text"] = {
+					"Upgrade the {C:chips}Chips{} and {C:mult}Mult{}",
+					"Operation to {B:busterb_bbblack,C:busterb_grand}Exponentiation",
+					"Required Score scales",
+					"{C:red}extremely fast{} for each Ante",
+				}
+			},
+			["sleeve_busterb_sttgl"] = {
+				["name"] = "Super Tengen Toppa Sleeve",
+				["text"] =  {
+					"Start with a {C:dark_edition}Negative",
+					"{C:busterb_secrets}Eldritch Joker",
+					"Of your choice",
+					"{C:red}-4{} Joker Slots"
+				},
+			},
+			["sleeve_busterb_sttgl_alt"] = {
+				["name"] = "Super Tengen Toppa Sleeve",
+				["text"] =  {
+					"The first card in each shop",
+					"is always {C:dark_edition}Negative{} and {C:attention}Free"
+				},
+			},
+			["sleeve_busterb_pep"] = {
+				["name"] = "Peppino's Play Box",
+				["text"] =  {
+					"{C:busterb_pizza}Pizzas{} appear in shop",
+					"more often",
+					"All {C:busterb_pizza}Pizzas{} have {C:green}+#1#{} Multiuse",
+					"{C:red}#2#{} Joker Slot"
+				},
+			},
+			["sleeve_busterb_pep_alt"] = {
+				["name"] = "Peppino's Play Box",
+				["text"] =  {
+					"Start with {C:busterb_dreamy}Peppino"
+				},
+			},
+		},		
 		["Other"] = {
 			["busterb_butterfly_seal"] = {
 				["name"] = "Butterfly Seal",
@@ -238,6 +338,18 @@ return {
 				["text"] = {"Create a Random Consumable",
 			"{C:inactive}(May overflow)"},
 			},
+			["sbe_busterb_tarot"] = {
+				["text"] = {"Create a {C:tarot}Tarot{} Card",
+			"{C:inactive}(May overflow)"},
+			},
+			["sbe_busterb_planet"] = {
+				["text"] = {"Create a {C:planet}Planet{} Card",
+			"{C:inactive}(May overflow)"},
+			},
+			["sbe_busterb_spectral"] = {
+				["text"] = {"Create a {C:spectral}Spectral{} Card",
+			"{C:inactive}(May overflow)"},
+			},
 			["sbe_busterb_rare_card"] = {
 				["text"] = {"Create a Random {C:busterb_gfreddy}Rare{} Consumable",
 			"{C:inactive}(May overflow)"},
@@ -278,16 +390,16 @@ return {
 			"of this Card's {C:attention}area"},
 			},
 			["sbe_busterb_hyperchips"] = {
-				["text"] = {"{B:busterb_bbblack,C:slib_echips}[#1#]#2#{} Chips"},
+				["text"] = {"{B:busterb_bbblack,C:slib_echips}#3##1##4##2#{} Chips"},
 			},
 			["sbe_busterb_hypermult"] = {
-				["text"] = {"{B:busterb_bbblack,C:slib_emult}[#1#]#2#{} Mult"},
+				["text"] = {"{B:busterb_bbblack,C:slib_emult}#3##1##4##2#{} Mult"},
 			},
 			["sbe_busterb_hyperasc"] = {
-				["text"] = {"{B:busterb_bbblack,C:busterb_gfreddy}[#1#]#2#{} Ascension Power"},
+				["text"] = {"{B:busterb_bbblack,C:busterb_gfreddy}#3##1##4##2#{} Ascension Power"},
 			},
 			["sbe_busterb_hypermoney"] = {
-				["text"] = {"{B:busterb_bbblack,C:busterb_gfreddy}$[#1#]#2#"},
+				["text"] = {"{B:busterb_bbblack,C:busterb_gfreddy}$#3##1##4##2#"},
 			},
 			["sbe_busterb_edollars"] = {
 				["text"] = {"{C:gold,B:busterb_bbblack}$^#1#{}"},
@@ -452,7 +564,7 @@ return {
 					"{C:gold}$50{} = {C:busterb_dreamy}Dreamy",
 					"{C:gold}$100{} = {C:legendary}Legendary",
 					"{C:gold}$500{} = {C:busterb_fantastic}Fantastic",
-					"{C:gold}$1000{} = {C:busterb_gfreddy}Rare Consumable",
+					"{C:gold}$1000{} = {C:busterb_gfreddy}Hidden Consumable",
 				}
             },
 			["undiscovered_bootleg"] = {
@@ -468,7 +580,7 @@ return {
 					"",
 					"It will create an {C:busterb_secrets}Eldritch{} Joker",
 					"When it is {C:attention}defeated",
-					"Doubles requirements when {C:red}disabled"
+					"{B:busterb_bbblack,C:busterb_bloodred}^^1.5{} requirements when {C:red}disabled"
 				}
 			},
 
@@ -615,7 +727,7 @@ return {
 			["j_busterb_golden_freddy"] = {
 				["name"] = "{V:1}GOLDEN FREDDY{}",
 				["text"] = {
-					"Spawn a {C:busterb_gfreddy}Rare Consumable",
+					"Spawn a {C:busterb_gfreddy}Hidden Consumable",
 					"When a {C:attention}Boss Blind{} is {C:attention}defeated{}",
 					"{C:inactive}(May overflow)",
 				},
@@ -700,7 +812,6 @@ return {
 			["j_busterb_vajram"] = {
 				["name"] = "{V:1}VAJRAM{}",
 				["text"] = {
-					"Give {X:busterb_bbblack,C:slib_emult}^Mult{} equal to {C:white,B:slib_emult}^Mult{}",
 					"Gain {B:slib_emult,C:white}^#3#{} Mult",
 					"per scoring card played,",
 					"Convert a portion of {C:white,B:slib_emult}^Mult{}",
@@ -732,10 +843,10 @@ return {
 				["name"] = "{C:gold}DREAM CATCHER PEACOCK{}",
 				["text"] = {
 					"{C:green}#3# in #4# chance{} to",
-					"apply {C:edition}Polychrome{} to",
+					"apply {C:dark_edition}Polychrome{} to",
 					"a scored card in hand",
 					"Gains {C:gold}+#2#{} Ascension Power",
-					"per scored {C:edition}Polychrome{} card",
+					"per scored {C:dark_edition}Polychrome{} card",
 					"{C:inactive}(Currently{} {C:gold}+#1#{C:inactive})",
 				},
 			},
@@ -765,7 +876,7 @@ return {
 					"when {C:attention}the score table catches on fire{}",
 					"{C:inactive}(Currently:{} {X:busterb_bbblack,C:busterb_secrets}^#1#{} {C:inactive}Chips and Mult)"},
 					{
-					"1. {C:attention}Increase adjacent Joker values{}","by {C:attention}a random value",
+					"1. Increase adjacent Jokers' {C:attention}values{}","by {C:attention}a random value",
 					"2. Gain random {C:white,X:slib_echips}^Chips{} and {C:white,X:slib_emult}^Mult{}",
 					"3. Random Tag",
 					"4. Remove Leftmost Joker's Stickers",
@@ -776,15 +887,19 @@ return {
 				},
 				},
 			},
-			["j_busterb_ruby"] = {
+			["j_busterb_crimbo"] = {
 				["name"] = {
-					"{C:busterb_eemult,s:2}Lord Ruby{}",
-					"Entropy Incarnate",
+					"{C:busterb_crimbograd,s:2}Crimbo{}",
+					[["I could take 'em"]],
 				},
 				["text"] = {
-					{"Using a non-{C:dark_edition}Negative{} Consumable",
-					"creates {C:attention}#1# {C:dark_edition}Negative{} Consumables",
-					"Consumables can be {C:white,X:busterb_gfreddy}Rare"},
+					{
+					"Gains a new",
+					"{C:busterb_grand,B:busterb_bbblack}Legendary{} Ability",
+					"after beating a",
+					"{C:attention}Boss Blind"
+				},{"Start with an {C:attention}extra",
+				" {C:busterb_grand,B:busterb_bbblack}Legendary{} Ability when {C:attention}obtained"}
 				},
 			},
 			["j_busterb_hawaii"] = {
@@ -794,47 +909,47 @@ return {
 				},
 				["text"] = {
 					{"This Joker has all the {C:busterb_secrets}Blessings{} of",
-					"{C:red}Chicot{}, {C:green}Perkeo{}, {C:gold}Yorick{}",
+					"{C:red}Chicot{}, {C:green}Perkeo{}, {C:attention}Yorick{}",
 					"{C:inactive}Canio{}, and {C:blue}Triboulet{}",
 					"{C:inactive}(Discarded: {C:attention}#2#{C:inactive}[#3#], Face Cards: {C:white,B:busterb_gfreddy}#7#{C:inactive})"},
 				{
 					"{C:red,s:1.25}Chicot's Will{}",
-					"Reduce the Boss Blind's {C:attention}chips by {C:attention}50%",
+					"Reduce the Boss Blind's",
+					"{C:attention}requirements{} by {C:attention}50%",
 					" ",
 					"{C:blue,s:1.25}Triboulet's Wits{}",
 					"{C:attention}Scored face cards{} give",
 					"{C:white,X:slib_emult}^Mult{} equal to all face cards in deck",
 					" ",
 					"{C:green,s:1.25}Perkeo's Spirit{}",
-					"Creates a {C:dark_edition}Negative{} {C:green}Perkeo{} at the end of shop",
+					"Creates a {C:dark_edition}Negative{}",
+					"{C:green}Perkeo{} at the end of shop",
 					" ",
 					"{C:inactive,s:1.25}Canio's Madness",
 					"Multiply money equal to all face cards in deck",
 					"when a {C:attention}face card{} is played and unscoring",
 					" ",
-					"{C:gold,s:1.25}Yorick's Truth{}",
+					"{C:attention,s:1.25}Yorick's Truth{}",
 					"Gain permanent {C:attention}+#5#{} card selection limit",
 					"after {C:attention}23{} cards have been discarded",
 				},
 				},
 			},
-			["j_busterb_notmario"] = {
+			["j_busterb_smg"] = {
 				["name"] = {
-					"{V:1,s:2}Triangle{}",
+					"{V:busterb_virusgrad,s:2}SMG9000{}",
 					[[It's a triangle.]],
 				},
 				["text"] = {
 					{
-						"When a {V:1}Card{C:attention} scales",
-						"scale this Joker",
-						"by the same amount",
-						"as the {C:attention}scalar value",
-						"of the {V:1}Card",
+						"{C:white,X:slib_emult}^#1#{} Mult for every",
+						"{B:busterb_bbblack,C:busterb_virusgrad}Infected{} card owned",
+						"{B:busterb_bbblack,C:busterb_virusgrad}Infected{} cards give {C:white,X:slib_emult}^#2#{} Mult"
 					},
 					{
-						"At the {C:attention}end of round",
-						"all owned Jokers",
-						"gain {C:white,B:1}+#1#{} values"
+						"{C:red}Fixed {C:green}#3# in #4#{} chance to {C:busterb_virusgrad,B:busterb_bbblack}Infect{}",
+						"Playing Cards when {C:attention}Pressing Play{}",
+						"or Other Jokers at {C:attention}End of Round"
 					},
 				},
 			},
@@ -887,16 +1002,32 @@ return {
 					{"{C:inactive,s:0.5}https://github.com/Aikoyori/Balatro-Aikoyoris-Shenanigans"}
 				},
 			},
-			["j_busterb_jade"] = {
+			["j_busterb_kori"] = {
 				["name"] = {
-					"{s:2,C:busterb_technopotentgradient}Jade",
-					'"I Have {X:busterb_bbblack,C:busterb_technopotentgradient}EVERY{C:busterb_technopotentgradient} Ability{}"',
+					"{s:2,C:busterb_bigbang}Kori Singularis",
+					'Reality Transmission',
 				},
 				["text"] = {
-					"Gains a random {C:busterb_technopotentgradient}Ability{}",
-					"upon {C:attention}selecting blind",
-					"{C:green}Random chance{} for it",
-					"to be {C:white,B:busterb_grand}Legendary"
+					{
+						"Use this Joker to create",
+						"an {C:planet}Interloper{} and {C:planet}Eden{} or",
+						"a {C:gold}Splendor{} and {C:gold}Supernova",
+						"{C:attention}Interchanges{} between uses"
+					},
+					{
+						"Scored {C:gold}Solar{} and {C:gold}Sun{} cards",
+						"Give {B:slib_echips,C:white}^Chips{} equal to the",
+						"Current {C:gold}Ascenion Power{}",
+					},
+					{
+						"Scored {C:planet}Nebular{} and {C:gold}Galaxy{} cards",
+						"Give {B:slib_emult,C:white}^Mult{} equal to the",
+						"Current {C:attention}Poker Hand's {C:planet}Level{}",
+					},
+					{"{C:busterb_bigbang,B:busterb_bbblack}^^#1#{} to all {C:planet}Poker Hand{C:attention} Values{} if hand",
+					"contains {C:attention}Both{} after {C:attention}pressing play",
+					"{C:busterb_bigbang,B:busterb_bbblack}+#2#{} when a {C:spectral}Black Hole{} is used"
+				},
 				},
 			},
 			["j_busterb_theia"] = {
@@ -906,16 +1037,19 @@ return {
 				},
 				--Each scored card doubles this Joker's multiplier for the hand, giving ^#1# Ascendant power per card.
 				["text"] = {
-					"Infinite {C:attention}card selection",
-					"All cards score and give {C:gold}+#1#{} Ascension Power",
-					"When a card scores, this Joker gains",
-					"{B:busterb_bbblack,C:busterb_gfreddy}X#3#{} {B:gold,C:white}XAscension Power{}",
- 				   	"Gives final {B:gold,C:white}XAscension Power{} on{C:attention} last card{}",
+					{"Infinite {C:attention}card selection",
+					"All cards score and",
+					"give {C:gold}+#1#{} Ascension Power"},
+					{"When a card scores, this Joker gains",
+					"{B:busterb_bbblack,C:busterb_gfreddy}X#3#{} {B:gold,C:white}XAscension Power{} and",
+ 				   	"Gives final {B:gold,C:white}XAscension Power{}",
+					"after scoring the {C:attention}last card{}",
 					"and {C:attention}resets{} back to base",
 					"after {C:attention}scoring a hand",
-				    "Gains {X:busterb_bbblack,C:busterb_gfreddy}+#4#{} starting {C:busterb_gfreddy}Multiplier{} on {C:attention}Boss Blinds",
+					"{C:inactive}(Also works on {C:red}debuffed cards{C:inactive})"},
+				    {"Gains {X:busterb_bbblack,C:busterb_gfreddy}+#4#{} starting {C:busterb_gfreddy}Multiplier{} on {C:attention}Boss Blinds",
 --					"Gives {X:busterb_bbblack,C:busterb_gfreddy}^#6#Ascension#6#Power{} equal to how many cards are played",
-					"{C:inactive}(Current Ascension Power: {X:gold,C:white}X#2#{}{C:inactive})",
+					"{C:inactive}(Current Ascension Power: {X:gold,C:white}X#2#{}{C:inactive})"},
 	--				"{C:inactive}(Current hand: {X:busterb_bbblack,C:busterb_gfreddy}#5#{C:inactive})"
 				},
 			},
@@ -1185,7 +1319,7 @@ return {
 				["name"] = "Carr",
 				["text"] = {
 					"After {C:attention}#1#{C:inactive}[#2#]{} hands,",
-					"create a {C:busterb_gfreddy}Rare Consumable",
+					"create a {C:busterb_gfreddy}Hidden Consumable",
 					"and {C:red}self-destruct"
 				},
 			},
@@ -1346,14 +1480,16 @@ return {
 			["j_busterb_asriel"] = {
 				["name"] = "{V:1}ASRIEL DREEMURR{}",
 				["text"] = {
-					"Free {C:spectral}Mega Spectral Pack{}",
+					{"Free {C:spectral}Mega Spectral Pack{}",
 					"in the shop",
-					"Gain {B:slib_emult,C:white}^#2#{} Mult when",
-					"a {C:busterb_gfreddy}Rare Consumable{} is used",
-					"When skipping a",
+					"{C:busterb_gfreddy}Hidden Consumables{}",
+					"show up more often"},
+					{"Gain {B:slib_emult,C:white}^#2#{} Mult when a",
+					"{C:busterb_gfreddy}Hidden Consumable{} is used"},
+					{"When skipping a",
 					"{C:attention}Booster Pack{} spawn a",
 					"{C:dark_edition}Negative {C:spectral}Spectral{} card",
-					"{C:inactive}(Currently {B:slib_emult,C:white}^#1#{C:inactive}){}",
+					"{C:inactive}(Currently {B:slib_emult,C:white}^#1#{C:inactive}){}"},
 				},
 			},
 			["j_busterb_peddito"] = {
@@ -1513,8 +1649,10 @@ return {
 			["j_busterb_skeletron"] = {
 				["name"] = "Skeletron",
 				["text"] = {
-					"Jokers cannot be {C:attention}destroyed",
-					"but can be {C:attention}sold"
+					"{X:red,C:white}X#1#{} {C:attention}Boss Blind{} size",
+					"When {C:attention}Boss Blind{} is beaten",
+					"Create a {C:dark_edition}Negative {C:busterb_dreamy}Slumber{}",
+					"card and {C:red}self-destruct",
 				},
 			},
 			["j_busterb_bf"] = {
@@ -1593,9 +1731,11 @@ return {
 			["j_busterb_nyancat"] = {
 				["name"] = "Nyan Cat",
 				["text"] = {
-					"Apply {C:edition}Holographic{} to a",
+					{"Apply {C:dark_edition}Holographic{} to a",
 					"random card at the",
-					"{C:attention}end of the round"
+					"{C:attention}end of the round", 
+					"Creates a {C:dark_edition}Holographic{}",
+					"playing card otherwise"},
 				},
 			},
 			["j_busterb_roz"] = {
@@ -1845,7 +1985,6 @@ return {
 	        },
 	      {"{V:1,s:2}#2#"}}
     },
-
 		},
 		["Bootleg"] = {
 			["c_busterb_stable"] = {
@@ -1967,18 +2106,16 @@ return {
 				},
 			},
 		},
-		["Spectral"] = {
-			["c_busterb_admin"] = {
+		["Machina"] = {
+						["c_busterb_admin"] = {
 				["name"] = "loadstring",
 				["text"] = {
-					"Your balance will be {C:red}inversed",
-					"and you are taken to the next {C:attention}ante",
-					"but in exchange, you get to",
-					"{C:green}run any command",
-					"{C:inactive,s:0.8}good luck figuring out how to use it",
-					"{C:inactive,s:0.6}yes it works, i tested this myself a number of times"
+					"{C:busterb_technopotentgradient}Your wish is my command."
 				},
 			},
+
+		},
+		["Spectral"] = {
 			["c_busterb_trial"] = {
 				["name"] = "Trial",
 				["text"] = {
@@ -2063,7 +2200,6 @@ return {
 				["text"] = {
 					"Create any {C:attention}Joker{} of",
 					"{C:busterb_Thomas,s:1.5}YOUR CHOICE{}",
-					"{s:0.5,C:inactive}(Must have room.)",
 				},
 			},
 			["c_busterb_dream"] = {
@@ -2077,8 +2213,9 @@ return {
 			["c_busterb_slumber"] = {
 				["name"] = "Slumber",
 				["text"] = {
-					"Creates a random {C:busterb_dreamy,E:2}Dreamy{} Joker",
-					"Set money to {C:red}-X$#1#{}"
+					"Creates a random",
+					"{C:busterb_dreamy,E:2}Dreamy{} Joker",
+					"Set money to {C:red}X$#1#{}"
 				},
 			},
 		},
@@ -2186,7 +2323,7 @@ return {
 		["v_busterb_treasure_hunter"] = {
 				["name"] = "Treasure Hunter",
 				["text"] = {
-					"{C:busterb_gfreddy}Rare Consumables{} can",
+					"{C:busterb_gfreddy}Hidden Consumables{} can",
 					"appear in the shop",
 					"{C:attention}+#1#{} Shop Slots"
 					},
@@ -2194,7 +2331,7 @@ return {
 		["v_busterb_thief"] = {
 				["name"] = "Rouge The Thief",
 				["text"] = {
-					"Used {C:busterb_gfreddy}Rare Consumables{} have",
+					"Used {C:busterb_gfreddy}Hidden Consumables{} have",
 					"a {C:green}#2# in #3#{} chance to",
 					"be {C:attention}duplicated{} upon use",
 					"{C:attention}+#1#{} Shop Slots"
@@ -2207,6 +2344,22 @@ return {
 				["name"] = "Atomic",
 				["text"] = {
 					"{B:1,C:white}^^#1#{} Mult",
+				},
+			},
+			["e_busterb_nuclear"] = {
+				["label"] = "Nuclear",
+				["name"] = "Nuclear",
+				["text"] = {
+					"{B:1,C:white}^^#1#{} Chips",
+				},
+			},
+			["e_busterb_virus"] = {
+				["label"] = "Infected",
+				["name"] = "Infected",
+				["text"] = {
+					"{B:red,C:white}X#1#{} Mult for each card",
+					"that is also {B:busterb_bbblack,C:busterb_virusgrad}Infected",
+					"{C:inactive}(Currently: {C:white,B:red}X#2#{C:inactive})"
 				},
 			},
 		},
@@ -2361,7 +2514,7 @@ return {
 				["name"] = "Infinite Soulabyss",
 				["text"] = {
 					"{C:red}Banish{} a selected Joker",
-					"to spawn a random {C:busterb_gfreddy}Rare Consumable"
+					"to spawn a random {C:busterb_gfreddy}Hidden Consumable"
 				},
 			},
 			["c_busterb_otw"] = {
@@ -2587,7 +2740,7 @@ return {
 				["name"] = "Rose Tag",
 				["text"] = {
 					"Gives a free {C:spectral}Spectral Pack",
-					"with {C:busterb_technopotentgradient,E:1}loadstring{} and {C:busterb_Thomas,E:1}MUGEN{}",
+					"with {C:busterb_grand,E:1}Fantasy{} and {C:busterb_Thomas,E:1}MUGEN{}",
 				},
 			},
 		},

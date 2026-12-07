@@ -25,16 +25,16 @@ local TDD = function()
     return suits
 end
 SMODS.Atlas {
-    key = "atlas_truekinda",
-    path = "truekinda.png",
+    key = "decks",
+    path = "deck.png",
     px = 71,
     py = 95
 }
-SMODS.Back {
+BustB.truekindadeck = SMODS.Back {
     key = "truekinda",
-    atlas = "atlas_truekinda",
+    atlas = "decks",
     pos = { x = 0, y = 0 },
-    config =  { bonus = 1 },
+    config =  { lv = 1, c = 10, m = 2 },
     apply = function(self, back)
 --[[
         G.E_MANAGER:add_event(Event({
@@ -114,9 +114,9 @@ end,
     if #check == 2 then
         local suit1 = check[1]
         local suit2 = check[2]
-
-        Spectrallib.level_suit(suit1, back, 1, 10, 2)
-        Spectrallib.level_suit(suit2, back, 1, 10, 2)
+        local lv, c, m = self.config.lv, self.config.c, self.config.m
+        Spectrallib.level_suit(suit1, back, lv, c, m)
+        Spectrallib.level_suit(suit2, back, lv, c, m)
         end
     end
 end,
@@ -132,16 +132,10 @@ end,
 
 --Deck #5 - The Deck of Absolute Hate
 
-SMODS.Atlas {
-    key = "atlas_hate",
-    path = "hate.png",
-    px = 71,
-    py = 95
-}
-SMODS.Back {
+BustB.hatedeck = SMODS.Back {
     key = "hate",
-    atlas = "atlas_hate",
-    pos = { x = 0, y = 0 },
+    atlas = "decks",
+    pos = { x = 0, y = 1 },
     config =  {
         trigger = false
     },
@@ -162,23 +156,17 @@ SMODS.Back {
         func = function()
         SMODS.add_card({ key = "c_busterb_trial" })
         SMODS.add_card({ key = "c_busterb_mugen" })
-        ease_x_ante_win(math.huge)
+        ease_hyper_ante_win(1e100,1e100)
         return true
     end
 }))
 end
 }
-SMODS.Atlas {
-    key = "atlas_sttgl",
-    path = "STTGL.png",
-    px = 71,
-    py = 95
-}
-SMODS.Back {
+BustB.sttgldeck = SMODS.Back {
     key = "sttgl",
-    atlas = "atlas_sttgl",
-    pos = { x = 0, y = 0 },
-    config = { joker_slot = -4 },
+    atlas = "decks",
+    pos = { x = 0, y = 2 },
+    config = { joker_slot = -4, start = true },
     loc_vars = function(self, info_queue, back)
     return {vars = { }}
     end,
@@ -213,7 +201,7 @@ SMODS.Back {
               no_materialize = true,
               modify_card = function(other_card, center)
                 other_card.sticker = get_joker_win_sticker(center)
-                busterb_create_select_card_ui(other_card, G.jokers, "e_negative")
+                busterb_create_select_card_ui(other_card, G.jokers, "e_negative", true)
               end,
               h_mod = 1.05,
             }
@@ -224,6 +212,33 @@ SMODS.Back {
     }))
     
 end,
-calculate = function(self, card, context)
+calculate = function(self, back, context)
 	end,
+}
+
+BustB.pepdeck = SMODS.Back {
+    key = "pep",
+    atlas = "decks",
+    pos = { x = 0, y = 3 },
+    config = { multiuse = 2, joker_slot = -1 },
+    loc_vars = function(self, info_queue, back)
+    return {vars = { self.config.multiuse, self.config.joker_slot }}
+    end,
+    apply = function(self, back)
+        G.GAME.pizza_rate = G.GAME.pizza_rate * 100
+    end,
+calculate = function(self, back, context)
+    if G.I and G.I.CARDAREA then
+    for _, area in ipairs(G.I.CARDAREA) do
+        if area and area.cards then
+            for _, v in ipairs(area.cards) do
+                if v.ability.set == "Pizza" and not v.ability.pep then
+                    v.ability.pep = true
+                    v.ability.cry_multiuse = (v.ability.cry_multiuse or 1) + self.config.multiuse
+                end
+            end
+        end
+    end
+end
+end,
 }

@@ -158,7 +158,7 @@ loc_vars = function(self, info_queue, card)
         delay(0.6)
     end,
     can_use = function(self, card)
-        return G.jokers and #G.jokers.cards < G.jokers.config.card_limit
+        return true
     end,
     draw = function(self, card, layer)
         if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
@@ -525,19 +525,18 @@ SMODS.Consumable {
 		return { vars = { colours = {SMODS.Gradients["busterb_grand"]} } }
 	end,
     use = function(self, card, area, copier)
-        G.E_MANAGER:add_event(Event({
-            trigger = 'before',
-               func = function()
-                mythical_blind_spawn()
-               return true
-           end
-        }))
-        delay(1)
-        G.blind_select:remove()
-        G.blind_prompt_box:remove()
+    G.E_MANAGER:add_event(Event({
+        trigger = "after",
+        delay = 0.2,
+        blocking = true,
+        func = function()
+            mythical_blind_spawn()
+            return true
+        end
+    }))
     end,
     can_use = function(self, card)
-            return G.STATE == G.STATES.BLIND_SELECT
+        return not G.GAME.blind.boss
     end,
     draw = function(self, card, layer)
         if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
@@ -546,15 +545,16 @@ SMODS.Consumable {
     end,
     demicolon_compat = true,
 	force_use = function(self, card, area)
+        if not G.GAME.blind.boss then
         G.E_MANAGER:add_event(Event({
-            trigger = 'before',
-               func = function()
-                mythical_blind_spawn()
-               return true
-           end
-        }))
-        delay(1)
-        G.blind_select:remove()
-        G.blind_prompt_box:remove()
+        trigger = "after",
+        delay = 0.2,
+        blocking = true,
+        func = function()
+            mythical_blind_spawn()
+            return true
+        end
+    }))
+    end
 	end,
 }

@@ -727,22 +727,87 @@ SMODS.Joker {
 SMODS.Joker {
     key = "skeletron",
     atlas = "joker_u",
-    blueprint_compat = false,
     pools = { ["bustjokers"] = true, ["all_bb_joker"] = true },
     rarity = 2,
     cost = 4,
+    discovered = true,
+    unlocked = true,
+    blueprint_compat = true, 
+    eternal_compat = true,
     pos = { x = 3, y = 4 },
-    attributes = { "bustb_s", "bustb_d", "all_bb", "bustj", "passive" },    
-    config = { extra = { }, immutable = {  } },
-    loc_vars = function(self, info_queue, card)
-        return { vars = {  } }
-    end,
+     attributes = { "bustb_d", "all_bb", "bustj", "boss_blind", "destroy_card", "generation", "spectral" },
+    config = { immutable = { boss_size = 5 } },
+    loc_vars = function(self, info_queue, center)
+    info_queue[#info_queue + 1] = { key = 'e_negative_consumable', set = 'Edition', config = { extra = 1 } }
+        info_queue[#info_queue+1] = G.P_CENTERS.c_busterb_slumber
+		return { vars = { center.ability.immutable.boss_size } }
+	end,
     calculate = function(self, card, context)
-        if context.joker_type_destroyed and (type(context.trigger) ~= "table" or not context.trigger.from_sell) then
-            local other_card = context.card
-            if other_card.ability.set == "Joker" then
-                return { no_destroy = true }
-            end
-        end
-    end
+    if context.setting_blind and not context.blueprint and context.blind.boss and not card.getting_sliced and not context.retrigger_joker and not context.repetition then
+			local eval = function(card)
+				return not card.REMOVED and not G.RESET_JIGGLES
+			end
+			juice_card_until(card, eval, true)
+			card.gone = false
+			G.GAME.blind.chips = G.GAME.blind.chips * card.ability.immutable.boss_size
+			G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+			G.HUD_blind:recalculate()
+			G.E_MANAGER:add_event(Event({
+				func = function()
+					G.E_MANAGER:add_event(Event({
+						func = function()
+							play_sound("timpani")
+							delay(0.4)
+							return true
+						end,
+					}))
+					SMODS.calculate_effect({message = "Good luck, Paisano!", colour = G.C.DARK_EDITION}, card)
+					return true
+				end,
+			}))
+		end
+		if
+			((context.end_of_round
+			and not context.individual
+			and not context.repetition
+            and not context.retrigger_joker
+			and not context.blueprint
+			and G.GAME.blind.boss)
+			or context.forcetrigger)
+			and not card.gone
+		then
+			G.E_MANAGER:add_event(Event({
+				trigger = "before",
+				delay = 0.0,
+				func = function()
+					SMODS.add_card{key = "c_busterb_slumber", edition = "e_negative"}
+					return true
+				end,
+			}))
+			if not SMODS.is_eternal(card) then
+				G.E_MANAGER:add_event(Event({
+					func = function()
+						play_sound("tarot1")
+						card.T.r = -0.2
+						card:juice_up(0.3, 0.4)
+						card.states.drag.is = true
+						card.children.center.pinch.x = true
+						G.E_MANAGER:add_event(Event({
+							trigger = "after",
+							delay = 0.3,
+							blockable = false,
+							func = function()
+								G.jokers:remove_card(card)
+								card:remove()
+								card = nil
+								return true
+							end,
+						}))
+						return true
+					end,
+				}))
+			end
+			card.gone = true
+		end
+	end,
 }

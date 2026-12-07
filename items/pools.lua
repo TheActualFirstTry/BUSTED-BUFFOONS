@@ -97,6 +97,25 @@ SMODS.ConsumableType{
     shop_rate = 0.05,
     select_card = 'consumeables'
 }
+
+SMODS.UndiscoveredSprite {
+    key = "Machina",
+    atlas = "atlas_undiscovered_boot",
+    pos = {
+        x = 0,
+        y = 0
+    },
+}
+SMODS.ConsumableType{
+    key = "Machina",
+    default = "c_busterb_admin",
+    cards = {},
+    collection_rows = { 4, 4 },
+    primary_colour = SMODS.Gradients["busterb_mach"],
+    secondary_colour = SMODS.Gradients["busterb_mach2"],
+    shop_rate = 0.000000000000000000000000000000000000000000000000000000000000000000005,
+}
+
 SMODS.ObjectType{
     key = "Fantastic",
     default = "j_busterb_spinel",
