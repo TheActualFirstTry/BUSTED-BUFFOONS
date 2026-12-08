@@ -1452,9 +1452,10 @@ SMODS.Joker{
 end
 
 
-if context.joker_main then
+if context.joker_main or context.forcetrigger then
         local total_asc = card.ability.extra.stack * card.ability.extra.x_asc
-                 G.E_MANAGER:add_event(Event({
+                if total_asc > 0 then
+                    G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     delay = 0.2,
                        func = function()
@@ -1475,7 +1476,8 @@ if context.joker_main then
                    end
                 }))
             SMODS.calculate_effect ({ asc = ((G.play and G.play.cards and #G.play.cards) or card.ability.extra.asc), remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR },card)
-            return { x_asc = total_asc, remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR, card = card }
+        return { x_asc = total_asc, remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR, card = card }
+    end
 end
 
 if context.after then
