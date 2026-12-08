@@ -1,6 +1,13 @@
 -- THANK YOU ASTRO
 
 function BustB.busterb_test()
+    			G.E_MANAGER:add_event(Event({
+				blockable = false,
+				func = function()
+					G.REFRESH_ALERTS = true
+					return true
+				end,
+			}))
     return { -- [[1]]
         n = G.UIT.ROOT,
         config = { align = 'cm', padding = 0.2, colour = HEX('3F3F3F'), outline = 1, outline_colour = HEX("1ac282"), r = 0.1 },
@@ -10,7 +17,7 @@ function BustB.busterb_test()
             config = { align = 'cm' },
             nodes = { --[[4]] {
                 n = G.UIT.R,
-                config = {minw = 1, minh = 1, padding = 0.15, colour = HEX('3F3F3F')},
+                config = { align = 'cl', minw = 1, minh = 1, padding = 0.15, colour = HEX('3F3F3F')},
                 nodes = { {
                 n = G.UIT.R,
                 config = { align = 'cl' },
@@ -23,14 +30,14 @@ function BustB.busterb_test()
             }, },
             }, {
                 n = G.UIT.R,
-                config = {minw = 1, minh = 1, padding = 0.15, colour = HEX('3F3F3F')},
+                config = {align = 'cm', minw = 1, minh = 1, padding = 0.15, colour = HEX('3F3F3F')},
                 nodes = {{
 						n = G.UIT.R,
 						nodes = {
 							create_text_input({
 								colour = HEX("1ac282"),
 								hooked_colour = darken(copy_table(HEX("1ac282")), 0.3),
-								w = 9,
+								w = 8,
 								h = 1,
 								max_length = 2500,
 								extended_corpus = true,
@@ -77,7 +84,23 @@ function BustB.busterb_test()
                         } } 
                     },
                 }
-                }, { --[[9]]
+                },--[[{ -- Doesn't fucking work for some reason
+                    n = G.UIT.C,
+                    config = {minw = 1, minh = 1, padding = 0.15, colour = HEX('3F3F3F')},
+                    nodes = {
+                        {
+                        n = G.UIT.R,
+                        config = { id = 'BBE', align = 'cm', minw = 2.5, padding = 0.1, r = 0.1, hover = true, colour = G.C.UI.BACKGROUND_INACTIVE, button = nil, func = 'busterb_can_clear', shadow = true, focus_args = { nav = 'wide', button = 'b' } },
+                        nodes = { {
+                            n = G.UIT.C,
+                            config = { align = 'cm', padding = 0, no_fill = true },
+                            nodes = { {
+                                n = G.UIT.T, config = { Bond = "Strong", text = localize("k_busterb_clear"), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, shadow = true, func = 'set_button_pip' or nil, focus_args = { button = 'b' } or nil }
+                            } }
+                        } } 
+                    },
+                }
+                },]] { --[[9]]
                     n = G.UIT.C,
                     config = {minw = 1, minh = 1, padding = 0.15, colour = HEX('3F3F3F')},
                     nodes = { --[[10]]
@@ -109,7 +132,6 @@ BustB.busterb_begin_test = function()
             offset = { x = 0, y = 10 },
             major = G.ROOM_ATTACH,
 			bond = "Weak",
-            no_esc = true,
 			instance_type = "POPUP",
         }
     })
@@ -173,7 +195,7 @@ G.FUNCS.busterb_can_clear = function(e)
     local func = true
     if func then
         e.config.button = 'clear_string'
-        e.config.colour = G.C.RED
+        e.config.colour = HEX("1ac282")
     else
         e.config.button = nil
     end

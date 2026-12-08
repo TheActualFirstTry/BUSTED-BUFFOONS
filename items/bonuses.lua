@@ -290,11 +290,11 @@ end
         end,
         calculate = function(self, card, eff_table, context)
         if context.joker_type_destroyed and context.card == self then
-            self.config.opdown = true
+            card.config.opdown = true
         end
         end,
         remove_from_deck = function (self, card, eff_table)
-            if self.config.opdown == true then
+            if card.config.opdown == true then
                 change_operator(-1)
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)

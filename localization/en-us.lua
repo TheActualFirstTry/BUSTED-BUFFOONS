@@ -49,6 +49,7 @@ return {
 			["k_busterb_back"] = "Back",
 			["k_busterb_enter"] = "Enter",
 			["k_busterb_help"] = "Help",
+			["k_busterb_clear"] = "Clear",
 			["k_busterb_mythical_blind"] = "Mythical Blind",
 			["k_busterb_mythical_blind_select"] = "MYTHICAL BLIND",
 			["k_busterb_gaia"] = "GAIA",
