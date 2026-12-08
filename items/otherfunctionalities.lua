@@ -100,7 +100,7 @@ function Game:update(dt)
         BustB.updoot = BustB.updoot + 1
         BustB.dtc = BustB.dtc - 0.010
         if G.GAME.busterb_bgdark == true then DTE("bgdark",0) end
-        if G.jokers and G.jokers.cards then
+        if G.jokers and G.jokers.cards and not G.pack_cards then
         G.GAME.gfind = false
         G.GAME.gafind = false
         for k,v in ipairs(G.jokers.cards) do
