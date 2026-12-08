@@ -992,7 +992,7 @@ if next(SMODS.find_mod("mayhem")) then assert(SMODS.load_file("items/crossmodshi
 --if next(SMODS.find_mod("Cryptid")) then return nil else assert(SMODS.load_file("items/uiforace.lua"))() end
 
 -- CardSleeves
-if next(SMODS.find_mod("CardSleeves")) then assert(SMODS.load_file("items/crossmodshit/silencedenhancement.lua"))() assert(SMODS.load_file("items/crossmodshit/sleeves.lua"))() end
+if next(SMODS.find_mod("CardSleeves")) then assert(SMODS.load_file("items/crossmodshit/sleeves.lua"))() end
 
 -- Entropy
 --[[
