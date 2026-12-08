@@ -761,7 +761,7 @@ SMODS.Joker {
 							return true
 						end,
 					}))
-					SMODS.calculate_effect({message = "Good luck, Paisano!", colour = G.C.DARK_EDITION}, card)
+					SMODS.calculate_effect({message = "Good luck...", colour = G.C.DARK_EDITION}, card)
 					return true
 				end,
 			}))
