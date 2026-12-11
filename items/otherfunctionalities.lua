@@ -424,15 +424,38 @@ local _, key = pseudorandom_element(SMODS.Rarities, seed)
     SMODS.add_card { set = "Joker", rarity = key, edition = edition or nil, area = G.jokers }
 end
 
-function BustB.rarespawn(seed)
-BustB.rarepool = {}
-for _,v in ipairs(G.P_CENTER_POOLS.Consumeables) do
-    if v.hidden and not ( v.set == "jen_omegaconsumable" or v.set == "jen_ability" ) and v.key ~= "c_busterb_admin" then BustB.rarepool[#BustB.rarepool+1] = v.key end
-end
-BustB.rare_random_key = pseudorandom_element(BustB.rarepool, seed)
-if BustB.rare_random_key then SMODS.add_card({key = BustB.rare_random_key}) end
+function BustB.rarespawn(seed, bool)
+    BustB.rarepool = {}
+    for _, v in ipairs(G.P_CENTER_POOLS.Consumeables) do
+        if v.hidden and not (v.set == "jen_omegaconsumable" or v.set == "jen_ability") then
+            if not (bool == true and v.key == "c_busterb_admin") then
+                BustB.rarepool[#BustB.rarepool + 1] = v.key
+            end
+        end
+    end
+
+    local reseed = type(seed) == "string" and pseudoseed(seed) or seed
+    BustB.rare_random_key = pseudorandom_element(BustB.rarepool, reseed)
+    if BustB.rare_random_key then
+        SMODS.add_card({ key = BustB.rare_random_key })
+    end
 end
 
+function BustB.rndjkr(seed)
+    local pool = {}
+    for _, v in ipairs(G.P_CENTER_POOLS.Joker) do
+        if not v.no_collection then
+            pool[#pool + 1] = v.key
+        end
+    end
+
+        local reseed = type(seed) == "string" and pseudoseed(seed) or seed
+        local key = pseudorandom_element(pool, reseed)
+
+    if key then
+        return SMODS.add_card({ key = key })
+    end
+end
 BustB.mythic = false
 
 function mythical_blind_spawn()
@@ -511,7 +534,6 @@ function mythical_blind_spawn()
                                                     hold = 1,
                                                     major = G.ROOM_ATTACH,
                                                     backdrop_colour = G.P_BLINDS[g].boss_colour,
-                                                    colour = G.C.WHITE,
                                                     align = "cm",
                                                     offset = { x = x, y = y - 1 }
                                                 })
@@ -529,7 +551,6 @@ function mythical_blind_spawn()
                                                     hold = 1,
                                                     major = G.ROOM_ATTACH,
                                                     backdrop_colour = G.C.WHITE,
-                                                    colour = G.C.WHITE,
                                                     align = "cm",
                                                     offset = { x = x, y = y - 1 }
                                                 })
@@ -552,7 +573,6 @@ function mythical_blind_spawn()
                                         scale = 2,
                                         hold = 1.5,
                                         backdrop_colour = G.C.CLEAR,
-                                        colour = G.C.WHITE,
                                         align = 'cm',
                                         major = G.ROOM_ATTACH,
                                         offset = { x = 0, y = 0.5 }

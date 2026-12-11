@@ -265,20 +265,12 @@ SMODS.Joker{
     end,
     calculate = function(self, card, context)
         if context.end_of_round and context.main_eval and context.beat_boss or context.forcetrigger then
---[[
-            local pool = {}
-                    for _,v in ipairs(G.P_CENTER_POOLS.Consumeables) do
-                      if v.hidden  and not ( v.set == "jen_omegaconsumable" or v.set == "jen_ability" ) then pool[#pool+1] = v.key end
-                end
-                local random_key = pseudorandom_element(pool, "random_rare_consumeable")
-                    if random_key then SMODS.add_card{key = random_key} end
---]]
-                    BustB.rarespawn("busterb_gfreddy")
+                    BustB.rarespawn("busterb_gfreddy",true)
                     return {
-                    message = "Har Har Har!",
+                    message = localize("k_busterb_gfreddy"),
                     sound = "busterb_gfreddygiggle",
                     colour = SMODS.Gradients["busterb_GoldenFreddyGradient"],
-                   card = card
+                    card = card
                 }
             end
         end

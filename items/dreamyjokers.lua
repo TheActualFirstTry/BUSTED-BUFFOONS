@@ -263,9 +263,10 @@ SMODS.Joker {
       card.ability.extra.triggered = false
     end
     if (context.skipping_booster and not context.blueprint) or context.forcetrigger then
-        local left, right = card.area.cards[card.rank-1], card.area.cards[card.rank+1]
+        local left = card.area.cards[card.rank-1]
+        local right = card.area.cards[card.rank+1]
                 if left and left.config.center.key ~= "j_busterb_peridot" then
-					Spectrallib.manipulate(right, { value = card.ability.extra.vm })
+					Spectrallib.manipulate(left, { value = card.ability.extra.vm })
                 SMODS.calculate_effect({ message = "X" ..card.ability.extra.vm, colour = G.C.FILTER}, left)
 				end 
                 if right and right.config.center.key ~= "j_busterb_peridot" then

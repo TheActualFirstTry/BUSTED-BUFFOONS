@@ -46,6 +46,7 @@ return {
 			["k_busterb_cmd"] = "Command Prompt",
 			["k_busterb_cmd_desc"] = "Enter a command of your choice.",
 			["k_busterb_cmd_empty"] = "Enter Here",
+			["k_busterb_gfreddy"] = "Har har har!",
 			["k_busterb_back"] = "Back",
 			["k_busterb_enter"] = "Enter",
 			["k_busterb_help"] = "Help",
@@ -353,6 +354,12 @@ return {
 			},
 			["sbe_busterb_rare_card"] = {
 				["text"] = {"Create a Random {C:busterb_gfreddy}Rare{} Consumable",
+				"at the {C:attention}end of round",
+			"{C:inactive}(May overflow)"},
+			},
+			["sbe_busterb_random_joker"] = {
+				["text"] = {"Create any {C:attention}Joker{} without limits",
+				"at the {C:attention}end of round",
 			"{C:inactive}(May overflow)"},
 			},
 			["sbe_busterb_x_selfmanip"] = {
@@ -880,7 +887,7 @@ return {
 					"1. Increase adjacent Jokers' {C:attention}values{}","by {C:attention}a random value",
 					"2. Gain random {C:white,X:slib_echips}^Chips{} and {C:white,X:slib_emult}^Mult{}",
 					"3. Random Tag",
-					"4. Remove Leftmost Joker's Stickers",
+					"4. Random {C:busterb_technopotentgradient}Ability{} for a random Joker",
 					"5. Random {C:dark_edition}Negative{} Consumable",
 					"6. Random {C:dark_edition}Negative{} Joker",
 					"7. {C:dark_edition}+#3#{} Joker Slots",

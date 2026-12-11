@@ -1181,18 +1181,22 @@ SMODS.Joker {
     end,
 
     calculate = function(self, card, context)
-        --Spawn a random free voucher in the shop.
         if context.starting_shop and not card.ability.extra.triggered then
-            local vpool = {}
-            for k,v in ipairs(G.P_CENTER_POOLS.Voucher) do
-                vpool[#vpool+1] = v.key
-            end
-            if #vpool > 1 then
-            local rnd = pseudorandom_element(vpool,"busterb_dreamena")
-                local voucher = SMODS.add_voucher_to_shop(rnd)
+    local pool = {}
+    for _, v in ipairs(G.P_CENTER_POOLS.Voucher) do
+        if not v.no_collection then
+            pool[#pool + 1] = v.key
+        end
+    end
+
+        local reseed = type(seed) == "string" and pseudoseed(seed) or seed
+        local key = pseudorandom_element(pool, reseed)
+
+    if key then            
+                local voucher = SMODS.add_voucher_to_shop(key, false)
                 voucher.cost = 0
+    end
                 card.ability.extra.triggered = true
-            end
         end
         -- Buying a voucher increases moneys and joker slots
         if (context.buying_card and context.card.ability.set == "Voucher") or context.forcetrigger then

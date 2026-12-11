@@ -123,24 +123,25 @@ end
     Spectrallib.BonusEffect {
         key = "rare_card",
         calculate = function(self, card, eff_table, context)
-        if context.joker_main or (context.main_scoring and context.cardarea == G.play) or context.forcetrigger then
-                local pool = {}
-                    for _,v in ipairs(G.P_CENTER_POOLS.Consumeables) do
-                      if v.hidden  and not ( v.set == "jen_omegaconsumable" or v.set == "jen_ability" ) then pool[#pool+1] = v.key end
-                end
-                local random_key = pseudorandom_element(pool, "random_rare_consumeable")
-                    if random_key then local c = SMODS.add_card{key = random_key}
-                return {
-                    message = "Added!",
-                    colour = SMODS.Gradients["busterb_GoldenFreddyGradient"],
-                   card = c
-                }
-            end
+        if ((context.end_of_round and context.main_eval) or context.forcetrigger) then
+            BustB.rarespawn("busterb_rarespawn")
         end
     end,
         loc_vars = s_loc_vars,
         attributes = { "generation" }
     }
+    
+    Spectrallib.BonusEffect {
+        key = "random_joker",
+        calculate = function(self, card, eff_table, context)
+        if ((context.end_of_round and context.main_eval) or context.forcetrigger) then
+            BustB.rndjkr("busterb_rndspawn")
+        end
+    end,
+        loc_vars = s_loc_vars,
+        attributes = { "generation" }
+    }
+    
     Spectrallib.BonusEffect {
         key = "hand_level",
         calculate = function(self, card, eff_table, context)
@@ -797,8 +798,8 @@ end
     {key = "busterb_hand_level", min = 1, max = 100},
     {key = "busterb_ascend", min = 1, max = 20},
     {key = "busterb_plus_hands", min = 1, max = 100},
-    {key = "busterb_x_hands", min = 2, max = 10},
     {key = "busterb_all_asc", min = 1, max = 10},
+    {key = "busterb_x_hands", min = 2, max = 10},
     {key = "busterb_all_hands", min = 1, max = 10},
     {key = "busterb_tarot"},
     {key = "busterb_planet"},
@@ -872,7 +873,6 @@ end
 BustB.busted_effects = {
     {key = "busterb_x_adj_joker", min = 12, max = 150, factor = 0.1},
     {key = "busterb_plus_adj_joker", min = 1, max = 250},
-    {key = "busterb_e_adj_joker", min = 105, max = 1250, factor = 0.01},
     {key = "sbe_busterb_hypermoney", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
     {key = "sbe_busterb_hyperchips", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
     {key = "sbe_busterb_hypermult", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
@@ -886,6 +886,8 @@ BustB.busted_effects = {
     {key = "sbe_busterb_deckspawn"},
     {key = "busterb_rare_card"},
     {key = "busterb_random_jade"},
+    {key = "slib_echips", min = 105, max = 1250, factor = 0.01, },
+    {key = "slib_emult", min = 110, max = 1350, factor = 0.01, },
 }
 
 function BustB.poll_busted_eff(seed)

@@ -494,6 +494,145 @@ SMODS.Joker{
 end
 }
 
+BustB.gr_rarity_map = {
+    Common = 'Rare',
+    Uncommon = 'Rare',
+    cry_cursed = 'cry_exotic',
+    crp_abysmal = 'crp_mythic',
+    unik_detrimental = 'unik_ancient',
+    valk_supercursed = 'valk_exquisite',
+    jen_junk = 'Rare',
+    jen_omegatranscendent = 'cry_exotic',
+    jen_omnipotent = 'cry_exotic',
+    jen_transcendent = 'cry_exotic',
+    jen_ritualistic = 'cry_exotic',
+    jen_miscellaneous = 'Rare',
+    bos_transcendent = 'bos_exotic',
+    bos_miscellaneous = 'Rare',
+    gj_detri = "gj_uniq",
+    ocstobal_challengeexclusive = "ocstobal_omega",
+    ocstobal_absolute_curse = "ocstobal_beyondexotic",
+    ocstobal_cursed = "ocstobal_unique"
+}
+
+function BustB.get_gr_consumables()
+    if not BustB.gr_consumable_pool then
+        BustB.gr_consumable_pool = {}
+        for _, v in ipairs(G.P_CENTER_POOLS.Consumeables) do
+            if not (v.set == "jen_omegaconsumable" or v.set == "jen_ability") then
+                BustB.gr_consumable_pool[#BustB.gr_consumable_pool + 1] = v.key
+            end
+        end
+    end
+    return BustB.gr_consumable_pool
+end
+
+function BustB.gr_calculate(self, card, context)
+    if context.joker_main then
+        return {
+            echips = card.ability.extra.chipmult,
+            emult = card.ability.extra.chipmult,
+        }
+    end
+
+    if ((SMODS.last_hand_oneshot and context.after) and context.main_eval and not context.blueprint) or context.forcetrigger then
+        local roll = pseudorandom(pseudoseed("busterb_grahkon"), 1, 8)
+        local grad = SMODS.Gradients["busterb_grahkongradient"]
+                    G.E_MANAGER:add_event(Event({
+                    trigger = 'after',
+                    delay = 0.2,
+                       func = function()
+                play_sound("busterb_bang", 1, 0.9)
+                attention_text({
+                       text = tostring(roll),
+                       scale = 2,
+                       hold = 2,
+                       backdrop_colour = grad,
+                       align = 'cm',
+                       major = card,
+                       offset = {x = 0, y = G.CARD_H}
+                })
+                card:juice_up(0.3,0.5)
+                G.ROOM.jiggle = G.ROOM.jiggle + 35
+                       return true
+                   end
+                }))
+        if roll == 1 and card.area and card.rank then
+            local grahkonvm = pseudorandom(pseudoseed("busterb_grahkonvm"), card.ability.immutable.vmin, card.ability.immutable.vmax) / 100
+            local left, right = card.area.cards[card.rank - 1], card.area.cards[card.rank + 1]
+            if left then
+                Spectrallib.manipulate(left, { value = grahkonvm })
+                SMODS.calculate_effect({ message = "X" .. grahkonvm, colour = grad }, left)
+            end
+            if right then
+                Spectrallib.manipulate(right, { value = grahkonvm })
+                SMODS.calculate_effect({ message = "X" .. grahkonvm, colour = grad }, right)
+            end
+
+        elseif roll == 2 then
+            local grahkoncm = pseudorandom(pseudoseed("busterb_grahkoncm"), card.ability.immutable.cmmin, card.ability.immutable.cmmax) / 100
+            SMODS.scale_card(card, {
+                ref_table = card.ability.extra,
+                ref_value = "chipmult",
+                scalar_value = "gain",
+                scalar_table = { gain = grahkoncm },
+                scaling_message = {
+                    message = "^" .. (card.ability.extra.chipmult + grahkoncm) .. " Mult",
+                    colour = grad
+                }
+            })
+
+        elseif roll == 3 then
+            BustB.tagspawning("busterb_grahkon")
+
+        elseif roll == 4 then
+            local jkr = pseudorandom_element(G.jokers.cards, 'busterb_grk')
+                    Spectrallib.add_bonus_effect(jkr, BustB.poll_BB_effect_jade("busterb_jade") )
+                        G.E_MANAGER:add_event(Event({
+						trigger = 'before',
+						delay = 0.5 + math.random() * 0.4,
+						func = function()
+							attention_text({
+								text = localize("k_upgrade_ex"),
+								scale = 1,
+                                hold = 1.5,
+                                backdrop_colour = G.C.BLACK,
+								colour = G.C.DARK_EDITION,
+								align = 'cm',
+								major = jkr,
+								offset = {x = 0, y = 0}
+							})
+							play_sound('busterb_mus',1, 0.5)
+							jkr:juice_up(1, 0.2)
+							G.ROOM.jiggle = G.ROOM.jiggle + 20
+							return true
+                        end
+					}))
+        elseif roll == 5 then
+            local random_key = pseudorandom_element(BustB.get_gr_consumables(), "ruby")
+            if random_key then
+                SMODS.add_card({ key = random_key, edition = 'e_negative', area = G.consumeables })
+            end
+
+        elseif roll == 6 then
+            local _, key = pseudorandom_element(SMODS.Rarities, "cogito")
+            key = BustB.gr_rarity_map[key] or key
+            SMODS.add_card({ set = "Joker", rarity = key, edition = 'e_negative', area = G.jokers })
+
+        elseif roll == 7 then
+            G.jokers:change_size(math.min(100, card.ability.extra.slots))
+
+        elseif roll == 8 then
+            G.consumeables:change_size(math.min(100, card.ability.extra.slots))
+        end
+    end
+end
+
+
+--Mayhem Failsafe
+
+if not next(SMODS.find_mod("mayhem")) then
+
 SMODS.Atlas {
   key = "Grahkon",
   path =  "Grahkon.png",
@@ -533,138 +672,36 @@ SMODS.Joker{
 --        info_queue[#info_queue+1] = {key = "grahkon_list", set = "Other"}
         return { vars = { number_format(card.ability.extra.chipmult), grahkonvm, number_format(card.ability.extra.slots) } }
     end,
-    calculate = function (self, card, context)
-        if context.joker_main then
-            return{
-                echips = card.ability.extra.chipmult,
-                emult = card.ability.extra.chipmult,
-            }
-        end
-        if (SMODS.last_hand_oneshot and context.after and context.main_eval and not context.blueprint) or context.forcetrigger then
-            local grahkon = pseudorandom(pseudoseed("busterb_grahkon"), 1, 8)
-            if grahkon == 1 then
-                SMODS.calculate_effect({
-                message = "1",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
+    calculate = BustB.gr_calculate
+}
+
+else
+
+SMODS.Joker{
+    display = {name = "Grahkon", colour = G.C.GRAHKON},
+    key = "grahkon",
+    rarity = "busterb_Eldritch",
+    pools = { ["all_bb_joker"] = true},
+    atlas = "secjkr",
+    pos = { x = 0, y = 6 },
+    soul_pos = { x = 1, y = 6, extra = { x = 2, y = 6 } },
+    cost = 1e50,
+    discovered = true,
+    unlocked = true,
+    blueprint_compat = false,
+    demicolon_compat = true,
+    eternal_compat = true,
+    attributes = { "eldritch", "bustj", "all_bb", "emult", "echips", "generation", "consumeables", "value_manip", "chance", "tag", "joker_slot"},
+    config = { extra = { slots = 2, chipmult = 2, }, immutable = { vmin = 10, vmax = 1000, cmmin = 10, cmmax = 1000, vm = 2 } },
+    loc_vars = function(self, info_queue, card)
             local grahkonvm = (pseudorandom(pseudoseed("busterb_grahkonvm"), card.ability.immutable.vmin, card.ability.immutable.vmax) / 100)
-                local left, right = card.area.cards[card.rank-1], card.area.cards[card.rank+1]
-                if left then
-					Spectrallib.manipulate(right, { value = grahkonvm })
-                SMODS.calculate_effect({ message = "X" ..grahkonvm, colour = SMODS.Gradients["busterb_grahkongradient"]}, left)
-				end 
-                if right then
-					Spectrallib.manipulate(right, { value = grahkonvm })
-                SMODS.calculate_effect({ message = "X".. grahkonvm, colour = SMODS.Gradients["busterb_grahkongradient"]}, right)
-				end
-        end
-        if grahkon == 2 then
-                SMODS.calculate_effect({
-                message = "2",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-            local grahkoncm = (pseudorandom(pseudoseed("busterb_grahkonvm"), card.ability.immutable.cmmin, card.ability.immutable.cmmax) / 100)
-            SMODS.scale_card(card, {
-                ref_table = card.ability.extra,
-                ref_value = "chipmult",
-                scalar_value = "gain",
-                scalar_table = { gain = grahkoncm + card.ability.extra.chipmult },
-                scaling_message = {
-                    message = "^" .. card.ability.extra.chipmult .. " Mult",
-                    colour = SMODS.Gradients["busterb_grahkongradient"]
-                }
-            })
-    end
-    if grahkon == 3 then
-                SMODS.calculate_effect({
-                message = "3",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-        BustB.tagspawning("busterb_grahkon")
-    end
-    if grahkon == 4 then
-                SMODS.calculate_effect({
-                message = "4",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-        for i, v in pairs(SMODS.Sticker.obj_table) do
-            if context.other_card ~= self and context.other_card == G.jokers.cards[1] then
-            local jkr = {}
-			    for i = 1, #G.jokers.cards do
-				    if G.jokers.cards[i] ~= card then
-					    jkr[#jokers + 1] = G.jokers.cards[i]
-    				end
-	    		end
-                            jkr:remove_sticker(i)
-                        end
-                    end
-                end
-                if grahkon == 5 then
-                SMODS.calculate_effect({
-                message = "5",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-                    local pool = {}
-                    for _,v in ipairs(G.P_CENTER_POOLS.Consumeables) do
-                      if not ( v.set == "jen_omegaconsumable" or v.set == "jen_ability" ) then pool[#pool+1] = v.key end
-                end
-            local random_key = pseudorandom_element(pool, "ruby")
-                    if random_key then SMODS.add_card{key = random_key} end
-            end
-            if grahkon == 6 then
-                SMODS.calculate_effect({
-                message = "6",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-                                    local rarity_map = {
-  Common = 'Rare',
-  Uncommon = 'Rare',
-  cry_cursed = 'cry_exotic',
-  crp_abysmal = 'crp_mythic',
-  unik_detrimental = 'unik_ancient',
-  valk_supercursed = 'valk_exquisite',
-  jen_junk = 'Rare',
-  jen_omegatranscendent = 'cry_exotic',
-  jen_omnipotent = 'cry_exotic',
-  jen_transcendent = 'cry_exotic',
-  jen_ritualistic = 'cry_exotic',
-  jen_miscellaneous = 'Rare',
-  bos_transcendent = 'bos_exotic',
-  bos_miscellaneous = 'Rare',
-  gj_detri = "gj_uniq",
-  ocstobal_challengeexclusive = "ocstobal_omega",
-  ocstobal_absolute_curse = "ocstobal_beyondexotic",
-  ocstobal_cursed = "ocstobal_unique"
+--        info_queue[#info_queue+1] = {key = "grahkon_list", set = "Other"}
+        return { vars = { number_format(card.ability.extra.chipmult), grahkonvm, number_format(card.ability.extra.slots) } }
+    end,
+    calculate = BustB.gr_calculate
 }
-local _, key = pseudorandom_element(SMODS.Rarities, "cogito")
-           key = rarity_map[key] or key
-        local card = SMODS.add_card { set = "Joker", rarity = key, edition = 'e_negative', area = G.jokers }
-            end
-            if grahkon == 7 then
-                SMODS.calculate_effect({
-                message = "7",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-                G.jokers:change_size(math.min(100, card.ability.extra.slots))
-            end
-            if grahkon == 8 then
-                SMODS.calculate_effect({
-                message = "8",
-                colour = SMODS.Gradients["busterb_grahkongradient"],
-                card = card
-            })
-                G.consumeables:change_size(math.min(100, card.ability.extra.slots))
-            end
-        end
+
 end
-}
 
 SMODS.Joker{
     display = {name = "Hawaii", colour = G.C.GRANDIOSE},
