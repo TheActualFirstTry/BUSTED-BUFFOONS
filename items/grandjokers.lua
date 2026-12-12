@@ -837,7 +837,7 @@ SMODS.Joker{
     end,
     calculate = function(self, card, context)
         if context.create_shop_card then --1
-            if SMODS.pseudorandom_probability(card, 'busterb_caine', card.ability.immutable.chance, card.ability.immutable.odds, 'busterb_caine', true) then --2
+            if pseudorandom('busterb_caine') < (card.ability.immutable.chance / card.ability.immutable.odds) then --2
             local setpool = {
                 "Voucher",
                 "Booster",

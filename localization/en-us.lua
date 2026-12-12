@@ -1882,9 +1882,10 @@ return {
 			["j_busterb_steve"] = {
 				["name"] = "Steve",
 				["text"] = {
-					"Gains {C:white,X:mult}X#2#{} Mult when a",
+					{"All Food Jokers have {C:attention}higher shop rate"},
+					{"Gains {C:white,X:mult}X#2#{} Mult when a",
 					"{C:attention}Food Joker{} is sold",
-					"{C:inactive}(Currently: {C:white,X:mult}X#1#{C:inactive})"
+					"{C:inactive}(Currently: {C:white,X:mult}X#1#{C:inactive})"}
 				},
 			},
 			["j_busterb_pomni"] = {

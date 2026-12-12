@@ -453,7 +453,7 @@ function BustB.rndjkr(seed)
         local key = pseudorandom_element(pool, reseed)
 
     if key then
-        return SMODS.add_card({ key = key })
+        return SMODS.add_card({ key = key, area = G.jokers })
     end
 end
 BustB.mythic = false
@@ -1197,4 +1197,30 @@ for i = 1, 5 do
             end
         }))
 
+end
+
+BustB.busterb_steve_chance = 0.25
+
+local create_card_ref = create_card
+function create_card(_type, area, legendary, _rarity, skip_materialize, soulable, forced_key, key_append)
+    if _type == 'Joker' and not forced_key and next(SMODS.find_card('j_busterb_steve')) then
+        if pseudorandom('food_boost' .. G.GAME.round_resets.ante) < BustB.busterb_steve_chance then
+            local food_keys = SMODS.get_attribute_pool('food')
+            local valid_foods = {}
+
+            for _, key in ipairs(food_keys) do
+                local center = G.P_CENTERS[key]
+                if center and center.unlocked and (not G.GAME.used_jokers[key] or next(SMODS.find_card('j_ring_master'))) then
+                    if not center.in_pool or center:in_pool() then
+                        table.insert(valid_foods, key)
+                    end
+                end
+            end
+
+            if #valid_foods > 0 then
+                forced_key = pseudorandom_element(valid_foods, pseudoseed('food_pick' .. G.GAME.round_resets.ante))
+            end
+        end
+    end
+    return create_card_ref(_type, area, legendary, _rarity, skip_materialize, soulable, forced_key, key_append)
 end

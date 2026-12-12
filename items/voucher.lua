@@ -462,8 +462,13 @@ SMODS.Voucher {
     requires = { "v_busterb_endurance" },
     config = { extra = { shop_size = 5 }, immutable = { chance = 1, odds = 50 } },
     loc_vars = function(self, info_queue, card)
-        local chance, odds = SMODS.get_probability_vars(card, card.ability.immutable.chance, card.ability.immutable.odds, 'busterb_treasure_hunter')
-        return { vars = { card.ability.extra.shop_size, chance, odds } }
+        return {
+            vars = {
+                card.ability.extra.shop_size,
+                card.ability.immutable.chance,
+                card.ability.immutable.odds
+            }
+        }
     end,
     redeem = function(self, card)
         G.E_MANAGER:add_event(Event({
@@ -474,40 +479,41 @@ SMODS.Voucher {
         }))
     end,
     calculate = function(self, card, context)
-        if context.create_shop_card then --1
-            card:juice_up(0.3, 0.5)
-            if SMODS.pseudorandom_probability(card, 'busterb_treasure_hunter', card.ability.immutable.chance, card.ability.immutable.odds, 'busterb_treasure_hunter', true) then --2
+        if context.create_shop_card then
+            if pseudorandom('busterb_treasure_hunter') < (card.ability.immutable.chance / card.ability.immutable.odds) then
+                card:juice_up(0.3, 0.5)
                 return {
                     shop_create_flags = {
-                        key = SMODS.poll_object{
-                       type = "Consumeables",
-                    filter = function(pool)
-                    local t = {}
-                local all_unavailable = true
-                for _, obj in ipairs(G.P_CENTER_POOLS.Consumeables) do
-                  if obj.hidden or obj.key == "c_soul" or obj.key == "c_black_hole" then
-                    if SMODS.add_to_pool(obj.key) and (not G.GAME.used_jokers[obj.key] or SMODS.showman(obj.key)) then
-                      t[#t+1] = obj.key
-                      all_unavailable = false
-                    else
-                      t[#t+1] = "UNAVAILABLE"
-                    end
-                  end
-                end
-                if all_unavailable then
-                  return { { key = "c_soul", type = "Consumeables" } }
-                else
-                  return t
-                end
-                end,
-                chance = 0.75
-                },
+                        key = SMODS.poll_object({
+                            type = "Consumeables",
+                            filter = function(pool)
+                                local t = {}
+                                local all_unavailable = true
+                                for _, obj in ipairs(G.P_CENTER_POOLS.Consumeables) do
+                                    if obj.hidden or obj.key == "c_soul" or obj.key == "c_black_hole" then
+                                        if SMODS.add_to_pool(obj.key) and (not G.GAME.used_jokers[obj.key] or SMODS.showman(obj.key)) then
+                                            t[#t + 1] = obj.key
+                                            all_unavailable = false
+                                        else
+                                            t[#t + 1] = "UNAVAILABLE"
+                                        end
+                                    end
+                                end
+                                if all_unavailable then
+                                    return { { key = "c_soul", type = "Consumeables" } }
+                                else
+                                    return t
+                                end
+                            end,
+                            chance = 0.75
+                        }),
+                    }
                 }
-            }
-        end--2
-    end--1
-end,
+            end
+        end
+    end,
 }
+
 SMODS.Voucher {
     key = "thief",
     atlas = "vouch",

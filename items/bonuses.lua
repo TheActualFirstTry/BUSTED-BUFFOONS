@@ -124,7 +124,7 @@ end
         key = "rare_card",
         calculate = function(self, card, eff_table, context)
         if ((context.end_of_round and context.main_eval) or context.forcetrigger) then
-            BustB.rarespawn("busterb_rarespawn")
+            BustB.rarespawn("busterb_rarespawn", true)
         end
     end,
         loc_vars = s_loc_vars,
