@@ -141,7 +141,7 @@ local function gaia_buttons()
         { label = "Booster", button = 'gaiabooster' },
         { label = "Voucher", button = 'gaiavoucher' },
         { label = "Ability", button = 'gaiaability' },
-        { label = "Console", button = 'gaiaconsole' },
+--        { label = "Console", button = 'gaiaconsole' }, --  Make sure you have ace.lua
     }
     local nodes = {}
     for i = 1, #buttons do

@@ -622,6 +622,27 @@ SMODS.ObjectType{
     end,
 }
 ]]
+-- nvm this is useless actually
+--[[
+local card_stop_hover_ref = Card.stop_hover
+function Card:stop_hover()
+    if not (self.config.center.key == "j_busterb_aikoyori" and self.highlighted) then
+        card_stop_hover_ref(self)
+    end
+end
+
+G.FUNCS.busterb_use_aiko = function(e)
+    local func = true
+    if func then
+        e.config.button = 'busterb_aiko_button'
+    end
+end
+
+G.FUNCS.busterb_aiko_button = function(e)
+	play_sound('cardFan2', 1, 0.75)
+	love.system.openURL("https://github.com/Aikoyori/Balatro-Aikoyoris-Shenanigans")
+end
+--]]
 
 local start_dissolveref = Card.start_dissolve
 function Card:start_dissolve(...)
@@ -647,6 +668,22 @@ function moony_planet(card, new_card, area)
     return copy
 end
 
+-- I will probably forget ever learning how to make something like this again, i just followed a tutorial.
+function BustB.grad(colours, t)
+    local n = #colours
+    local pos = (t % 1) * n
+    local idx1 = math.floor(pos) + 1
+    local idx2 = (idx1 % n) + 1
+    local frac = pos - math.floor(pos)
+
+    local c1, c2 = colours[idx1], colours[idx2]
+    return {
+        c1[1] + (c2[1] - c1[1]) * frac,
+        c1[2] + (c2[2] - c1[2]) * frac,
+        c1[3] + (c2[3] - c1[3]) * frac,
+        (c1[4] or 1) + ((c2[4] or 1) - (c1[4] or 1)) * frac,
+    }
+end
 
 BustB.charUNT = {
     "",
@@ -821,15 +858,19 @@ assert(SMODS.load_file("items/secret_jokers.lua"))()
 assert(SMODS.load_file("items/bootleg.lua"))()
 assert(SMODS.load_file("items/edition.lua"))()
 assert(SMODS.load_file("items/voucher.lua"))()
-assert(SMODS.load_file("items/uiforace.lua"))()
-assert(SMODS.load_file("items/ace.lua"))()
 assert(SMODS.load_file("items/summusic.lua"))()
 assert(SMODS.load_file("items/tag.lua"))()
 assert(SMODS.load_file("items/blinds.lua"))()
+assert(SMODS.load_file("items/dynatext.lua"))()
 assert(SMODS.load_file("items/projectgaia.lua"))()
 --assert(SMODS.load_file("unused for now/testingjokers.lua"))() -- for future jokers
 --assert(SMODS.load_file("unused for now/buttonjoker.lua"))()
 --assert(SMODS.load_file("unused for now/evilconsumable.lua"))()
+
+--Requires ace.lua, if you want access to Gaia's scrapped A.C.E. ability, the console button is located in evilbuttons.lua but the file to make it actually work should be in a repo.
+assert(SMODS.load_file("items/ace.lua"))()
+
+
 SMODS.current_mod.optional_features = function()
     return {
         post_trigger = true,
@@ -986,7 +1027,10 @@ if next(SMODS.find_mod("starspace")) then assert(SMODS.load_file("items/crossmod
 if next(SMODS.find_mod("unik")) then assert(SMODS.load_file("items/crossmodshit/awakened.lua"))() assert(SMODS.load_file("items/crossmodshit/UNIK.lua"))() end
 
 -- Mayhem
-if next(SMODS.find_mod("mayhem")) then assert(SMODS.load_file("items/crossmodshit/mayhem.lua"))() end
+
+-- Discarded the Crossmod for the time being until i can think of another person to replace Mr. Problematic Medias Man...
+
+-- if next(SMODS.find_mod("mayhem")) then assert(SMODS.load_file("items/crossmodshit/mayhem.lua"))() end
 
 -- Cryptid
 --if next(SMODS.find_mod("Cryptid")) then return nil else assert(SMODS.load_file("items/uiforace.lua"))() end

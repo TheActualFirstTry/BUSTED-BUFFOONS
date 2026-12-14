@@ -82,9 +82,11 @@ return {
 			["k_busterb_inactive"] = "Inactive",
 			["k_busterb_kori_n"] = "Nebular",
 			["k_busterb_kori_s"] = "Solar",
-			["k_busterb_added"] = "Added!"
+			["k_busterb_added"] = "Added!",
+			["k_busterb_aiko_button"] = "Play My Mod",
 		},
 		["labels"] = {
+			["k_busterb_aiko_button"] = "Play My Mod",
 			["k_busterb_eldritch"] = "Eldritch",
 			["busterb_atomic"] = "Atomic",
 			["busterb_nuclear"] = "Nuclear",
@@ -124,7 +126,7 @@ return {
 			["BustedBuffoons"] = {
 				["name"] = "Busted Buffoons",
 				["text"] = {
-					"{s:4,C:busterb_grand}Busted Buffoons{}",
+					"{s:4,E:busterb_testrun}Busted Buffoons",
 					"{s:0.5,C:inactive}--------------------------------------------------------------------------------------------------------------------------------------",
 					"A small content mod containing Jokers",
 					"i made in my free time, feel free to throw tomatoes.",
@@ -391,7 +393,7 @@ return {
 				["text"] = {"Spawn a random {C:attention}Deck{}", "in your {C:attention}Consumables Tray", "at the end of round"},
 			},
 			["sbe_busterb_m_power"] = {
-				["text"] = {"#1#"},
+				["text"] = {"{E:busterb_grr}¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶§¶©®™¢£¥†‡•‰¿¡¬¦¯¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ{}"},
 			},
 			["sbe_busterb_forcetrigger_all"] = {
 				["text"] = {"{C:purple}Forcetrigger{} all other cards",
@@ -638,9 +640,13 @@ return {
 				},
 			},
 			["j_busterb_mysteryman"] = {
-				["name"] = "",
+				["name"] = "{E:busterb_grr}¤§¶©ØÆŒßƒ{}",
 				["text"] = {
-					""
+					"{E:busterb_grr}¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶§¶©®™¢£¥†‡•‰¿¡¬¦¯¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ{}",
+					"{E:busterb_grr}¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶ßƒ¤¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ{}",
+					"{E:busterb_grr}¤§¶©®™¢£¥†‡•¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ{}",
+					"{E:busterb_grr}¤§¶©®™¢£¥ØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ{}",
+					"{E:busterb_grr}¤§¶©®™¢£¥†‡¿¡¬¦¯¸±÷×µ°¹²ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ¤§¶©®™¢£¥†‡•‰¿¡¬¦¯¸±÷×µ°¹²³¼½¾ÞÐØÆŒßƒ{}",
 				},
 			},
 			["j_busterb_sans"] = {
@@ -673,7 +679,7 @@ return {
 			["j_busterb_bear5"] = {
 				["name"] = "BEAR5",
 				["text"] = {
-					"Scored 5s do {C:red,E:1}EVIL{} things..."
+					"Scored 5s do {C:red,E:busterb_evil}EVIL{} things..."
 				},
 			},
 			["j_busterb_cesare"] = {
@@ -702,8 +708,10 @@ return {
 				["j_busterb_amazo_nil"] = {
 				["name"] = "Amazo",
 				["text"] = {
-					"Use to switch to either",
-					"{C:green}Copy{} or {C:purple}Forcetrigger"
+					{"Use to {C:dark_edition}switch{} to either",
+					"{C:green}Copy{} or {C:purple}Forcetrigger"},
+					{"{C:green}Copies{} or {C:purple}Forcetriggers",
+					"{C:attention}Adjacent Jokers"}
 				},
 			},
 			["j_busterb_maxwell"] = {
@@ -733,7 +741,7 @@ return {
                 },
             },
 			["j_busterb_golden_freddy"] = {
-				["name"] = "{V:1}GOLDEN FREDDY{}",
+				["name"] = "{E:busterb_greddy,s:1.25}GOLDEN FREDDY{}",
 				["text"] = {
 					"Spawn a {C:busterb_gfreddy}Hidden Consumable",
 					"When a {C:attention}Boss Blind{} is {C:attention}defeated{}",
@@ -741,7 +749,7 @@ return {
 				},
 			},
 			["j_busterb_caine"] = {
-				["name"] = "{C:busterb_grand}CAINE{}",
+				["name"] = "{E:busterb_cane,s:1.25}CAINE{}",
 				["text"] = {
 					"{C:attention}Vouchers{} and {C:attention}Boosters{}",
 					"can spawn in shop",
@@ -780,7 +788,7 @@ return {
 				},
 			},
 			["j_busterb_igor"] = {
-				["name"] = "{V:1}IGOR{}",
+				["name"] = "{V:1,s:1.25}IGOR{}",
 				["text"] = {
 					"All scored {C:attention}Face Cards{}",
 					"become {C:attention}Crystallized{}",
@@ -808,7 +816,7 @@ return {
 				},
 			},
 			["j_busterb_alucard"] = {
-				["name"] = "{V:1}ALUCARD{}",
+				["name"] = "{V:1,s:1.25}ALUCARD{}",
 				["text"] = {
 					"Gain {X:busterb_bbblack,C:slib_emult}^^#2#{} Mult",
                     "per scoring {C:attention}Enhanced card{} played,",
@@ -818,7 +826,7 @@ return {
 				},
 			},
 			["j_busterb_vajram"] = {
-				["name"] = "{V:1}VAJRAM{}",
+				["name"] = "{V:1,s:1.25}VAJRAM{}",
 				["text"] = {
 					"Gain {B:slib_emult,C:white}^#3#{} Mult",
 					"per scoring card played,",
@@ -829,7 +837,7 @@ return {
 				},
 			},
 			["j_busterb_joker"] = {
-				["name"] = "{V:1}JIMBO{}",
+				["name"] = "{E:busterb_jimb,s:1.25}JIMBO{}",
 				["text"] = {
 					"{C:legendary}Legendary Jokers{} can spawn in the",
 					"shop and are {C:attention}free,",
@@ -860,7 +868,7 @@ return {
 			},
 			["j_busterb_thomas"] = {
 				["name"] = {
-					"{V:1,s:2}Thomas{}",
+					"{E:busterb_tom,s:2}Thomas{}",
 					"\"All that makes me who I am\"",
 				},
 				["text"] = {
@@ -876,7 +884,7 @@ return {
 			},
 			["j_busterb_grahkon"] = {
 				["name"] = {
-					"{C:busterb_grahkongradient,s:2}Grahkon{}",
+					"{s:2,E:busterb_gr_shift}Grahkon{}",
 					"The Immortal Green Flame",
 				},
 				["text"] = {
@@ -897,7 +905,7 @@ return {
 			},
 			["j_busterb_crimbo"] = {
 				["name"] = {
-					"{C:busterb_crimbograd,s:2}Crimbo{}",
+					"{s:2,E:busterb_crimb}Crimbo{}",
 					[["I could take 'em"]],
 				},
 				["text"] = {
@@ -913,7 +921,7 @@ return {
 			["j_busterb_hawaii"] = {
 				["name"] = {
 					"{s:2}Hawaii Pt. II{}",
-					"{C:busterb_grand}By Miracle Musical",
+					"{f:5,E:busterb_testrun}ミラクルミュージカル",
 				},
 				["text"] = {
 					{"This Joker has all the {C:busterb_secrets}Blessings{} of",
@@ -945,8 +953,8 @@ return {
 			},
 			["j_busterb_smg"] = {
 				["name"] = {
-					"{V:busterb_virusgrad,s:2}SMG9000{}",
-					[[It's a triangle.]],
+					"{E:busterb_virusdyna,s:2}SMG9000{}",
+					[[The End Monstrosity]],
 				},
 				["text"] = {
 					{
@@ -963,7 +971,7 @@ return {
 			},
 			["j_busterb_crystal"] = {
 				["name"] = {
-					"{C:spectral,s:2}Crystal{}",
+					"{C:spectral,s:2,E:busterb_gen_wave}Crystal{}",
 					'"Meow!"',
 				},
 				["text"] = {
@@ -976,7 +984,7 @@ return {
 			},
 			["j_busterb_sappy"] = {
 				["name"] = {
-					"{C:diamonds,s:2}Sappy{}",
+					"{C:diamonds,s:2,E:busterb_gen_wave}Sappy{}",
 					'Greetings gentlemen.',
 				},
 				["text"] = {
@@ -1001,18 +1009,17 @@ return {
 			},
 			["j_busterb_aikoyori"] = {
 				["name"] = {
-					"{C:clubs,s:2}Aikoyori{}",
-					'{C:green}"Play My Mod"',
+					"{C:clubs,s:2,E:busterb_gen_wave}Aikoyori{}",
+					'{C:green}Play her mod!',
 				},
 				["text"] = {
 					{"Duplicates upon {C:attention}Blind Select",
 					"{C:white,X:slib_emult}^#1#{} Mult",},
-					{"{C:inactive,s:0.5}https://github.com/Aikoyori/Balatro-Aikoyoris-Shenanigans"}
 				},
 			},
 			["j_busterb_kori"] = {
 				["name"] = {
-					"{s:2,C:busterb_bigbang}Kori Singularis",
+					"{s:2,E:busterb_elder}Kori Singularis",
 					'Reality Transmission',
 				},
 				["text"] = {
@@ -1040,7 +1047,7 @@ return {
 			},
 			["j_busterb_theia"] = {
 				["name"] = {
-					"{C:busterb_gfreddy,s:2}Theia{}",
+					"{E:busterb_the,s:2}Theia{}",
 					'{C:white}The Lady Of Light',
 				},
 				--Each scored card doubles this Joker's multiplier for the hand, giving ^#1# Ascendant power per card.
@@ -1062,7 +1069,7 @@ return {
 				},
 			},
 			["j_busterb_tsc"] = {
-				["name"] = "{C:green}The Second Coming",
+				["name"] = "{C:green,E:busterb_evil,s:1.25}The Second Coming",
 				["text"] = {
             		"All Jokers gain {C:busterb_technopotentgradient}+#1#{} values",
 					"whenever a {C:attention}Consumable{} is {C:attention}used",
@@ -1072,7 +1079,7 @@ return {
 		        },
 			},
 			["j_busterb_upgrade"] = {
-				["name"] = "{C:busterb_technopotentgradient}UPGRADE",
+				["name"] = "{E:busterb_evilgrad,s:1.25}UPGRADE",
 				["text"] = {
 					{"Use this Joker to {C:busterb_technopotentgradient,X:busterb_bbblack}Upgrade{}",
 					"the {C:attention}leftmost{} Joker into another",
@@ -1141,7 +1148,7 @@ return {
 				},
 			},
 			["j_busterb_queen"] = {
-				["name"] = "{C:planet}QUEEN{}",
+				["name"] = "{C:planet,E:busterb_gen_tilt,s:1.25}QUEEN{}",
 				["text"] = {
 					"* Upon {C:attention}Selecting A Blind{}","Spawn {C:common}Gros Michel",
 					"When {C:common}Gros Michel{} Is {C:gold}Sold{}",
@@ -1163,13 +1170,15 @@ return {
 			},
 			["j_busterb_samsonoc"] = {
 				["name"] = {
-					"{C:gold,s:2}Samson{}",
+					"{C:gold,s:2,E:busterb_gen_wave}Samson{}",
 					"The Blissful Bugbear",
 				},
 				["text"] = {
 					{"Scored and held",
 					"{C:attention}Gold Cards{} and {C:attention}Gold Seals{}",
-					"give {X:busterb_bbblack,C:busterb_gfreddy}^#1#{} dollars and Mult"},
+					"give {X:busterb_bbblack,C:busterb_gfreddy}$^#1#{} and {X:busterb_bbblack,C:slib_emult}^#1#{} Mult"},
+					{"Start each round",
+					"with {C:tarot}The Devil"}
 				},
 			},
 			["j_busterb_garnet"] = {
@@ -1179,16 +1188,6 @@ return {
 					"{C:attention}Steven Universe",
 					"Give {C:white,B:busterb_secrets}^#1#{} Chips and Mult",
 					"{C:inactive}(Garnet Included)"
---[[
-					"{X:chips,C:white}X#4#{} Chips and {X:mult,C:white}X#5#{} Mult",
-					"{C:attention}+#1#{} {X:chips,C:white}XChips{} when",
-					"{C:clubs}Clubs{} are played",
-					"{C:attention}+#2#{} {X:mult,C:white}XMult{} when",
-					"{C:hearts}Hearts{} are played",
-					"{C:attention}X#3#{} incremental value",
-					"If hand contains",
-					"both {C:clubs}Clubs{} and {C:hearts}Hearts{}",
--]]
 					},
 			},
 			["j_busterb_murphy"] = {
@@ -1280,6 +1279,30 @@ return {
 					"{C:attention} face cards{} instead give {C:white,X:mult}X#2#{} Mult",}
 				},
 			},
+			["j_busterb_gangle_happy"] = {
+				["name"] = "Gangle",
+				["text"] = {
+					{"Alternates between {C:gold}Happy{} and {C:blue}Sad{}",
+					"upon {C:attention}selecting blind",},
+					{"{s:1.25,C:gold}HAPPY{}",
+					"Scored {C:diamonds}Diamonds{} and {C:hearts}Hearts",
+					"give {C:white,X:mult}X#1#{} Mult",
+					"Scored {C:diamonds}Diamonds{} and {C:hearts}Hearts",
+					"{C:attention} face cards{} instead give {C:white,X:mult}X#2#{} Mult",}
+				},
+			},
+			["j_busterb_gangle_sad"] = {
+				["name"] = "Gangle",
+				["text"] = {
+					{"Alternates between {C:gold}Happy{} and {C:blue}Sad{}",
+					"upon {C:attention}selecting blind",},
+					{"{s:1.25,C:blue}SAD{}",
+					"Scored {C:spades}Spades{} and {C:clubs}Clubs",
+					"give {C:white,X:chips}X#1#{} Chips",
+					"Scored {C:spades}Spades{} and {C:clubs}Clubs",
+					"{C:attention} face cards{} instead give {C:white,X:chips}X#2#{} Chips",},
+				},
+			},
 			["j_busterb_cupcake"] = {
 				["name"] = "{C:busterb_grand}Cupcake",
 				["text"] = {
@@ -1340,8 +1363,8 @@ return {
 			},
 			["j_busterb_vessel"] = {
 				["name"] = {
-					"{C:busterb_unstable,s:2}Unstable Vessel{}",
-					"?????????????",
+					"{s:2,E:busterb_vess}Unstable Vessel{}",
+					"{E:busterb_evilgrr}¤§¶Œßƒ{}      ",
 				},
 				["text"] = {
 					{"{C:red}Fixed{C:green} 1 in 2 {}chance to",
@@ -1351,7 +1374,7 @@ return {
 			},
 			["j_busterb_hedera"] = {
 				["name"] = {
-					"{C:busterb_hedera,s:2}Hedera{}",
+					"{E:busterb_aph,s:2}Hedera{}",
 					[["An Achoque, Ackshually"]],
 				},
 				["text"] = {
@@ -1365,7 +1388,7 @@ return {
 			},
 			},
 			["j_busterb_bbd"] = {
-				["name"] = "{C:busterb_bigbang}BIG BANG DONALD{}",
+				["name"] = "{E:busterb_elder,s:1.25}BIG BANG DONALD{}",
 				["text"] = {
 					"On final hand, increase",
 					"the {C:chips}Chips{} and {C:mult}Mult{}",
@@ -1374,14 +1397,14 @@ return {
 				},
 			},
 			["j_busterb_superman"] = {
-				["name"] = "{V:1}SUPERMAN{}",
+				["name"] = "{C:busterb_pizza,E:busterb_gen_tilt,s:1.25,O:gold}SUPERMAN{}",
 				["text"] = {
-					"{C:gold}+#2#{} Ascension Power to all hands",
+					"{C:attention}+#2#{C:gold} Ascension Power{} to all hands",
 					"if only one {C:blue}Hand{} remains"
 				},
 			},
 			["j_busterb_yd"] = {
-				["name"] = "{C:busterb_gfreddy}YELLOW DIAMOND{}",
+				["name"] = "{E:busterb_the,s:1.25}YELLOW DIAMOND{}",
 				["text"] = {
 					"All unscoring cards become {C:attention}Electric",
 					"And give {X:busterb_bbblack,C:busterb_gfreddy}^#1#{} Ascension Power",
@@ -1463,7 +1486,7 @@ return {
 			},
 			["j_busterb_astro"] = {
 				["name"] = {
-					"{C:busterb_eechips,s:2}Astro{}",
+					"{E:busterb_gaw,s:2}Astro{}",
 					"The Star of Everything in Space",
 				},
 				["text"] = {
@@ -1475,7 +1498,7 @@ return {
 				},
 			},
 			["j_busterb_doise"] = {
-				["name"] = "{V:1}DOISE{}",
+				["name"] = "{V:1,E:busterb_crazy_ahh,s:1.25}DOISE{}",
 				["text"] = {
 					{"Gains {C:attention}+#4#{} use and",
 					"{C:white,X:slib_echips}^#3#{} Chips when a {C:attention}Stone",
@@ -1486,7 +1509,7 @@ return {
 				},
 			},
 			["j_busterb_asriel"] = {
-				["name"] = "{V:1}ASRIEL DREEMURR{}",
+				["name"] = "{E:busterb_assral,s:1.25}ASRIEL DREEMURR{}",
 				["text"] = {
 					{"Free {C:spectral}Mega Spectral Pack{}",
 					"in the shop",
@@ -1501,7 +1524,7 @@ return {
 				},
 			},
 			["j_busterb_peddito"] = {
-				["name"] = "{V:1}PEDDITO{}",
+				["name"] = "{V:1,E:busterb_crazy_ahh,s:1.25}PEDDITO{}",
 				["text"] = {
 					"On death, {B:1,C:white}-#5#{} {V:1}Revive{}",
 					"Then increase {X:busterb_bbblack,C:slib_emult}^^Mult{} by {V:1}Revives Used",
@@ -1987,10 +2010,10 @@ return {
 	      {"{V:1,s:2}#2#"}}
     },
 		["j_busterb_gaia_true"] = {
-        ["name"] = {"{V:1,s:2}GAIA{}",
-		    '"I AM FOREVER"'},
+        ["name"] = {"{E:busterb_evilgrad,s:2}GAIA{}",
+		    '{E:busterb_grr}¤ÐØßƒ{}  '},
         ["text"] = {{
-	          "What the fuck"
+	          [[What the {E:busterb_grr}¤ÐØßƒ{}]]
 	        },
 	      {"{V:1,s:2}#2#"}}
     },

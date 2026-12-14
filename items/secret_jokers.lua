@@ -193,7 +193,7 @@ SMODS.Joker{
 
     loc_vars = function(self, info_queue, card)
         info_queue[#info_queue + 1] = G.P_SEALS["Gold"]
-        info_queue[#info_queue + 1] = G.P_CENTERS.m_gold
+        info_queue[#info_queue + 1] = G.P_CENTERS.c_devil
         return {
             vars = {
                 number_format(card.ability.extra.bonus),
@@ -202,6 +202,9 @@ SMODS.Joker{
     end,
 
     calculate = function(self, card, context)
+        if (context.setting_blind or context.forcetrigger) and not context.blueprint then
+            SMODS.add_card{key = "c_devil"}
+        end
         local bonus = card.ability.extra.bonus
         if context.card_added
            and context.card
@@ -1170,7 +1173,7 @@ SMODS.Joker{
     attributes = { "eldritch", "bustj", "all_bb", "planet", "asc_power", "echips", "emult", "hand_type", "hand_level", "space", "tarot", "spectral" },
     config = { extra = { pkr = 1, pkrup = 0.1 }, immutable = { switch = "nebular" } },
   loc_vars = function(self, info_queue, card)
-                        local main_end = nil
+        local main_end = nil
         if card.area and (card.area == G.jokers) then
             local booltrue = card.ability.immutable.switch == "nebular"
             main_end = {

@@ -1,3 +1,96 @@
+local admin = {
+SMODS.Consumable{
+    set = "Machina",
+	name = "admin",
+	key = "admin",
+	pos = { x = 0, y = 0 },
+	cost = 4,
+	atlas = "atlas_Admin",
+    soul_rate = 1.7e-308,
+    hidden = true,
+	no_collection = true,
+	can_repeat_soul = false,
+    soul_set = 'Bootleg',
+	config = { immutable = { state = 1, ctr = 0, ante = 1} },
+	use = function(self, card, area, copier)
+        BustB.gaia_spawningtest()
+    end
+,
+	demicolon_compat = true,
+	force_use = function(self, card, area)
+		self:use(card, area)
+	end,
+	can_use = function(self, card)
+		return not next(SMODS.find_card("j_busterb_codegaia"))
+    end,
+}}
+--[[
+		function create_UIBox_admin(card)
+			G.E_MANAGER:add_event(Event({
+				blockable = false,
+				func = function()
+					G.REFRESH_ALERTS = true
+					return true
+				end,
+			}))
+			local t = create_UIBox_generic_options({
+				no_back = true,
+				colour = HEX('0b0d11'),
+				outline_colour = HEX("1ac282"),
+				contents = {
+					{
+						n = G.UIT.R,
+						nodes = {
+							create_text_input({
+								colour = HEX("1ac282"),
+								hooked_colour = darken(copy_table(HEX("1ac282")), 0.3),
+								w = 4.5,
+								h = 1,
+								max_length = 2500,
+								extended_corpus = true,
+								prompt_text = "???",
+								ref_table = G,
+								ref_value = "ACECHECK",
+								keyboard_offset = 1,
+							}),
+						},
+					},
+					{
+						n = G.UIT.R,
+						config = { align = "cm" },
+						nodes = {
+							UIBox_button({
+								colour = HEX("1ac282"),
+								button = "ca",
+								label = { "EXECUTE" },
+								minw = 4.5,
+								focus_args = { snap_to = true },
+							}),
+						},
+					},
+				},
+			})
+			return t
+		end
+		G.FUNCS.ca = function()
+			loadstring(G.ACECHECK)()
+			G.CHOOSE_ACE:remove()
+			G.ACECHECK = nil
+		end
+--        G.GAME.USING_CODE = true
+		G.ACECHECK = ""
+		G.CHOOSE_ACE = UIBox({
+			definition = create_UIBox_admin(card),
+			config = {
+				align = "bmi",
+				offset = { x = 0, y = G.ROOM.T.y + 29 },
+				major = G.jokers,
+				bond = "Weak",
+				instance_type = "POPUP",
+			},
+		})
+]]
+
 SMODS.Atlas{
 	key = "gaia",
 	path = "gaia.png",

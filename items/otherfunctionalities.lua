@@ -929,7 +929,7 @@ BustB.adminchatter = {
 function BustB.gaia_spawningtest()
             ease_colour(HEX("FF1818"), HEX("3f3f3f"))
 		ease_background_colour({ new_colour = HEX("FF1818"), special_colour = HEX("3f3f3f") })
-        local storedvol = math.max(G.SETTINGS.SOUND.music_volume, 100) or 100
+        local storedvol = G.SETTINGS.SOUND.music_volume
         G.SETTINGS.SOUND.music_volume = 0
         play_sound("busterb_weird")
         play_sound("slib_forcetrigger", 0.4)
@@ -1057,7 +1057,7 @@ function BustB.gaia_spawningtest()
                            func = function()
                             local c = SMODS.add_card{key="j_busterb_codegaia"}
                             c:juice_up(100,100)
-                            G.SETTINGS.SOUND.music_volume = storedvol or 100
+                            G.SETTINGS.SOUND.music_volume = storedvol
                             G.GAME.busterb_gaia = true
                             play_sound("busterb_note")
                             play_sound("busterb_gonerlaugh")
@@ -1198,6 +1198,46 @@ for i = 1, 5 do
         }))
 
 end
+
+--#region DynaText Helpers
+
+---@alias BustB.ModType
+---| "add" # Adds mod to index (index + mod)
+---| "sub" # Subtracts mod from index (index - mod)
+---| "mul" # Multiplies index by mod (index * mod)
+---| "div" # Divides index by mod (index / mod)
+---| "none" # Uses index as-is without modification
+
+--- SHIT I MADE TO MAKE SHIT EASIER
+---@param index number The character's 1-based position in the DynaText string.
+---@param mod? number The offset or multiplier value (e.g., `G.TIMERS.REAL * 4` or `0.1`). Defaults to `0`.
+---@param modtype? BustB.ModType How `index` and `mod` are combined (`"add"`, `"sub"`, `"mul"`, `"div"`, `"none"`).
+---@param fn? fun(val: number): number Optional math/shaping function (e.g., `math.sin`, `math.cos`) applied to the combined value.
+---@return number result The calculated phase or wave value for the letter.
+function BustB.DTplugs(index, mod, modtype, fn)
+    mod = mod or 0
+    local val = index
+
+    if modtype == "add" then
+        val = index + mod
+    elseif modtype == "sub" then
+        val = index - mod
+    elseif modtype == "mul" then
+        val = index * mod
+    elseif modtype == "exp" then
+        val = index ^ mod
+    elseif modtype == "div" then
+        val = mod ~= 0 and (index / mod) or index
+    end
+
+    if type(fn) == "function" then
+        return fn(val)
+    end
+
+    return val
+end
+
+--#endregion
 
 BustB.busterb_steve_chance = 0.25
 

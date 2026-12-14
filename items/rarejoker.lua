@@ -650,62 +650,71 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
                 local x = card.ability.extra.x
         local face = card.ability.extra.face        
-
-        return {
+        if card.area and card.area == G.jokers then 
+        if card.ability.extra.switch == "sad" then
+        return { key = "j_busterb_gangle_sad",
             vars = {
                 number_format(x), number_format(face)
             }
         }
+    elseif card.ability.extra.switch == "happy" then
+        return { key = "j_busterb_gangle_happy",
+            vars = {
+                number_format(x), number_format(face)
+            }
+        }
+    else
+        return { key = "j_busterb_gangle",
+            vars = {
+                number_format(x), number_format(face)
+            }
+        }
+    end
+        else
+        return { key = "j_busterb_gangle",
+            vars = {
+                number_format(x), number_format(face)
+            }
+        }
+    end
     end,
     calculate = function(self, card, context)
-        local x = card.ability.extra.x
-        local face = card.ability.extra.face        
-        local gangle = card.children.center
-        if context.setting_blind and not context.blueprint then
-            --sad gangle = switch 0, happy gangle = switch 1
-            if card.ability.extra.switch == "sad" then
-                card.ability.extra.switch = "happy"
-                G.E_MANAGER:add_event(Event({
-                func = function()
+local x = card.ability.extra.x
+local face = card.ability.extra.face
+local gangle = card.children.center
+
+if context.setting_blind and not context.blueprint then
+    if card.ability.extra.switch == "sad" then
+        card.ability.extra.switch = "happy"
+        G.E_MANAGER:add_event(Event({
+            func = function()
                 gangle:juice_up(0.3, 0.3)
-			    gangle:set_sprite_pos({x = 1, y = 3})
+                gangle:set_sprite_pos({ x = 1, y = 5 })
                 play_sound('tarot1')
                 return true
             end
-            }))
-            SMODS.calculate_effect({colour=G.C.BLUE,message="Sad"},card)
-            else
-                card.ability.extra.switch = "sad"
-                G.E_MANAGER:add_event(Event({
-                func = function()
+        }))
+        SMODS.calculate_effect({ colour = G.C.GOLD, message = "Happy" }, card)
+    else
+        card.ability.extra.switch = "sad"
+        G.E_MANAGER:add_event(Event({
+            func = function()
                 gangle:juice_up(0.3, 0.3)
-			    gangle:set_sprite_pos({x = 1, y = 5})
+                gangle:set_sprite_pos({ x = 1, y = 3 })
                 play_sound('tarot1')
                 return true
             end
-            })) 
-            SMODS.calculate_effect({colour=G.C.GOLD,message="Happy"},card)
-        end
+        }))
+        SMODS.calculate_effect({ colour = G.C.BLUE, message = "Sad" }, card)
     end
-    if context.individual and context.cardarea == G.play then
-        local c = context.other_card
-        if card.ability.extra.switch == "happy" then
-            if c:is_suit("Clubs") or c:is_suit("Spades") then
-                if c:is_face() then
-                    return { xchips = face }
-                else
-                return { xchips = x }
-            end
-        end
-    end
-        if card.ability.extra.switch == "sad" then
-            if c:is_suit("Hearts") or c:is_suit("Diamonds") then
-                if c:is_face() then
-                    return { xmult = face }
-                else
-                return { xmult = x }
-            end
-        end
+end
+
+if context.individual and context.cardarea == G.play then
+    local c = context.other_card
+    if card.ability.extra.switch == "sad" and (c:is_suit("Clubs") or c:is_suit("Spades")) then
+        return { xchips = c:is_face() and face or x }
+    elseif card.ability.extra.switch == "happy" and (c:is_suit("Hearts") or c:is_suit("Diamonds")) then
+        return { xmult = c:is_face() and face or x }
     end
 end
 end
