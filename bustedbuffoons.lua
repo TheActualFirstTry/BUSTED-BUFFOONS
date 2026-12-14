@@ -868,7 +868,7 @@ assert(SMODS.load_file("items/projectgaia.lua"))()
 --assert(SMODS.load_file("unused for now/evilconsumable.lua"))()
 
 --Requires ace.lua, if you want access to Gaia's scrapped A.C.E. ability, the console button is located in evilbuttons.lua but the file to make it actually work should be in a repo.
-assert(SMODS.load_file("items/ace.lua"))()
+--assert(SMODS.load_file("items/ace.lua"))()
 
 
 SMODS.current_mod.optional_features = function()
