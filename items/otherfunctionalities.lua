@@ -1214,46 +1214,6 @@ for i = 1, 5 do
 
 end
 
---#region DynaText Helpers
-
----@alias BustB.ModType
----| "add" # Adds mod to index (index + mod)
----| "sub" # Subtracts mod from index (index - mod)
----| "mul" # Multiplies index by mod (index * mod)
----| "div" # Divides index by mod (index / mod)
----| "none" # Uses index as-is without modification
-
---- SHIT I MADE TO MAKE SHIT EASIER
----@param index number The character's 1-based position in the DynaText string.
----@param mod? number The offset or multiplier value (e.g., `G.TIMERS.REAL * 4` or `0.1`). Defaults to `0`.
----@param modtype? BustB.ModType How `index` and `mod` are combined (`"add"`, `"sub"`, `"mul"`, `"div"`, `"none"`).
----@param fn? fun(val: number): number Optional math/shaping function (e.g., `math.sin`, `math.cos`) applied to the combined value.
----@return number result The calculated phase or wave value for the letter.
-function BustB.DTplugs(index, mod, modtype, fn)
-    mod = mod or 0
-    local val = index
-
-    if modtype == "add" then
-        val = index + mod
-    elseif modtype == "sub" then
-        val = index - mod
-    elseif modtype == "mul" then
-        val = index * mod
-    elseif modtype == "exp" then
-        val = index ^ mod
-    elseif modtype == "div" then
-        val = mod ~= 0 and (index / mod) or index
-    end
-
-    if type(fn) == "function" then
-        return fn(val)
-    end
-
-    return val
-end
-
---#endregion
-
 BustB.busterb_steve_chance = 0.25
 
 local create_card_ref = create_card
