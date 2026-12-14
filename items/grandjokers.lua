@@ -999,6 +999,75 @@ SMODS.Joker{
     end,
     calculate = function(self, card, context)
         if (context.after and G.GAME.current_round.hands_left == 1) or context.forcetrigger then
+                        update_hand_text({ sound = 'button', volume = 0.7, pitch = 0.8, delay = 0.3 },
+            { handname = localize("k_all_hands"), chips = '...', mult = '...', level = '' })
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.2,
+            func = function()
+                play_sound('tarot1')
+                G.TAROT_INTERRUPT_PULSE = true
+                return true
+            end
+        }))
+        delay(1.3)
+        update_hand_text({ delay = 0 }, { chips = 'X'})
+        ease_colour(G.C.UI_CHIPS, G.C.SECONDARY_SET.Planet)
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.9,
+            func = function()
+            attention_text({
+                text = "X"..card.ability.immutable.super,
+                scale = 1, 
+                hold = 1,
+                cover = G.HUD:get_UIE_by_ID('hand_chips').parent,
+                cover_colour = G.C.SECONDARY_SET.Planet,
+                align = 'cm',
+              })
+                play_sound('button')
+                return true
+            end
+        }))
+        delay(1.3)
+        update_hand_text({ delay = 0 }, { mult = 'X' })
+        ease_colour(G.C.UI_MULT, G.C.SECONDARY_SET.Planet)
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.9,
+            func = function()
+            attention_text({
+                text = "X"..card.ability.immutable.super,
+                scale = 1, 
+                hold = 1,
+                cover = G.HUD:get_UIE_by_ID('hand_mult').parent,
+                cover_colour = G.C.SECONDARY_SET.Planet,
+                align = 'cm',
+              })
+                play_sound('button')
+                G.TAROT_INTERRUPT_PULSE = nil
+                return true
+            end
+        }))
+        delay(1.3)
+                Spectrallib.x_levels({
+                    instant = true,
+                    level_up = card.ability.immutable.super,
+                    from = card
+                })
+            G.E_MANAGER:add_event(Event({
+              trigger = "after",
+              blockable = false,
+              blocking = false,
+              delay = 1.2,
+              func = function()
+                ease_colour(G.C.UI_CHIPS, G.C.BLUE, 1)
+                ease_colour(G.C.UI_MULT, G.C.RED, 1)
+                return true
+              end,
+            }))
+            update_hand_text({ sound = 'button', volume = 0.7, pitch = 1.1, delay = 0 },
+        { mult = 0, chips = 0, handname = '', level = '' })
         local amt = amt or 0
         local me = copier or card
         delay(0.4)

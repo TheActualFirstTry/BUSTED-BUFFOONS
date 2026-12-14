@@ -29,17 +29,29 @@ can_use = function(self, card)
         G.SETTINGS.paused = true
 
         local selectable_jokers = {}
-
+local blacklist = {
+    jen_ritualistic = true,
+    jen_transcendent = true,
+    jen_omegatranscendent = true,
+    jen_omnipotent = true,
+    jen_miscellaneous = true,
+    busterb_Eldritch = true,
+    busterb_technopotent = true,
+    crp_mythic = true,
+    crp_exomythic = true,
+    crp_2exomythic4me = true,
+    crp_22exomythic4mecipe = true,
+    crp_exomythicepicawesomeuncommon2mexotic22exomythic4mecipe = true,
+    crp_all = true,
+    may_paradoxical = true,
+    may_mythic = true,
+    may_transcendent = true,
+    may_interdimensional = true,
+    may_ethereal = true,
+    may_hyperascendant = true,
+}
         for _, v in ipairs(G.P_CENTER_POOLS.Joker) do
-          if not (   
-                v.rarity == "jen_ritualistic" or
-                 v.rarity == "jen_transcendent" or
-                 v.rarity == "jen_omegatranscendent" or
-                 v.rarity == "jen_omnipotent" or 
-                 v.rarity == "jen_miscellaneous" or
-                 v.rarity == "busterb_Eldritch" or 
-                 v.rarity == "busterb_technopotent"
-            ) then
+          if v.rarity and not blacklist[v.rarity] then
             selectable_jokers[#selectable_jokers + 1] = v
           end
         end

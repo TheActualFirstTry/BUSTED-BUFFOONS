@@ -182,7 +182,7 @@ end,
                 scalar_value = "gain",
                 scaling_message = {
                 message = "^".. self.config.extra.scoring + self.config.extra.gain .." Mult",
-                colour = SMODS.Gradients["busterb_eemultgradient"]
+                colour = SMODS.Gradients["slib_emult"]
             }
             })
         end

@@ -634,7 +634,7 @@ return {
 			["j_busterb_hilgard"] = {
 				["name"] = "Mr. Hilgard",
 				["text"] = {
-					"{C:white,B:1}^#1#{} Mult",
+					"{C:white,B:slib_emult}^#1#{} Mult",
 					"Prevents death and",
 					"{C:red}self-destructs"
 				},
@@ -1364,7 +1364,7 @@ return {
 			["j_busterb_vessel"] = {
 				["name"] = {
 					"{s:2,E:busterb_vess}Unstable Vessel{}",
-					"{E:busterb_evilgrr}¤§¶Œßƒ{}      ",
+					"{E:busterb_vessgrr}¤§¶Œßƒ{}      ",
 				},
 				["text"] = {
 					{"{C:red}Fixed{C:green} 1 in 2 {}chance to",
@@ -1399,7 +1399,8 @@ return {
 			["j_busterb_superman"] = {
 				["name"] = "{C:busterb_pizza,E:busterb_gen_tilt,s:1.25,O:gold}SUPERMAN{}",
 				["text"] = {
-					"{C:attention}+#2#{C:gold} Ascension Power{} to all hands",
+					"{C:gold}+#2#{} Ascension Power",
+					"and {C:white,X:planet}X#2#{} Levels to all hands",
 					"if only one {C:blue}Hand{} remains"
 				},
 			},
@@ -2011,7 +2012,7 @@ return {
     },
 		["j_busterb_gaia_true"] = {
         ["name"] = {"{E:busterb_evilgrad,s:2}GAIA{}",
-		    '{E:busterb_grr}¤ÐØßƒ{}  '},
+		    '{E:busterb_evilgrr}¤ÐØßƒ{}  '},
         ["text"] = {{
 	          [[What the {E:busterb_grr}¤ÐØßƒ{}]]
 	        },

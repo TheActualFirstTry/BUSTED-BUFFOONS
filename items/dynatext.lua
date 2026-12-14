@@ -209,6 +209,30 @@ SMODS.DynaTextEffect {
         table.rand_char5 = BustB.charUNT[math.random(#BustB.charUNT)]
         table.rand_char6 = BustB.charUNT[math.random(#BustB.charUNT)]
         letter.letter:set(pseudorandom_element(table,pseudoseed("idk")))
+        end
+}
+SMODS.DynaTextEffect {
+    key = "vessgrr",
+    func = function(self, index, letter)
+        -- Pick a random character from the pool every frame
+                local t = G.TIMERS.REAL * 4 + index * 0.5
+        -- jitter shit!!!
+        letter.offset.x = math.random(math.cos((index * 10) + G.TIMERS.REAL * 10) * 5 + (math.tan(index + G.TIMERS.REAL)))
+        letter.offset.y = math.random(math.sin(-((index * 25) + G.TIMERS.REAL * 8)) * 0.4) - (math.tan(index + G.TIMERS.REAL * 0.4))
+        letter.scale = letter.scale + (math.random(-0.01,0.01))
+        if math.random() < 0.09 then
+            letter.offset.x = (letter.offset.x/letter.offset.y) * math.tan(letter.offset.x * (math.random(math.random(math.cos((index * 10) + G.TIMERS.REAL * 10) * 5 + (math.tan(index + G.TIMERS.REAL)))) * 10))
+            letter.offset.y = (letter.offset.y/letter.offset.x) * math.tan(letter.offset.y * (math.random(math.random(math.sin(-((index * 25) + G.TIMERS.REAL * 8)) * 0.4) - (math.tan(index + G.TIMERS.REAL * 0.4))) * 10))
+            letter.scale = letter.scale + ((.1*letter.offset.x)*(.1*letter.offset.y))
+        end
+        local table = {}
+        table.rand_char = BustB.charUNT[math.random(#BustB.charUNT)]
+        table.rand_char2 = BustB.charUNT[math.random(#BustB.charUNT)]
+        table.rand_char3 = BustB.charUNT[math.random(#BustB.charUNT)]
+        table.rand_char4 = BustB.charUNT[math.random(#BustB.charUNT)]
+        table.rand_char5 = BustB.charUNT[math.random(#BustB.charUNT)]
+        table.rand_char6 = BustB.charUNT[math.random(#BustB.charUNT)]
+        letter.letter:set(pseudorandom_element(table,pseudoseed("idk")))
         local progress = G.TIMERS.REAL * 0.4 - index * 0.12
         letter.colour = BustB.grad(SMODS.Gradients["busterb_unstable"].colours, progress)
         end
