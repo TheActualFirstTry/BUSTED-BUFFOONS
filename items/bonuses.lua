@@ -274,10 +274,16 @@ end
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
         end,
         remove_from_deck = function (self, card, eff_table)
+        local op = G.GAME.current_scoring_calculation_key or "multiply"
+        local ord = SMODS.Scoring_Calculations[op].order
+        local multi = SMODS.Scoring_Calculations["multiply"].order
+            if ord > multi then
                 change_operator(-(math.floor(math.abs(eff_table.config.immutable))))
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
-        end,        loc_vars = im_loc_vars,
+            end
+        end,        
+        loc_vars = im_loc_vars,
         attributes = { "passive" }
     }
     Spectrallib.BonusEffect {
@@ -289,18 +295,17 @@ end
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.GRANDIOSE
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
         end,
-        calculate = function(self, card, eff_table, context)
-        if context.joker_type_destroyed and context.card == self then
-            card.config.opdown = true
-        end
-        end,
         remove_from_deck = function (self, card, eff_table)
-            if card.config.opdown == true then
+        local op = G.GAME.current_scoring_calculation_key or "multiply"
+        local ord = SMODS.Scoring_Calculations[op].order
+        local multi = SMODS.Scoring_Calculations["multiply"].order
+            if ord > multi then
                 change_operator(-1)
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
             end
-        end,        loc_vars = im_loc_vars,
+        end,        
+        loc_vars = im_loc_vars,
         attributes = { "passive" }
     }
         Spectrallib.BonusEffect {

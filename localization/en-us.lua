@@ -216,8 +216,8 @@ return {
 			["sleeve_busterb_hate_alt"] = {
 				["name"] = { "Hateful Sleeve" },
 				["text"] = {
-					"Upgrade the {C:chips}Chips{} and {C:mult}Mult{}",
-					"Operation to {B:busterb_bbblack,C:busterb_grand}Exponentiation",
+					"{B:busterb_bbblack,C:busterb_grand}Upgrade{} the {C:chips}Chips{} and {C:mult}Mult{}",
+					"Operator to {B:busterb_grand,C:white}Exponentiation",
 					"Required Score scales",
 					"{C:red}extremely fast{} for each Ante",
 				}
@@ -384,10 +384,12 @@ return {
 				},
 			},
 			["sbe_busterb_op_up"] = {
-				["text"] = {"{C:busterb_grand}Upgrade{} Scoring Table Operator by {C:white,B:busterb_grand}+#1#"},
+				["text"] = {"{C:busterb_grand,B:busterb_bbblack}Upgrade{} the {C:chips}Chips{} and {C:mult}Mult{}",
+				"Operator by {C:white,B:busterb_grand}+#1#"},
 			},
 			["sbe_busterb_op_1"] = {
-				["text"] = {"{C:busterb_grand}Upgrade{} Scoring Table Operator"},
+				["text"] = {"{C:busterb_grand,B:busterb_bbblack}Upgrade{} the ",
+				"{C:chips}Chips{} and {C:mult}Mult{} Operator"},
 			},
 			["sbe_busterb_deckspawn"] = {
 				["text"] = {"Spawn a random {C:attention}Deck{}", "in your {C:attention}Consumables Tray", "at the end of round"},
@@ -1367,9 +1369,8 @@ return {
 					"{E:busterb_vessgrr}¤§¶Œßƒ{}      ",
 				},
 				["text"] = {
-					{"{C:red}Fixed{C:green} 1 in 2 {}chance to",
-					"either give {X:busterb_bbblack,C:slib_escore}^^#1#{} Score",
-					"or {X:busterb_bbblack,C:slib_escore}^^#2#{} Score"},
+					"{C:busterb_grand,B:busterb_bbblack}Upgrade{} the {C:chips}Chips{} and {C:mult}Mult{} Operator",
+					"{C:busterb_bloodred,B:busterb_bbblack}^^#1#{C:blind} Blind Size{} each round",
 				}
 			},
 			["j_busterb_hedera"] = {

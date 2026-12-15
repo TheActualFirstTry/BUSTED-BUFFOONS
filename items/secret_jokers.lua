@@ -402,18 +402,52 @@ SMODS.Joker{
     blueprint_compat = false,
     eternal_compat = true,
     attributes = { "eldritch", "bustj", "all_bb", "score", "chance"},
-    config = { extra = {}, immutable = { score = 0, odds = 2, blindbad = 2.5, blindgood = 0.25 } },
+    config = { check = nil, extra = { op = 1 }, immutable = { op = 1, blindbad = 1.25 } },
     loc_vars = function(self, info_queue, card)
-        return { vars = { card.ability.immutable.blindbad, card.ability.immutable.blindgood } }
+        return { vars = { card.ability.immutable.blindbad } }
+    end,
+    add_to_deck = function(self,card,from_debuff)
+        card.ability.check = nil
+        if card.ability.check ~= true then
+        		play_sound('busterb_mus',1)
+				G.ROOM.jiggle = G.ROOM.jiggle + 35
+                change_operator(math.floor(math.abs(card.ability.immutable.op)))
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.GRANDIOSE
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                card.ability.check = true
+        end
+    end,
+    remove_from_deck = function(self,card,from_debuff)
+        local op = G.GAME.current_scoring_calculation_key or "multiply"
+        local ord = SMODS.Scoring_Calculations[op].order
+        local multi = SMODS.Scoring_Calculations["multiply"].order
+        if ord > multi then
+            if card.ability.check ~= false then
+				G.ROOM.jiggle = G.ROOM.jiggle + 35
+                change_operator(-math.floor(math.abs(card.ability.immutable.op)))
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                card.ability.check = false
+            end
+        end
     end,
     calculate = function (self, card, context)
-        if context.final_scoring_step then
-            if SMODS.pseudorandom_probability(card, 'busterb_unstable', 1, card.ability.immutable.odds, 'busterb_unstable', true) then
-                return { ee_score = card.ability.immutable.blindbad }
-            else
-                return { ee_score = card.ability.immutable.blindgood }
+        if ((context.setting_blind and context.main_eval) or context.forcetrigger) and not context.blueprint then
+            G.ROOM.jiggle = G.ROOM.jiggle + 35
+            attention_text({
+            text = "^^"..tostring(card.ability.immutable.blindbad).." Blind Size",
+            scale = 2,
+            hold = 5,
+            backdrop_colour = G.C.BBBLACK,
+            colour = G.C.BLOODRED,
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = 0, y = -2}
+            })
+            play_sound("busterb_weird")
+            play_sound("slib_forcetrigger", 0.4)
+            return { remove_default_message = true, sound = "timpani", volume = 0, message = "", colour = G.C.CLEAR, eeblindsize = card.ability.immutable.blindbad }
         end
-    end
 end
 }
 SMODS.Joker{
