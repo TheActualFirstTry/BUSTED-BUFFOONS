@@ -376,4 +376,19 @@ SMODS.DynaTextEffect {
             letter.colour = BustB.grad(SMODS.Gradients["busterb_Thomasgradient"].colours, progress)
     end
 }
+
+SMODS.DynaTextEffect {
+    key = "cupcake",
+    func = function(self, index, letter)
+        local t = G.TIMERS.REAL * 4 + index * 0.5
+        --wavy wavy ooo
+        letter.offset.y = math.sin(t) * 50
+        -- tilting idk
+        letter.r = math.cos(t) * 0.04
+        --pulse thing
+        letter.scale = letter.scale + math.sin(t * 2) * 0.05
+        local progress = G.TIMERS.REAL * 0.6 + index * 0.12
+            letter.colour = BustB.grad(SMODS.Gradients["busterb_grand"].colours, progress)
+    end
+}
 end

@@ -960,9 +960,9 @@ return {
 				},
 				["text"] = {
 					{
-						"{C:white,X:slib_emult}^#1#{} Mult for every",
+						"{C:white,X:slib_echips}^#1#{} Chips for every",
 						"{B:busterb_bbblack,C:busterb_virusgrad}Infected{} card owned",
-						"{B:busterb_bbblack,C:busterb_virusgrad}Infected{} cards give {C:white,X:slib_emult}^#2#{} Mult"
+						"{B:busterb_bbblack,C:busterb_virusgrad}Infected{} cards give {C:white,X:slib_echips}^#2#{} Chips"
 					},
 					{
 						"{C:red}Fixed {C:green}#3# in #4#{} chance to {C:busterb_virusgrad,B:busterb_bbblack}Infect{}",
@@ -1306,9 +1306,9 @@ return {
 				},
 			},
 			["j_busterb_cupcake"] = {
-				["name"] = "{C:busterb_grand}Cupcake",
+				["name"] = "{E:busterb_cupcake}Cupcake",
 				["text"] = {
-					"{E:2,s:2,C:white}KILL#1#EVERYONE"
+					"{E:busterb_evil,s:2,C:white}KILL#1#EVERYONE"
 				},
 			},
 			["j_busterb_jevil"] = {

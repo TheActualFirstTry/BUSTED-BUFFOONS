@@ -674,6 +674,8 @@ function BustB.JUICE_CARD_EVENT(card, delay)
 end
 
 
+BustB.as_rate = 0.015
+
 function BustB.flip_joker(card)
             Spectrallib.flip_then({card}, function()
             local _, key = pseudorandom_element(SMODS.Rarities, "BustB_flip")
@@ -687,7 +689,7 @@ SMODS.current_mod.calculate = function(self, context)
     for _, v in ipairs(G.P_CENTER_POOLS.Consumeables) do
         if v.hidden and v.soul_rate then
             v._og_soul_rate = v._og_soul_rate or v.soul_rate
-            v.soul_rate = has_asriel and 0.015 or v._og_soul_rate
+            v.soul_rate = has_asriel and BustB.as_rate or v._og_soul_rate
         end
     end
     if context.fix_probability and Card.is(context.trigger_obj, Card) then
