@@ -62,6 +62,9 @@ return {
 			["k_busterb_mythical_blind_defeat"] = "BLIND DEFEATED",
 			["k_busterb_mythical_blind_defeat2"] = "ELDRITCH JOKER",
 			["k_busterb_mythical_blind_defeat3"] = "ACQUIRED",
+			["k_busterb_gaia_fix"] = "CONNECTION RE-ESTABLISHED",
+			["k_busterb_gaia_fix2"] = "GAIA IS NOW ONLINE",
+			["k_busterb_gaia_fix1"] = "Finally!",
 			["k_busterb_artemis_debuff"] = "Must include only scoring Clubs",
 			["k_busterb_dionysus_debuff"] = "Must Sell a Joker or Use a Consumable",
 			["k_busterb_triboulet"] = "Face Cards",
@@ -1178,7 +1181,7 @@ return {
 				["text"] = {
 					{"Scored and held",
 					"{C:attention}Gold Cards{} and {C:attention}Gold Seals{}",
-					"give {X:busterb_bbblack,C:busterb_gfreddy}$^#1#{} and {X:busterb_bbblack,C:slib_emult}^#1#{} Mult"},
+					"give {X:busterb_bbblack,C:busterb_gfreddy}$^#1#{} and {C:white,X:slib_emult}^#1#{} Mult"},
 					{"Start each round",
 					"with {C:tarot}The Devil"}
 				},
@@ -2004,12 +2007,12 @@ return {
 			},
 			["j_busterb_codegaia"] = {
         ["name"] = {"{V:1,s:2}GAIA{}",
-		    '"I am the ultimate gamer hacker dude!!!"'},
+		    'OFFLINE'},
         ["text"] = {{
-	          "I make {C:green}bootleg cards{}",
-			  "with disregard for the slot limits",
+			"Well this is awkward...",
+			"Let me reboot"
 	        },
-	      {"{V:1,s:2}#2#"}}
+	      {"{V:1,s:2}OFFLINE"}}
     },
 		["j_busterb_gaia_true"] = {
         ["name"] = {"{E:busterb_evilgrad,s:2}GAIA{}",

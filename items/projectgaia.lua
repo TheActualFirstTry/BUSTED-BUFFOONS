@@ -367,6 +367,60 @@ use = function(self, card, area, copier)
         end,
 --]]
 calculate = function(self, card, context)
+	if G.GAME.busterb_gaia ~= true then
+		if context.end_of_round then
+			G.GAME.busterb_gaia = true
+			                          G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_bang")
+                           return true
+                       end
+                    }))
+                    delay(0.4)
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_note")
+                            play_sound("busterb_gonerlaugh")
+                            G.ROOM.jiggle = G.ROOM.jiggle + 100
+                           return true
+                       end
+                    }))
+            G.E_MANAGER:add_event(Event({
+						trigger = 'before',
+						delay = 0.5 + math.random() * 0.4,
+						func = function()
+							attention_text({
+								text = localize("k_busterb_gaia_fix"),
+								scale = 2,
+                                hold = 4,
+                                backdrop_colour = HEX("3f3f3f"),
+								colour = G.C.TECHNO,
+								align = 'cm',
+								major = G.ROOM_ATTACH,
+								offset = {x = 0, y = -2}
+							})
+							attention_text({
+								text = localize("k_busterb_gaia_fix2"),
+								scale = 1,
+                                hold = 4,
+                                backdrop_colour = HEX("3f3f3f"),
+								colour = G.C.TECHNO,
+								align = 'cm',
+								major = G.ROOM_ATTACH,
+								offset = {x = 0, y = 0.5}
+							})							play_sound('busterb_mus',1, 0.5)
+							card:juice_up(10,10)
+							SMODS.calculate_effect({message = localize("k_busterb_gaia_fix1"), colour = G.C.BBBLACK, text_colour = SMODS.Gradients["busterb_technopotentgradient"]},card)
+							G.ROOM.jiggle = G.ROOM.jiggle + 35
+							return true
+                        end
+						}))
+		end
+	end
   if context.gaiaconsole then
         BustB.busterb_begin_test()
   end

@@ -559,7 +559,7 @@ SMODS.Joker {
                 colour = G.C.GOLD
             }
         end
-        if context.setting_blind and context.main_eval and not context.blueprint and G.GAME.blind.boss then
+        if context.setting_blind and context.main_eval and G.GAME.blind.boss then
             ease_x_dollars(math.abs(card.ability.extra.money))
             play_sound("busterb_keepemcoming")
         end
