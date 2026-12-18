@@ -13,8 +13,18 @@ SMODS.Consumable{
     soul_set = 'Bootleg',
 	config = { immutable = { state = 1, ctr = 0, ante = 1} },
 	use = function(self, card, area, copier)
+		if BustB.current_mod.config.BustedBuffoons.aura == true then
         BustB.gaia_spawningtest()
+	else
+		G.E_MANAGER:add_event(Event({
+		func = function()
+		SMODS.add_card{key="j_busterb_codegaia"}
+		play_sound("timpani")
+		return true
+		end,
+		}))
     end
+end
 ,
 	demicolon_compat = true,
 	force_use = function(self, card, area)
@@ -200,7 +210,17 @@ SMODS.Joker{
         card:set_omega(true)
       end
     end,
+    remove_from_deck = function(self, card, from_debuff)
+		G.E_MANAGER:add_event(Event({
+		func = function()
+		SMODS.add_card{key="j_busterb_codegaia"}
+		play_sound("timpani")
+		return true
+		end,
+		}))
+    end,
   update = function(self, card, dt)
+	if BustB.current_mod.config.BustedBuffoons.aura == true then
     if G.GAME.busterb_gaia == true then
     if G.SETTINGS.paused == false and G.STATE ~= G.STATES.HAND_PLAYED and G.STATE ~= G.STATES.GAME_OVER then
     card.ability.immutable.timer = card.ability.immutable.timer + G.real_dt
@@ -247,6 +267,7 @@ SMODS.Joker{
             end
         end
     end
+end
 end,
 --[[
 use = function(self, card, area, copier)
@@ -370,6 +391,7 @@ calculate = function(self, card, context)
 	if G.GAME.busterb_gaia ~= true then
 		if context.end_of_round then
 			G.GAME.busterb_gaia = true
+			if BustB.current_mod.config.BustedBuffoons.aura == true then
 			                          G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
@@ -419,6 +441,9 @@ calculate = function(self, card, context)
 							return true
                         end
 						}))
+					else
+						SMODS.calculate_effect({message = localize("k_busterb_gaia_fix1"), colour = G.C.BBBLACK, text_colour = SMODS.Gradients["busterb_technopotentgradient"]},card)
+					end
 		end
 	end
   if context.gaiaconsole then
@@ -444,6 +469,7 @@ calculate = function(self, card, context)
   if context.gaiaability then
     if SMODS.pseudorandom_probability(card, 'busterb_gaiarare', 1, card.ability.immutable.superodds, 'busterb_gaiarare', true) then
                         Spectrallib.add_bonus_effect(card, BustB.poll_busted_eff("busterb_busted_effects") )
+		if BustB.current_mod.config.BustedBuffoons.aura == true then
                           G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
@@ -483,8 +509,12 @@ calculate = function(self, card, context)
 							return true
                         end
 						}))
+					else
+						SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.GRANDIOSE} ,card)
+					end
     else
             Spectrallib.add_bonus_effect(card, BustB.poll_BB_effect_jade("busterb_jade") )
+		if BustB.current_mod.config.BustedBuffoons.aura == true then
                         G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -505,6 +535,9 @@ calculate = function(self, card, context)
 							return true
                         end
 						}))
+					else
+						SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.TECHNO} ,card)
+					end
           end
   end
 end,

@@ -1056,7 +1056,7 @@ if next(SMODS.find_mod("entr")) then
     assert(SMODS.load_file("items/crossmodshit/alternateentropy.lua"))() 
     end
 --]]
-local bbTabs = function()
+BustB.bbTabs = function()
 	return {
 		{
 			label = localize("k_busterb_music"),
@@ -1119,6 +1119,49 @@ local bbTabs = function()
 				}
 			end,
 		},
+        		{
+			label = localize("k_busterb_extra"),
+			tab_definition_function = function()
+				bb_nodes = {
+					{
+						n = G.UIT.R,
+						config = { align = "cm" },
+						nodes = {
+						},
+					},
+				}
+				settings = { n = G.UIT.C, config = { align = "tl", padding = 0.05 }, nodes = {} }
+--				settings.nodes[#settings.nodes + 1] = {n = G.UIT.R, config = {align = "cm", padding = 0.1}, nodes = { { n = G.UIT.T, config = {text = localize("k_busterb_music_cred"), colour = G.C.UI.TEXT_LIGHT, scale = 0.5} } }}
+				settings.nodes[#settings.nodes + 1] = create_toggle({
+					active_colour = G.C.EPILEPSY,
+					label = localize("k_busterb_jokerbg"),
+					ref_table = BustB.current_mod.config.BustedBuffoons,
+					ref_value = "jokerbg",
+				})
+				settings.nodes[#settings.nodes + 1] = create_toggle({
+					active_colour = G.C.EPILEPSY,
+					label = localize("b_busterb_aurafarm"),
+					ref_table = BustB.current_mod.config.BustedBuffoons,
+					ref_value = "aura",
+				})
+				settings.nodes[#settings.nodes + 1] = {n = G.UIT.R, config = {align = "cm", padding = 0.1}, nodes = { { n = G.UIT.T, config = {text = localize("k_busterb_fx_desc"), colour = G.C.UI.TEXT_LIGHT, scale = 0.5} } }}
+				config = { n = G.UIT.R, config = { align = "tm", padding = 0 }, nodes = { settings } }
+				bb_nodes[#bb_nodes + 1] = config
+				return {
+					n = G.UIT.ROOT,
+					config = {
+						emboss = 0.05,
+						minh = 6,
+						r = 0.1,
+						minw = 10,
+						align = "cm",
+						padding = 0.2,
+						colour = G.C.BLACK,
+					},
+					nodes = bb_nodes,
+				}
+			end,
+		},
 	}
 end
-SMODS.current_mod.extra_tabs = bbTabs
+SMODS.current_mod.extra_tabs = BustB.bbTabs

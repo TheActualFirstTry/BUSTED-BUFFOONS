@@ -267,20 +267,25 @@ end
     Spectrallib.BonusEffect {
         key = "op_up",
         add_to_deck = function (self, card, eff_table)
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
 				play_sound('busterb_mus',1)
 				G.ROOM.jiggle = G.ROOM.jiggle + 35
+            end
                 change_operator(math.floor(math.abs(eff_table.config.immutable)))
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.GRANDIOSE
-                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(2.5,2.5)
         end,
         remove_from_deck = function (self, card, eff_table)
         local op = G.GAME.current_scoring_calculation_key or "multiply"
         local ord = SMODS.Scoring_Calculations[op].order
         local multi = SMODS.Scoring_Calculations["multiply"].order
             if ord > multi then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
+				G.ROOM.jiggle = G.ROOM.jiggle + 35
+            end
                 change_operator(-(math.floor(math.abs(eff_table.config.immutable))))
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
-                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(2.5,2.5)
             end
         end,        
         loc_vars = im_loc_vars,
@@ -289,20 +294,25 @@ end
     Spectrallib.BonusEffect {
         key = "op_1",
         add_to_deck = function (self, card, eff_table)
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
 				play_sound('busterb_mus',1)
 				G.ROOM.jiggle = G.ROOM.jiggle + 35
+            end
                 change_operator(1)
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.GRANDIOSE
-                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(2.5,2.5)
         end,
         remove_from_deck = function (self, card, eff_table)
         local op = G.GAME.current_scoring_calculation_key or "multiply"
         local ord = SMODS.Scoring_Calculations[op].order
         local multi = SMODS.Scoring_Calculations["multiply"].order
             if ord > multi then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
+				G.ROOM.jiggle = G.ROOM.jiggle + 35
+            end
                 change_operator(-1)
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
-                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(2.5,2.5)
             end
         end,        
         loc_vars = im_loc_vars,
@@ -488,6 +498,7 @@ end
                 local left, right = card.area.cards[card.rank-1], card.area.cards[card.rank+1]
                 if left then
                         Spectrallib.add_bonus_effect(left, BustB.poll_BB_effect_jade("busterb_jade") )
+                        if BustB.current_mod.config.BustedBuffoons.aura == true then
                         G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -502,15 +513,19 @@ end
 								major = left,
 								offset = {x = 0, y = 0}
 							})
-							play_sound('busterb_mus',1, 0.5)
+							play_sound('busterb_cast',1, 0.5)
 							left:juice_up(1, 0.2)
 							G.ROOM.jiggle = G.ROOM.jiggle + 20
 							return true
                         end
 						}))   
+                        else
+                        SMODS.calculate_effect({message = localize("k_upgrade_ex"), colour = G.C.BBBLACK, text_colour = G.C.DARK_EDITION} ,left)
+                    end
 				end 
                 if right then
                         Spectrallib.add_bonus_effect(right, BustB.poll_BB_effect_jade("busterb_jade") )
+                        if BustB.current_mod.config.BustedBuffoons.aura == true then
                         G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -525,12 +540,15 @@ end
 								major = right,
 								offset = {x = 0, y = 0}
 							})
-							play_sound('busterb_mus',1, 0.5)
+							play_sound('busterb_cast',1, 0.5)
 							right:juice_up(1, 0.2)
 							G.ROOM.jiggle = G.ROOM.jiggle + 20
 							return true
                         end
 						}))   
+                        else
+                        SMODS.calculate_effect({message = localize("k_upgrade_ex"), colour = G.C.BBBLACK, text_colour = G.C.DARK_EDITION} ,right)
+                    end
 				end
             end
         end,
@@ -544,6 +562,7 @@ end
                 local left, right = card.area.cards[card.rank-1], card.area.cards[card.rank+1]
                 if left then
                         Spectrallib.add_bonus_effect(left, BustB.poll_busted_eff("busterb_busted_effects") )
+                    if BustB.current_mod.config.BustedBuffoons.aura == true then
                           G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
@@ -583,9 +602,13 @@ end
 							return true
                         end
 						}))
+                    else
+                        SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.GRANDIOSE} ,left)
+                    end
 				end 
                 if right then
                         Spectrallib.add_bonus_effect(right, BustB.poll_busted_eff("busterb_busted_effects") )
+                    if BustB.current_mod.config.BustedBuffoons.aura == true then
                           G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
@@ -625,6 +648,9 @@ end
 							return true
                         end
 						}))
+                else
+                        SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.GRANDIOSE} ,right)
+                    end
 				end
             end
         end,

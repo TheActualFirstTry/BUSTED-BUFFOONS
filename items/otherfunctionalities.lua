@@ -100,17 +100,18 @@ function Game:update(dt)
         BustB.updoot = BustB.updoot + 1
         BustB.dtc = BustB.dtc - 0.010
         if G.GAME.busterb_bgdark == true then DTE("bgdark",0) end
-        if G.jokers and G.jokers.cards and not G.pack_cards then
+        if BustB.current_mod.config.BustedBuffoons.jokerbg == true then
+        if G.jokers and G.jokers.cards then
         G.GAME.gfind = false
         G.GAME.gafind = false
         for k,v in ipairs(G.jokers.cards) do
-            if not (G.GAME.blind and G.GAME.blind.in_blind and G.GAME.blind.config.blind.mblind == true) then
+            if (not (G.GAME.blind and G.GAME.blind.in_blind and G.GAME.blind.config.blind.mblind == true)) and (not(G.pack_cards and G.pack_cards.cards and #G.pack_cards.cards > 0 )) then
             if (v.config.center.rarity == "busterb_Grandiose" or v.config.center.rarity == "busterb_Eldritch") and v.config.center.rarity ~= "busterb_technopotent" then
                 G.GAME.gfind = true
                 G.GAME.gafind = false
                 break
             else G.GAME.gfind = false end
-            if v.config.center.key == "j_busterb_codegaia" then
+            if (v.config.center.key == "j_busterb_codegaia" and G.GAME.busterb_gaia == true) then
                 G.GAME.gfind = false
                 G.GAME.gafind = true
                 break
@@ -119,6 +120,7 @@ function Game:update(dt)
     end
     else G.GAME.gafind = false end
     if G.GAME.gfind == true and G.GAME.gafind == false then DTE("Grandfind",0) elseif G.GAME.gafind == true then DTE("Gaiafind",0) else return nil end
+    end
         if G.GAME.blind and not G.GAME.blind.disabled then
 --            if G.GAME.blind.name == 'Hermes' then DTE("G.hermesclock",0) end
         end
@@ -277,7 +279,9 @@ end
 end
 
 function eldritchspawn(deez)
-legendarydefeat()
+if BustB.current_mod.config.BustedBuffoons.aura == true then
+    legendarydefeat()
+end
 local c = SMODS.add_card{ 
             set = "Joker", 
             attributes = { "eldritch"}, 
@@ -287,6 +291,7 @@ local c = SMODS.add_card{
             force_stickers = true,
             allow_duplicates = true,
             key_append = deez }
+if BustB.current_mod.config.BustedBuffoons.aura == true then
     G.E_MANAGER:add_event(Event({
         func = function()
             attention_text({
@@ -324,6 +329,7 @@ local c = SMODS.add_card{
               return true
             end
         }))
+    end
 end
 
 BustB.DionysusDrunk = nil
@@ -486,7 +492,7 @@ function mythical_blind_spawn()
     if G.STATE == G.STATES.BLIND_SELECT then
         G.STATE_COMPLETE = true
     end
-
+    if BustB.current_mod.config.BustedBuffoons.aura == true then
     G.E_MANAGER:add_event(Event({
         trigger = 'after',
         delay = 0.2,
@@ -623,6 +629,40 @@ function mythical_blind_spawn()
             return true
         end
     }))
+    else
+        G.E_MANAGER:add_event(Event({
+        func = function()
+            if not BustB.mblinds or #BustB.mblinds == 0 then
+                BustB.mblindstore()
+                end
+                G.E_MANAGER:add_event(Event({
+                func = function()
+                local g = pseudorandom_element(BustB.mblinds, pseudoseed("busterb_trial"))
+            G.E_MANAGER:add_event(Event({
+                            trigger = 'after',
+                            delay = 0.2,
+                            func = function()
+                                    blind_spawn(g)
+                                    if G.STATE == G.STATES.BLIND_SELECT then
+                                        G.E_MANAGER:add_event(Event({
+                                            trigger = 'after',
+                                            delay = 0.6,
+                                            func = function()
+                                                G.STATE_COMPLETE = false
+                                                return true
+                                            end
+                                        }))
+                                    end
+                                    return true
+                                end
+                            }))
+                    return true
+                end,
+            }))
+            return true
+        end,
+    }))
+end
 end
 
 
@@ -702,6 +742,7 @@ SMODS.current_mod.calculate = function(self, context)
     end
     if G.GAME.blind and G.GAME.blind.in_blind and G.GAME.blind.config.blind.mblind == true then
         if G.GAME.blind.disabled and G.GAME.mdoubled ~= true then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
             G.GAME.mdoubled = true
             G.ROOM.jiggle = G.ROOM.jiggle + 35
             attention_text({
@@ -726,6 +767,7 @@ SMODS.current_mod.calculate = function(self, context)
             })
             play_sound("busterb_weird")
             play_sound("slib_forcetrigger", 0.4)
+            end
             return { eeblindsize = 1.5, card = G.GAME.blind }
         end
     end
@@ -1213,7 +1255,6 @@ for i = 1, 5 do
               return true
             end
         }))
-
 end
 
 BustB.busterb_steve_chance = 0.25
@@ -1241,3 +1282,240 @@ function create_card(_type, area, legendary, _rarity, skip_materialize, soulable
     end
     return create_card_ref(_type, area, legendary, _rarity, skip_materialize, soulable, forced_key, key_append)
 end
+
+SMODS.current_mod.ui_config = {
+  colour = darken(G.C.BBBLACK, .2),
+  author_colour = G.C.GRANDIOSE,
+  bg_colour = adjust_alpha(G.C.BBBLACK, 0.90),
+  back_colour = G.C.GRANDIOSE,
+  tab_button_colour = G.C.GRANDIOSE,
+  collection_option_cycle_colour = G.C.GRANDIOSE,
+  outline_colour = G.C.GRANDIOSE,
+}
+
+-- EPILEPSY WARNING CODE
+
+-- The UIBox
+
+local page_map = { "options", "options2" }
+
+local page_map = { "options", "options2" }
+
+BustB.create_config_menu1 = function()
+    local settings = { n = G.UIT.C, config = { align = "tl", padding = 0.05 }, nodes = {} }
+    settings.nodes[#settings.nodes + 1] = { n = G.UIT.R, config = { align = "cm", padding = 0.1 }, nodes = { { n = G.UIT.T, config = { text = localize("b_busterb_music_intro"), colour = G.C.UI.TEXT_LIGHT, scale = 0.5 } } } }
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.FANTASTIC,
+        label = localize("k_busterb_calzone"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "fantastic_theme",
+    })
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.GRANDIOSE,
+        label = localize("k_busterb_ni4ni"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "grandiose_theme",
+    })
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.BBSECRET,
+        label = localize("k_busterb_event_horizon"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "eldritch_theme",
+    })
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.BALATRO,
+        label = localize("k_busterb_impasta"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "mythical_theme",
+    })
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.GRAHKON,
+        label = localize("k_busterb_march"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "techno_theme",
+    })
+    settings.nodes[#settings.nodes + 1] = { n = G.UIT.R, config = { align = "cm", padding = 0.1 }, nodes = { { n = G.UIT.T, config = { text = localize("k_busterb_music_desc"), colour = G.C.UI.TEXT_LIGHT, scale = 0.5 } } } }
+    
+    return { n = G.UIT.R, config = { align = "tm", padding = 0 }, nodes = { settings } }
+end
+
+BustB.create_config_menu2 = function()
+    local settings = { n = G.UIT.C, config = { align = "tl", padding = 0.05 }, nodes = {} }
+    settings.nodes[#settings.nodes + 1] = { n = G.UIT.R, config = { align = "cm", padding = 0.1 }, nodes = { { n = G.UIT.T, config = { text = localize("b_busterb_fx_intro"), colour = G.C.UI.TEXT_LIGHT, scale = 0.5 } } } }
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.EPILEPSY,
+        label = localize("k_busterb_jokerbg"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "jokerbg",
+    })
+    settings.nodes[#settings.nodes + 1] = create_toggle({
+        active_colour = G.C.EPILEPSY,
+        label = localize("b_busterb_aurafarm"),
+        ref_table = BustB.current_mod.config.BustedBuffoons,
+        ref_value = "aura",
+    })
+    settings.nodes[#settings.nodes + 1] = { n = G.UIT.R, config = { align = "cm", padding = 0.1 }, nodes = { { n = G.UIT.T, config = { text = localize("k_busterb_fx_desc"), colour = G.C.UI.TEXT_LIGHT, scale = 0.5 } } } }
+    
+    return { n = G.UIT.R, config = { align = "tm", padding = 0 }, nodes = { settings } }
+end
+
+function BustB.busterb_tutorial(n)
+    G.busterb_current_tutorial_page = n
+    local extra_nodes = {}
+
+    if n == "options" then
+        G.busterb_settings = CardArea(
+            0, 0, 1.2 * G.CARD_W, 0.95 * G.CARD_H,
+            { card_limit = 1, type = 'title', highlight_limit = 0, collection = true }
+        )
+        extra_nodes[#extra_nodes + 1] = {
+            n = G.UIT.C,
+            config = { align = 'cm' },
+            nodes = { BustB.create_config_menu1() }
+        }
+    elseif n == "options2" then
+        G.busterb_settings = CardArea(
+            0, 0, 1.2 * G.CARD_W, 0.95 * G.CARD_H,
+            { card_limit = 1, type = 'title', highlight_limit = 0, collection = true }
+        )
+        extra_nodes[#extra_nodes + 1] = {
+            n = G.UIT.C,
+            config = { align = 'cm' },
+            nodes = { BustB.create_config_menu2() }
+        }
+    end
+
+    return {
+        n = G.UIT.ROOT,
+        config = {
+            emboss = 0.05,
+            minh = 6,
+            r = 0.1,
+            minw = 10,
+            align = "cm",
+            padding = 0.2,
+            colour = G.C.BBBLACK,
+            outline = 2,
+            outline_colour = G.C.GRANDIOSE,
+        },
+        nodes = {
+            { n = G.UIT.R, config = { align = "cm" }, nodes = extra_nodes },
+            BustB.busterb_tutorial_buttons()
+        }
+    }
+end
+
+BustB.startupUI = function()
+    G.SETTINGS.paused = true
+    G.FUNCS.overlay_menu({
+        definition = BustB.busterb_tutorial(page_map[1]),
+        config = {
+            align = 'cm',
+            offset = { x = 0, y = 10 },
+            major = G.ROOM_ATTACH,
+            bond = 'Weak',
+            no_esc = true
+        }
+    })
+end
+
+
+G.FUNCS.busterb_tutorial_end = function()
+    G:save_settings()
+    G.SETTINGS.paused = false
+    G.FUNCS.exit_overlay_menu()
+end
+
+BustB.busterb_tut_box = function(page)
+    G.SETTINGS.paused = true
+    G.FUNCS.overlay_menu({
+        definition = BustB.busterb_tutorial(page),
+        config = {
+            align = 'cm',
+            offset = { x = 0, y = 10 },
+            major = G.ROOM_ATTACH,
+            bond = 'Weak',
+            no_esc = true
+        }
+    })
+    return true
+end
+
+G.FUNCS.busterb_advance_tutorial = function()
+    local n = 0
+    for k, v in ipairs(page_map) do if v == G.busterb_current_tutorial_page then n = k end end
+    BustB.busterb_tut_box(page_map[n + 1])
+end
+
+G.FUNCS.busterb_back_tutorial = function()
+    local n = 0
+    for k, v in ipairs(page_map) do if v == G.busterb_current_tutorial_page then n = k end end
+    BustB.busterb_tut_box(page_map[n - 1])
+end
+
+
+G.FUNCS.busterb_back = function(e)
+    if G.busterb_current_tutorial_page == page_map[1] then
+        e.config.button = 'busterb_tutorial_end'
+    else
+        e.config.colour = G.C.RED
+        e.config.button = 'busterb_back_tutorial'
+    end
+end
+
+G.FUNCS.busterb_next = function(e)
+    if G.busterb_current_tutorial_page == page_map[#page_map] then
+        e.config.button = 'busterb_tutorial_end'
+    else
+        e.config.button = 'busterb_advance_tutorial'
+    end
+end
+
+
+BustB.busterb_tutorial_buttons = function()
+    local buttons = {}
+        buttons[#buttons + 1] = {
+        n = G.UIT.C,
+        config = { id = 'busterb_tutorial_back', align = 'cm', minw = 2.5, padding = 0.1, r = 0.1, hover = true, colour = HEX("1ac282"), button = 'busterb_back_tutorial', func = 'busterb_back', shadow = true, focus_args = { nav = 'wide', button = 'b' } },
+        nodes = { {
+            n = G.UIT.R,
+            config = { align = 'cm', padding = 0, no_fill = true },
+            nodes = { {
+                n = G.UIT.T, config = { text = G.busterb_current_tutorial_page == page_map[1] and localize('b_busterb_shut_up') or localize('b_busterb_back'), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, shadow = true, func = 'set_button_pip' or nil, focus_args = { button = 'b' } or nil }
+            } }
+        } }
+    }
+    buttons[#buttons + 1] = { n = G.UIT.C, config = { minw = 0.05 } }
+    buttons[#buttons + 1] = {
+        n = G.UIT.C,
+        config = { id = 'busterb_tutorial_continue', align = 'cm', minw = 2.5, padding = 0.1, r = 0.1, hover = true, colour = HEX("1ac282"), button = 'busterb_advance_tutorial', func = 'busterb_next', shadow = true, focus_args = { nav = 'wide', button = 'b' } },
+        nodes = { {
+            n = G.UIT.R,
+            config = { align = 'cm', padding = 0, no_fill = true },
+            nodes = { {
+                n = G.UIT.T, config = { text = (G.busterb_current_tutorial_page == page_map[#page_map] and localize('b_busterb_continue') or localize('b_busterb_next')), scale = 0.5, colour = G.C.UI.TEXT_LIGHT, shadow = true, func = 'set_button_pip' or nil, focus_args = { button = 'b' } or nil }
+            } }
+        } }
+    }
+    return { n = G.UIT.R, config = { align = 'cm' }, nodes = buttons }
+end
+
+
+-- Thx Squeax for the base.
+--[[]]
+local mmhook = Game.main_menu
+function Game:main_menu(ctx)
+    local ret = mmhook(self,ctx)
+    if not G.PROFILES[G.SETTINGS.profile].busterb_setup and not G.OVERLAY_MENU then
+        G.E_MANAGER:add_event(Event({
+            func = function()
+                G.PROFILES[G.SETTINGS.profile].busterb_setup = true
+                G:save_settings()
+                BustB.startupUI()
+                return true
+            end
+        }))
+    end
+    return ret
+end
+--]]

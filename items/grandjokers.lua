@@ -351,6 +351,7 @@ SMODS.Joker{
     calculate = function(self, card, context)
 if to_big(card.ability.extra.emult) > to_big(1) then
     if context.joker_main then 
+        if BustB.current_mod.config.BustedBuffoons.aura == true then
                  G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     delay = 0.2,
@@ -376,7 +377,14 @@ if to_big(card.ability.extra.emult) > to_big(1) then
     eemult = card.ability.extra.emult,
     colour = HEX('d868a0'),
     }, card)
-end    
+else
+    play_sound("busterb_pepangry", 1, 0.9)
+    SMODS.calculate_effect({
+    eemult = card.ability.extra.emult,
+    colour = HEX('d868a0'),
+    }, card)
+end
+end
 end
 if context.forcetrigger then
     card.ability.immutable.dp = card.ability.immutable.dp + card.ability.immutable.gain
@@ -398,6 +406,7 @@ if (context.game_over and card.ability.immutable.dp > 0.99) then
                         return true
                     end
                 }))
+        if BustB.current_mod.config.BustedBuffoons.aura == true then
                 G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     delay = 0.2,
@@ -418,6 +427,13 @@ if (context.game_over and card.ability.immutable.dp > 0.99) then
                        return true
                    end
                 }))
+            else
+                SMODS.calculate_effect ({
+                    message = tostring(PedditoEX[math.random(#PedditoEX)]),
+                    colour = HEX('d868a0'),
+                    card = card
+                })
+            end
     card.ability.immutable.tally = card.ability.immutable.tally + card.ability.immutable.tallyup
     SMODS.calculate_effect ({
                     message = "+" ..card.ability.immutable.tallyup.. " Tally",

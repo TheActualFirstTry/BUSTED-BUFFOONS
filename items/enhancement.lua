@@ -64,7 +64,8 @@ SMODS.Enhancement {
             if not card.ability.triggered then
             card.ability.triggered = true
             Spectrallib.add_bonus_effect(card, BustB.poll_nano_effect("BustB_effects"))
-                    G.E_MANAGER:add_event(Event({
+                     if BustB.current_mod.config.BustedBuffoons.aura == true then
+            G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
 						func = function()
@@ -83,6 +84,9 @@ SMODS.Enhancement {
 							return true
                         end
 				}))   
+                else
+                        SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.DARK_EDITION} ,card)
+            end
         end
     end
 end

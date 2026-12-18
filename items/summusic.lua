@@ -43,7 +43,7 @@ SMODS.Sound({
 	select_music_track = function()
 		return (
         #Spectrallib.advanced_find_joker(nil, "busterb_technopotent", nil, nil, true) ~= 0
-		) and BustB.current_mod.config.BustedBuffoons.techno_theme == true and 1e102
+		) and BustB.current_mod.config.BustedBuffoons.techno_theme == true and G.GAME.busterb_gaia == true and 1e102
 	end,
 })
 SMODS.Sound({

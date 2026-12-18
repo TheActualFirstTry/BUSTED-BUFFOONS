@@ -677,6 +677,7 @@ local CharacterUNT = {
         ease_discard(math.random(0.01,5))
         SMODS.change_play_limit(math.random(0.01,5))
 		SMODS.change_discard_limit(math.random(0.01,5))
+        if BustB.current_mod.config.BustedBuffoons.aura == true then
                         G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0,
@@ -725,7 +726,8 @@ local CharacterUNT = {
 							G.ROOM.jiggle = G.ROOM.jiggle + 15
 							return true
                         end
-						}))   
+						}))
+                    end
                     end
 end
 

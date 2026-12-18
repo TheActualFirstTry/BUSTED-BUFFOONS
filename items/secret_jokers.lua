@@ -409,11 +409,13 @@ SMODS.Joker{
     add_to_deck = function(self,card,from_debuff)
         card.ability.check = nil
         if card.ability.check ~= true then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
         		play_sound('busterb_mus',1)
 				G.ROOM.jiggle = G.ROOM.jiggle + 35
+            end
                 change_operator(math.floor(math.abs(card.ability.immutable.op)))
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.GRANDIOSE
-                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(2.5,2.5)
                 card.ability.check = true
         end
     end,
@@ -423,16 +425,19 @@ SMODS.Joker{
         local multi = SMODS.Scoring_Calculations["multiply"].order
         if ord > multi then
             if card.ability.check ~= false then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
 				G.ROOM.jiggle = G.ROOM.jiggle + 35
+            end
                 change_operator(-math.floor(math.abs(card.ability.immutable.op)))
                 G.HUD:get_UIE_by_ID('hand_operator_container').children[1].config.colour = G.C.RED
-                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(15,15)
+                G.HUD:get_UIE_by_ID('hand_operator_container').children[1]:juice_up(2.5,2.5)
                 card.ability.check = false
             end
         end
     end,
     calculate = function (self, card, context)
         if ((context.setting_blind and context.main_eval) or context.forcetrigger) and not context.blueprint then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
             G.ROOM.jiggle = G.ROOM.jiggle + 35
             attention_text({
             text = "^^"..tostring(card.ability.immutable.blindbad).." Blind Size",
@@ -446,6 +451,7 @@ SMODS.Joker{
             })
             play_sound("busterb_weird")
             play_sound("slib_forcetrigger", 0.4)
+        end
             return { remove_default_message = true, sound = "timpani", volume = 0, message = "", colour = G.C.CLEAR, eeblindsize = card.ability.immutable.blindbad }
         end
 end
@@ -476,6 +482,7 @@ SMODS.Joker{
     calculate = function (self, card, context)
     if (context.end_of_round and (context.main_eval and (context.beat_boss or context.boss_mythical_beaten))) or context.forcetrigger then
                         Spectrallib.add_bonus_effect(card, BustB.poll_busted_eff("busterb_busted_effects") )
+                        if BustB.current_mod.config.BustedBuffoons.aura == true then
                           G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.2,
@@ -515,6 +522,9 @@ SMODS.Joker{
 							return true
                         end
 						}))
+                    else
+                        SMODS.calculate_effect({ message = localize("k_busterb_upgrade"), text_colour = G.C.GRANDIOSE, colour = G.C.BBBLACK },card)
+                    end
     end
 
 --[[                if ((context.using_consumeable and not (context.consumeable.edition or {}).negative) and not context.blueprint) or context.forcetrigger then
@@ -575,6 +585,7 @@ function BustB.gr_calculate(self, card, context)
     if ((SMODS.last_hand_oneshot and context.after) and context.main_eval and not context.blueprint) or context.forcetrigger then
         local roll = pseudorandom(pseudoseed("busterb_grahkon"), 1, 8)
         local grad = SMODS.Gradients["busterb_grahkongradient"]
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
                     G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     delay = 0.2,
@@ -594,6 +605,9 @@ function BustB.gr_calculate(self, card, context)
                        return true
                    end
                 }))
+            else
+                SMODS.calculate_effect({ message = tostring(roll), colour = grad },card)
+            end
         if roll == 1 and card.area and card.rank then
             local grahkonvm = pseudorandom(pseudoseed("busterb_grahkonvm"), card.ability.immutable.vmin, card.ability.immutable.vmax) / 100
             local left, right = card.area.cards[card.rank - 1], card.area.cards[card.rank + 1]
@@ -1493,6 +1507,7 @@ SMODS.Joker{
         card.ability.extra.stack = card.ability.extra.stack * 2
         local total_asc = card.ability.extra.stack * card.ability.extra.x_asc
         if played_card == last_card then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
             G.E_MANAGER:add_event(Event({
                 trigger = 'before',
                 delay = 0.5 + math.random() * 0.4,
@@ -1513,6 +1528,15 @@ SMODS.Joker{
                     return true
                 end
             }))
+        else 
+            SMODS.calculate_effect({
+                asc = card.ability.extra.asc,
+                message = "X" .. total_asc .. " Asc",
+                colour = G.C.BLACK,
+                text_colour = SMODS.Gradients["busterb_GoldenFreddyGradient"]
+            }, played_card)
+            
+        end
 --            SMODS.calculate_effect({ x_asc = total_asc, card = played_card })
         else
             SMODS.calculate_effect({
@@ -1529,6 +1553,7 @@ end
 if context.joker_main or context.forcetrigger then
         local total_asc = card.ability.extra.stack * card.ability.extra.x_asc
                 if total_asc > 0 then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
                     G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     delay = 0.2,
@@ -1551,6 +1576,9 @@ if context.joker_main or context.forcetrigger then
                 }))
             SMODS.calculate_effect ({ asc = ((G.play and G.play.cards and #G.play.cards) or card.ability.extra.asc), remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR },card)
         return { x_asc = total_asc, remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR, card = card }
+        else
+        return { x_asc = total_asc, remove_default_message = true, colour = G.C.CLEAR, text_colour = G.C.CLEAR, card = card }
+        end
     end
 end
 

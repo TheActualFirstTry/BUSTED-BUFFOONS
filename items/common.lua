@@ -414,6 +414,7 @@ SMODS.Joker {
 			                local left, right = card.area.cards[card.rank-1], card.area.cards[card.rank+1]
                 if left then
                         Spectrallib.add_bonus_effect(left, BustB.poll_nano_effect("BustB_effects") )
+                     if BustB.current_mod.config.BustedBuffoons.aura == true then
                     G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -433,9 +434,13 @@ SMODS.Joker {
 							return true
                         end
 				}))   
+                                        else
+                        SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.DARK_EDITION} ,left)
+                    end
 				end 
                 if right then
                         Spectrallib.add_bonus_effect(right, BustB.poll_nano_effect("BustB_effects") )
+                     if BustB.current_mod.config.BustedBuffoons.aura == true then
                     G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -455,7 +460,10 @@ SMODS.Joker {
 							return true
                         end
 				}))   
-				end
+                    else
+                        SMODS.calculate_effect({message = localize("k_busterb_upgrade"), colour = G.C.BBBLACK, text_colour = G.C.DARK_EDITION} ,left)
+                    end
+                end
             end
         end,
 }

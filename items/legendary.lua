@@ -195,6 +195,7 @@ SMODS.Joker {
     end,
     calculate = function(self, card, context)
         if context.end_of_round and context.game_over and context.main_eval and not card.ability.extra.deathdefiance == false then
+            if BustB.current_mod.config.BustedBuffoons.aura == true then
             G.E_MANAGER:add_event(Event({
                     func = function()
                         G.hand_text_area.blind_chips:juice_up()
@@ -213,7 +214,7 @@ SMODS.Joker {
                        scale = 2,
                        hold = 2,
                        backdrop_colour = G.C.BBBLACK,
-                       colour = G.C.RED,
+                       colour = G.C.BLOODRED,
                        align = 'cm',
                        major = card,
                        offset = {x = 0, y = G.CARD_H}
@@ -223,6 +224,15 @@ SMODS.Joker {
                        return true
                    end
                 }))
+            else
+                SMODS.calculate_effect ({
+                    message = ZagreusSpeech[math.random(#ZagreusSpeech)],
+                    colour = G.C.BBBLACK,
+                    text_colour = G.C.BLOODRED,
+                    card = card
+                })
+
+            end
                 SMODS.calculate_effect ({
                     text = "",
                     saved = ZagreusSpeech[math.random(#ZagreusSpeech)],

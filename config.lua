@@ -5,5 +5,7 @@ return {
 		["eldritch_theme"] = false, 
 		["mythical_theme"] = false, 
 		["techno_theme"] = false, 
+		["jokerbg"] = true,
+		["aura"] = true,
 	},
 }

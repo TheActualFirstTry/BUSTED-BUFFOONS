@@ -843,6 +843,7 @@ SMODS.Joker {
     if context.forcetrigger then
         local c = card
  				local ret = {}
+                if BustB.current_mod.config.BustedBuffoons.aura == true then
                 G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -863,6 +864,7 @@ SMODS.Joker {
 							return true
                         end
 						}))
+                    end
                     ret.score = pseudorandom('busterb_cupcake2', card.ability.extra.maxerchips, card.ability.immutable.minchips)                        
 					ret.mult = pseudorandom('busterb_cupcake2', card.ability.extra.maxerchips, card.ability.immutable.minchips)
                     ret.chips = pseudorandom('busterb_cupcake2', card.ability.extra.maxerchips, card.ability.immutable.minchips)
@@ -892,6 +894,7 @@ SMODS.Joker {
             if G.GAME.blind.boss then
             local c = context.other_card
 				local ret = {}
+                if BustB.current_mod.config.BustedBuffoons.aura == true then
                 G.E_MANAGER:add_event(Event({
 						trigger = 'before',
 						delay = 0.5 + math.random() * 0.4,
@@ -912,6 +915,7 @@ SMODS.Joker {
 							return true
                         end
 						}))
+                    end
                     ret.score = pseudorandom('busterb_cupcake2', card.ability.extra.maxerchips, card.ability.immutable.minchips)                        
 					ret.mult = pseudorandom('busterb_cupcake2', card.ability.extra.maxerchips, card.ability.immutable.minchips)
                     ret.chips = pseudorandom('busterb_cupcake2', card.ability.extra.maxerchips, card.ability.immutable.minchips)
