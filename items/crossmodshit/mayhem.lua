@@ -13,7 +13,7 @@ SMODS.Rarity {
     name = "Emperor",
     },
     badge_colour = HEX('3F3F3F'),
-    text_colour = SMODS.Gradients["busterb_epileptic"],
+    text_colour = G.C.BLOODRED,
     get_weight = function(self, weight, object_type)
         return weight
     end,
@@ -79,18 +79,7 @@ SMODS.Joker{
         end
     end,
     use = function(self, card, area, copier)
-        for k, v in ipairs(G.jokers.cards) do
-            if v.config.center_key ~= "j_busterb_eggmay" then
-                Spectrallib.manipulate(v, { value = card.ability.extra.value, type = "^" })
-            end
-        end
-        for k, v in ipairs(G.consumeables.cards) do
-            Spectrallib.manipulate(v, { value = card.ability.extra.value, type = "^" })
-        end
-        for k, v in ipairs(G.hand.cards) do
-            Spectrallib.manipulate(v, { value = card.ability.extra.value, type = "^" })
-        end
-        for k, v in ipairs(G.deck.cards) do
+        for k, v in ipairs(G.I.CARD) do
             Spectrallib.manipulate(v, { value = card.ability.extra.value, type = "^" })
         end
                         G.E_MANAGER:add_event(Event({

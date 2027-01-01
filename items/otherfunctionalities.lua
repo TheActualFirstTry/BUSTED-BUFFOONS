@@ -26,7 +26,7 @@ for _, v in ipairs(attributes) do
 end
 
 SMODS.Attribute{ key = "m_blind" }
-
+--[[
 function eldritchspawn(deez)
 SMODS.add_card{ 
             set = "Joker", 
@@ -37,7 +37,7 @@ SMODS.add_card{
             force_stickers = true,
             key_append = deez }
 end
-
+--]]
 BustB.clock = 30
 
 G.E_MANAGER.queues.q = {}
@@ -480,105 +480,22 @@ end
 BustB.mythic = false
 
 function mythical_blind_spawn()
-    BustB.mythic = true
-    if G.blind_select then
-        G.blind_select:remove()
-        G.blind_select = nil
-    end
-    if G.blind_prompt_box then
-        G.blind_prompt_box:remove()
-        G.blind_prompt_box = nil
-    end
-    if G.STATE == G.STATES.BLIND_SELECT then
-        G.STATE_COMPLETE = true
-    end
-    if BustB.current_mod.config.BustedBuffoons.aura == true then
-    G.E_MANAGER:add_event(Event({
-        trigger = 'after',
-        delay = 0.2,
-        func = function()
-            ease_colour(G.C.GRANDIOSE, HEX("3f3f3f"))
-            ease_background_colour({ new_colour = G.C.GRANDIOSE, special_colour = HEX("3f3f3f") })
-            G.E_MANAGER:add_event(Event({
-                trigger = 'after',
-                delay = 0.2,
-                func = function()
-                    if not BustB.mblinds or #BustB.mblinds == 0 then
+                    BustB.mythic = true
+                    G.E_MANAGER:add_event(Event({
+                    func = function()
+                        if not BustB.mblinds or #BustB.mblinds == 0 then
                         BustB.mblindstore()
+                        end
+                    local bl = "Small"
+                    for i, v in pairs(G.GAME.round_resets.blind_states) do
+                        if v == "Select" or v == "Current" then bl = i end
                     end
                     local g = pseudorandom_element(BustB.mblinds, pseudoseed("busterb_trial"))
-                    G.E_MANAGER:add_event(Event({
-                        trigger = 'after',
-                        delay = 0.2,
-                        func = function()
-                            G.E_MANAGER:add_event(Event({
-                                trigger = 'after',
-                                delay = 0.2,
-                                func = function()
-                                    play_sound("busterb_bang")
-                                    return true
-                                end
-                            }))
-                            delay(0.4)
-                            G.E_MANAGER:add_event(Event({
-                                trigger = 'after',
-                                delay = 0.2,
-                                func = function()
-                                    play_sound("busterb_orch")
-                                    G.ROOM.jiggle = G.ROOM.jiggle + 100
-
-                                    local rad = 5
-                                    for y = -rad, rad do
-                                        for x = -rad, rad do
-                                            if math.abs(x) + math.abs(y) == rad then
-                                                attention_text({
-                                                    text = " ",
-                                                    scale = 0.25,
-                                                    hold = 1,
-                                                    major = G.ROOM_ATTACH,
-                                                    backdrop_colour = G.C.BBBLACK,
-                                                    colour = G.C.WHITE,
-                                                    align = "cm",
-                                                    offset = { x = x, y = y - 1 }
-                                                })
-                                            end
-                                        end
-                                    end
-
-                                    local rad2 = 10
-                                    for y = -rad2, rad2 do
-                                        for x = -rad2, rad2 do
-                                            if math.abs(x) + math.abs(y) == rad2 then
-                                                attention_text({
-                                                    text = " ",
-                                                    scale = 0.25,
-                                                    hold = 1,
-                                                    major = G.ROOM_ATTACH,
-                                                    backdrop_colour = G.P_BLINDS[g].boss_colour,
-                                                    align = "cm",
-                                                    offset = { x = x, y = y - 1 }
-                                                })
-                                            end
-                                        end
-                                    end
-
-                                    local rad3 = 15
-                                    for y = -rad3, rad3 do
-                                        for x = -rad3, rad3 do
-                                            if math.abs(x) + math.abs(y) == rad3 then
-                                                attention_text({
-                                                    text = " ",
-                                                    scale = 0.25,
-                                                    hold = 1,
-                                                    major = G.ROOM_ATTACH,
-                                                    backdrop_colour = G.C.WHITE,
-                                                    align = "cm",
-                                                    offset = { x = x, y = y - 1 }
-                                                })
-                                            end
-                                        end
-                                    end
-
+                    G.GAME.round_resets.blind_choices[bl] = g
+                            if BustB.current_mod.config.BustedBuffoons.aura == true then
+                            end
+                        if G.blind_select then
+                            if BustB.current_mod.config.BustedBuffoons.aura == true then
                                     attention_text({
                                         text = tostring(G.P_BLINDS[g].name),
                                         scale = 3,
@@ -597,72 +514,74 @@ function mythical_blind_spawn()
                                         align = 'cm',
                                         major = G.ROOM_ATTACH,
                                         offset = { x = 0, y = 0.5 }
-                                    })
-                                    return true
-                                end
-                            }))
-                            delay(0.9)
-                            G.E_MANAGER:add_event(Event({
-                                trigger = 'after',
-                                delay = 0.2,
-                                func = function()
-                                    blind_spawn(g)
-                                    if G.STATE == G.STATES.BLIND_SELECT then
-                                        G.E_MANAGER:add_event(Event({
-                                            trigger = 'after',
-                                            delay = 0.6,
-                                            func = function()
-                                                G.STATE_COMPLETE = false
-                                                return true
-                                            end
-                                        }))
-                                    end
-                                    return true
-                                end
-                            }))
-                            return true
+                                    })                            
+                        play_sound("busterb_weird")
+                        play_sound("slib_forcetrigger", 0.4)
+                        G.ROOM.jiggle = G.ROOM.jiggle + 35
                         end
-                    }))
-                    return true
-                end
-            }))
-            return true
-        end
-    }))
-    else
-        G.E_MANAGER:add_event(Event({
-        func = function()
-            if not BustB.mblinds or #BustB.mblinds == 0 then
-                BustB.mblindstore()
-                end
-                G.E_MANAGER:add_event(Event({
-                func = function()
-                local g = pseudorandom_element(BustB.mblinds, pseudoseed("busterb_trial"))
-            G.E_MANAGER:add_event(Event({
-                            trigger = 'after',
-                            delay = 0.2,
-                            func = function()
-                                    blind_spawn(g)
-                                    if G.STATE == G.STATES.BLIND_SELECT then
-                                        G.E_MANAGER:add_event(Event({
-                                            trigger = 'after',
-                                            delay = 0.6,
-                                            func = function()
-                                                G.STATE_COMPLETE = false
-                                                return true
-                                            end
-                                        }))
+                         G.blind_select:remove()
+                        G.blind_prompt_box:remove()
+                        G.STATE_COMPLETE = false
+                            else                    
+                        G.E_MANAGER:add_event(Event({
+                        func = function()
+                        if not BustB.mblinds or #BustB.mblinds == 0 then
+                        BustB.mblindstore()
+                        end
+                        G.E_MANAGER:add_event(Event({
+                        func = function()
+                        G.GAME.mdoubled = true
+                        G.GAME.blind:disable()
+                        G.GAME.blind.loc_debuff_lines = {}
+		                G.FUNCS.HUD_blind_debuff(G.HUD_blind:get_UIE_by_ID('HUD_blind_debuff'))
+                        G.GAME.blind:set_blind(G.P_BLINDS[g])
+                        if G.GAME.blind.name == "Hestia" then
+                            if not G.GAME.blind.disabled then
+                                        if G.GAME.blind.in_blind and G.jokers.config.card_limit > 0 then
+                                        local empty = G.jokers.config.card_limit - #G.jokers.cards
+                                            for i = 1, math.min(25, empty) do
+                                            local c = SMODS.add_card{attributes = {"food"}, area = G.jokers, force_stickers = true, stickers = { "eternal" } }
+                                            Spectrallib.add_bonus_effect(c, BustB.poll_hestia("busterb_hestia") )
+                                        end
                                     end
-                                    return true
                                 end
-                            }))
-                    return true
-                end,
-            }))
-            return true
-        end,
-    }))
-end
+                            end
+                        if BustB.current_mod.config.BustedBuffoons.aura == true then
+                                    ease_colour(G.C.BBBLACK, G.P_BLINDS[g].boss_colour)
+                                    ease_background_colour({ new_colour = G.P_BLINDS[g].boss_colour, special_colour = HEX("3f3f3f") })
+                                    attention_text({
+                                        text = tostring(G.P_BLINDS[g].name),
+                                        scale = 3,
+                                        hold = 1.5,
+                                        backdrop_colour = G.C.CLEAR,
+                                        colour = G.P_BLINDS[g].boss_colour,
+                                        align = 'cm',
+                                        major = G.ROOM_ATTACH,
+                                        offset = { x = 0, y = -2 }
+                                    })
+                                    attention_text({
+                                        text = localize("k_busterb_mythical_blind_select2"),
+                                        scale = 2,
+                                        hold = 1.5,
+                                        backdrop_colour = G.C.CLEAR,
+                                        align = 'cm',
+                                        major = G.ROOM_ATTACH,
+                                        offset = { x = 0, y = 0.5 }
+                                    })                            
+                        play_sound("busterb_weird")
+                        play_sound("slib_forcetrigger", 0.4)
+                        G.ROOM.jiggle = G.ROOM.jiggle + 35
+                        end
+                        return true
+                        end,
+                        }))
+                        return true
+                        end,
+                        }))
+                        end
+                return true
+                end
+                }))
 end
 
 
@@ -714,7 +633,23 @@ function BustB.JUICE_CARD_EVENT(card, delay)
 end
 
 
-BustB.as_rate = 0.015
+BustB.as_rate = 0.02
+
+local ebl = function()
+            G.hand_text_area.blind_chips:juice_up()
+            G.GAME.blind.chips = (G.GAME.blind.chips) ^ (G.GAME.sdb_mult)
+            attention_text({
+            text = "^"..tostring(G.GAME.sdb_mult) .." ".. localize("k_busterb_bls"),
+            scale = 1,
+            hold = 1,
+            backdrop_colour = Spectrallib.eblindsize,
+            colour = G.C.WHITE,
+            align = 'cm',
+            major = G.ROOM_ATTACH,
+            offset = {x = 0, y = -2}
+            })
+            play_sound("slib_eblindsize")
+end
 
 function BustB.flip_joker(card)
             Spectrallib.flip_then({card}, function()
@@ -724,12 +659,24 @@ function BustB.flip_joker(card)
             end)
         end
 
+function Spectrallib.get_bg_colour()
+    if G.GAME.dark_trial == true then
+    return G.C.BBBLACK
+    end
+    return G.C.BLIND['Small']
+end    
+
+        
 SMODS.current_mod.calculate = function(self, context)
-    local has_asriel = next(SMODS.find_card("j_busterb_asriel"))
+    local trialuse = context.using_consumeable and context.consumeable.config.center.key == "c_busterb_trial" and not (G.GAME.blind and G.GAME.blind.in_blind)
+    if trialuse then
+        G.GAME.dark_trial = true
+end    
+    local asriel_count = #SMODS.find_card("j_busterb_asriel")
     for _, v in ipairs(G.P_CENTER_POOLS.Consumeables) do
         if v.hidden and v.soul_rate then
             v._og_soul_rate = v._og_soul_rate or v.soul_rate
-            v.soul_rate = has_asriel and BustB.as_rate or v._og_soul_rate
+            v.soul_rate = asriel_count > 0 and (BustB.as_rate * asriel_count) or v._og_soul_rate
         end
     end
     if context.fix_probability and Card.is(context.trigger_obj, Card) then
@@ -740,8 +687,17 @@ SMODS.current_mod.calculate = function(self, context)
     return {numerator = 0}
         end
     end
-    if G.GAME.blind and G.GAME.blind.in_blind and G.GAME.blind.config.blind.mblind == true then
-        if G.GAME.blind.disabled and G.GAME.mdoubled ~= true then
+    if G.GAME.blind and G.GAME.blind.in_blind then
+        G.GAME.dark_trial = false
+        local fanuse = context.using_consumeable and context.consumeable.config.center.key == "c_busterb_Fantasy" 
+        if fanuse then
+            ebl()
+        end
+        if to_big(G.GAME.sdb_buffer) > to_big(0) and not fanuse then
+            G.GAME.sdb_buffer = 0
+            ebl()
+       end
+        if G.GAME.blind.config.blind.mblind == true and G.GAME.blind.disabled and G.GAME.mdoubled ~= true then
             if BustB.current_mod.config.BustedBuffoons.aura == true then
             G.GAME.mdoubled = true
             G.ROOM.jiggle = G.ROOM.jiggle + 35
@@ -951,6 +907,9 @@ end
 
 function SMODS.current_mod.reset_game_globals(run_start)
     if run_start then
+        G.GAME.dark_trial = nil
+        G.GAME.fan_used = 0
+        G.GAME.sdb_mult = 1.5
         G.GAME.machina_rate = 0
         G.GAME.busterb_hatestart = false
     end
@@ -1519,3 +1478,93 @@ function Game:main_menu(ctx)
     return ret
 end
 --]]
+
+-- thanks aij
+
+function BustB.owned_vouchers()
+	if G.GAME and G.GAME.used_vouchers then
+		local used = 0
+		for k, _ in pairs(G.GAME.used_vouchers) do
+			used = used + 1
+		end
+		if used > 0 then
+			return used
+		end
+    end
+end
+function BustB.forcecon(val, type, leg, rar, skip, soul, key, seed, bool)
+        BustB.rpool = {}
+    for _, v in ipairs(G.P_CENTER_POOLS.Consumeables) do
+        if v.hidden and not (v.set == "jen_omegaconsumable" or v.set == "jen_ability") then
+            if not (bool == true and v.key == "c_busterb_admin") then
+                BustB.rpool[#BustB.rpool + 1] = v.key
+            end
+        end
+    end
+            G.E_MANAGER:add_event(Event{
+                trigger = "after",
+                func = function()
+                    local area
+                    if G.STATE == G.STATES.HAND_PLAYED then
+                        if not G.redeemed_vouchers_during_hand then
+                            G.redeemed_vouchers_during_hand =
+                                CardArea(G.play.T.x, G.play.T.y, G.play.T.w, G.play.T.h, { type = "play", card_limit = 5 })
+                        end
+                        area = G.redeemed_vouchers_during_hand
+                    else
+                        area = G.play
+                    end
+                    for i = 1, (math.max(1,val)) do
+                        local reseed = type(seed) == "string" and pseudoseed(seed) or seed
+                        local r = pseudorandom_element(BustB.rpool, reseed)
+                        local card = create_card(type, G.play, leg, rar, skip, soul, "hidden" and r or key, seed or "busterb_forcecon")
+                        if card.config.center.key == "j_joker" then
+                            card:set_ability(G.P_CENTERS.c_aura)
+                        end
+                        card:add_to_deck()
+                        area:emplace(card)
+
+                        local top_dynatext = nil
+                        
+                        G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.4, func = function()
+                                top_dynatext = DynaText({string = localize{type = 'name_text', set = card.config.center.set, key = card.config.center.key}, colours = {G.C.WHITE}, rotate = 1,shadow = true, bump = true,float=true, scale = 0.9, pop_in = 0.6/G.SPEEDFACTOR, pop_in_rate = 1.5*G.SPEEDFACTOR})
+                                card:juice_up(0.3, 0.5)
+                                play_sound('card1')
+                                play_sound('coin1')
+                                card.children.top_disp = UIBox{
+                                    definition =    {n=G.UIT.ROOT, config = {align = 'tm', r = 0.15, colour = G.C.CLEAR, padding = 0.15}, nodes={
+                                                        {n=G.UIT.O, config={object = top_dynatext}}
+                                                    }},
+                                    config = {align="tm", offset = {x=0,y=0},parent = card}
+                                }
+        
+                            return true end }))
+                        --G.GAME.current_round.voucher = nil
+
+
+                        delay(0.6)
+                        G.E_MANAGER:add_event(Event({trigger = 'after', delay = 2.6, func = function()
+                            top_dynatext:pop_out(4)
+                            return true end }))
+                        G.E_MANAGER:add_event(Event({trigger = 'after', delay = 0.5, func = function()
+                            card.children.top_disp:remove()
+                            card.children.top_disp = nil
+                        return true end }))
+
+                        Spectrallib.forcetrigger({
+                            card = card, 
+                            silent = true
+                        })
+                        G.E_MANAGER:add_event(Event{
+                            trigger = "after",
+                            func = function()
+                                card:start_dissolve()
+                                return true
+                            end
+                        })
+                    end
+                    return true
+                end
+            })
+            return nil, true
+        end

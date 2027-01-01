@@ -11,7 +11,8 @@ SMODS.Rarity {
     key = "Eldritch",
 --    loc_txt = {name = "Eldritch"},
     default_weight = 0,
-    badge_colour = SMODS.Gradients["busterb_SecretG"],
+    badge_colour = G.C.BBBLACK,
+    text_colour = SMODS.Gradients["busterb_epileptic"],
     pools = { ["Joker"] = true },
     get_weight = function(self, weight, object_type)
         return weight

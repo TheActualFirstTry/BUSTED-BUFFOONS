@@ -68,6 +68,12 @@ SMODS.Sticker {
     pos = { x = 4, y = 5 },
     rate = 0,
     config = { card_area = 0, card_limit = 1 },
+loc_vars = function(self, info_queue, card)
+    if card.area then
+        local compatible = card.config and card.config.center and card.config.center.demicolon_compat
+        return { vars = {localize('k_' .. (compatible and 'compatible' or 'incompatible'))} }
+    end
+end,
     calculate = function(self, card, context)
         if context.joker_main or (context.main_scoring and context.cardarea == G.play) and Spectrallib.card_is_forcetriggerable(card) then
             Spectrallib.forcetrigger { card = card }

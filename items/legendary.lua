@@ -530,6 +530,7 @@ SMODS.Joker {
     unlocked = true,
     atlas = "bb_legendary",
     blueprint_compat = true,
+    demicolon_compat = true,
     pools = { ["bustjokers"] = true },
     rarity = 4,
     cost = 20,
@@ -543,11 +544,15 @@ SMODS.Joker {
     add_to_deck = function(self, card, from_debuff)
 end,
     calculate = function(self, card, context)
+        if context.forcetrigger then
+            local c = SMODS.add_card({set = "Booster", area = G.consumeables})
+                SMODS.calculate_effect({message = localize("k_busterb_added")}, c)
+        end
         if context.using_consumeable and context.consumeable.ability.set == 'Bootleg' then
             card.ability.immutable.rolls = card.ability.immutable.rolls + 1
             if card.ability.immutable.rolls == card.ability.immutable.roll_max then
                 local c = SMODS.add_card({set = "Booster", area = G.consumeables})
-                SMODS.calculate_effect({message = "Added"}, c)
+                SMODS.calculate_effect({message = localize("k_busterb_added")}, c)
                 card.ability.immutable.rolls = 0
                 return { message = localize("k_reset"), colour = G.C.RED }
             else

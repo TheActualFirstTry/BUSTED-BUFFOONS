@@ -11,10 +11,7 @@ Install [Amulet](https://github.com/frostice482/amulet) and [Spectrallib](https:
 
 [CardSleeves](https://github.com/larswijn/CardSleeves)
 
-## WARNING: 
-This mod contains flashing lights and visual effects that may trigger seizures in people with photosensitive epilepsy or other light sensitivities. You can toggle them off in the mod settings.
-Some Rarities use Custom Music, if you are streaming, you may be advised to toggle them off in the mod settings.
-Viewer discretion is advised.
+## WARNING: This mod contains flashing lights and visual effects that may trigger seizures in people with photosensitive epilepsy or other light sensitivities. Viewer discretion is advised.
 
 # BUSTED BUFFOONS
 ## What is Busted Buffoons?
@@ -65,3 +62,5 @@ There is also the mod formerly known as POLTERWORX, now being referred to as BOO
 # Links
 Support server for Busted Buffoons.
 [Busted Buffoons Bunker](https://discord.gg/P7DY5x9MNS)
+
+Some Rarities use Custom Music, if you are streaming, you may be advised to turn off the game music using the settings.

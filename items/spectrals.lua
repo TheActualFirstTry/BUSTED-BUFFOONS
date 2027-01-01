@@ -24,6 +24,7 @@ loc_vars = function(self, info_queue, card)
 		return { vars = { colours = {HEX('b00b69')} } }
 	end,
     use = function(self, card, area, copier)
+        G.jokers:change_size(-1)
         G.E_MANAGER:add_event(Event({
             trigger = 'after',
             delay = 0.4,
@@ -37,15 +38,19 @@ loc_vars = function(self, info_queue, card)
         delay(0.6)
     end,
     can_use = function(self, card)
-        return G.jokers and #G.jokers.cards < G.jokers.config.card_limit
+        return true
     end,
     draw = function(self, card, layer)
         if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
             card.children.center:draw_shader('booster', nil, card.ARGS.send_to_shader)
         end
-    end
-}
+    end,
+    	force_use = function(self, card, area)
+		self:use(card, area)
+	end,
 
+}
+--[[
 SMODS.DrawStep {
    key = 'busterb_Dream',
    order = 50,
@@ -60,45 +65,68 @@ SMODS.DrawStep {
    end,
    conditions = { vortex = false, facing = 'front' },
 }
+--]]
 SMODS.Consumable {
     key = 'Fantasy',
     set = 'Spectral',
     atlas = "non",
     pos = { x = 2, y = 8 },
     soul_pos = { x = 4, y = 8, new = { x = 3, y = 8} },
+    config = { immutable = { mult = 2 } },
     hidden = true,
     soul_rate = 0.00001,
     cost = 250,
     can_repeat_soul = true,
     soul_set = 'Spectral',
 loc_vars = function(self, info_queue, card)
-		return { vars = { colours = {SMODS.Gradients["busterb_grand"]} } }
+		return { vars = { number_format(G.GAME.sdb_mult), colours = {SMODS.Gradients["busterb_grand"]} } }
 	end,
     use = function(self, card, area, copier)
         if not next(SMODS.find_card('j_busterb_saitama')) then
-        local deletable_jokers = {}
-		for k, v in pairs(G.jokers.cards) do
-			if not SMODS.is_eternal(v) then
-				deletable_jokers[#deletable_jokers + 1] = v
-			end
-		end
-        G.E_MANAGER:add_event(Event({
-			trigger = "before",
-			delay = 0.75,
-			func = function()
-				for k, v in pairs(deletable_jokers) do
-					v:start_dissolve(nil, _first_dissolve)
-					_first_dissolve = true
-				end
-				return true
-			end,
-		}))
+            G.GAME.fan_used = G.GAME.fan_used + 1
+            if G.GAME.fan_used > 1 then
+                G.GAME.sdb_mult = lenient_bignum(G.GAME.sdb_mult) * lenient_bignum(self.config.immutable.mult)
+            end
+            local pool = { "bl_final_bell" }
+            for k,v in pairs(G.P_BLINDS) do 
+                if v.boss and v.boss.showdown then
+                    pool[#pool+1] = k
+                end
+            end
+            local sdb = pseudorandom_element(pool, "busterb_showdown")
+                local bl = "Small"
+                    for i, v in pairs(G.GAME.round_resets.blind_states) do
+                        if v == "Select" or v == "Current" then bl = i end
+                    end
+--                    G.GAME.round_resets.blind_choices[bl] = "bl_final_bell"
+                    G.GAME.round_resets.blind_choices[bl] = sdb
+                    if G.blind_select then        
+                        G.GAME.sdb_buffer = G.GAME.sdb_buffer + 1
+                        G.blind_select:remove()
+                        G.blind_prompt_box:remove()
+                        G.STATE_COMPLETE = false
+                    else
+                        BustB.savedchips = G.GAME.blind.chips
+                        G.hand_text_area.blind_chips:juice_up()
+                        G.GAME.blind.chips = (G.GAME.blind.chips) ^ (G.GAME.sdb_mult)
+                        G.GAME.blind:disable()
+                        G.GAME.blind.loc_debuff_lines = {}
+		                G.FUNCS.HUD_blind_debuff(G.HUD_blind:get_UIE_by_ID('HUD_blind_debuff'))
+                        G.GAME.blind:set_blind(G.P_BLINDS[sdb])
+--                        G.GAME.blind:set_blind(G.P_BLINDS["bl_final_bell"])
+                    end
         G.E_MANAGER:add_event(Event({
             trigger = 'after',
             delay = 0.4,
             func = function()
 				play_sound("timpani")
-				local card = create_card("Joker", G.jokers, nil, "busterb_Grandiose", nil, nil, nil, "busterb_Fantasy")
+				local card = SMODS.create_card({
+                    set = "Joker",
+                    area = G.jokers,
+                    rarity = "busterb_Grandiose",
+                    key_append = "busterb_Fantasy",
+                    allow_duplicates = true
+                })
 				card:add_to_deck()
 				G.jokers:emplace(card)
 				card:juice_up(0.3, 0.5)
@@ -111,23 +139,113 @@ loc_vars = function(self, info_queue, card)
             trigger = 'after',
             delay = 0.4,
             func = function()
-                play_sound('timpani')
-                SMODS.add_card({ set = 'Joker', rarity = "busterb_Grandiose" })
-                card:juice_up(0.3, 0.5)
+				play_sound("timpani")
+				local card = SMODS.create_card({
+                    set = "Joker",
+                    area = G.jokers,
+                    rarity = "busterb_Grandiose",
+                    key_append = "busterb_Fantasy",
+                    allow_duplicates = true
+                })
+				card:add_to_deck()
+				G.jokers:emplace(card)
+				card:juice_up(0.3, 0.5)
                 return true
             end
         }))
         delay(0.6)
     end
 end,
-can_use = function(self, card)
-        return G.jokers
+    can_use = function(self, card)
+        if not G.GAME.round_resets then return false end
+        if next(SMODS.find_mod("entr")) then if Entropy.is_ee_or_buildup() then return false end end
+        if G.STATE ~= G.STATES.BLIND_SELECT and G.STATE ~= G.STATES.SELECTING_HAND then return false end
+        for i, v in pairs(G.GAME.round_resets.blind_states or {}) do
+            if v == "Select" or (not SMODS.Mods.NotJustYet or (not SMODS.Mods.NotJustYet.can_load and v == "Current")) then return true end
+        end
+        return false
     end,
     draw = function(self, card, layer)
         if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
             card.children.center:draw_shader('booster', nil, card.ARGS.send_to_shader)
         end
+    end,
+    force_use = function(self, card, area)
+		        if not next(SMODS.find_card('j_busterb_saitama')) then
+            G.GAME.fan_used = G.GAME.fan_used + 1
+            if G.GAME.fan_used > 1 then
+                G.GAME.sdb_mult = lenient_bignum(G.GAME.sdb_mult) * lenient_bignum(self.config.immutable.mult)
+            end
+            local pool = { "bl_final_bell" }
+            for k,v in pairs(G.P_BLINDS) do 
+                if v.boss and v.boss.showdown then
+                    pool[#pool+1] = k
+                end
+            end
+            local sdb = pseudorandom_element(pool, "busterb_showdown")
+                local bl = "Small"
+                    for i, v in pairs(G.GAME.round_resets.blind_states) do
+                        if v == "Select" or v == "Current" then bl = i end
+                    end
+--                    G.GAME.round_resets.blind_choices[bl] = "bl_final_bell"
+                    G.GAME.round_resets.blind_choices[bl] = sdb
+                    if G.blind_select then        
+                        G.GAME.sdb_buffer = G.GAME.sdb_buffer + 1
+                        G.blind_select:remove()
+                        G.blind_prompt_box:remove()
+                        G.STATE_COMPLETE = false
+                    else
+                        BustB.savedchips = G.GAME.blind.chips
+                        G.hand_text_area.blind_chips:juice_up()
+                        G.GAME.blind.chips = (G.GAME.blind.chips) ^ (G.GAME.sdb_mult)
+                        G.GAME.blind:disable()
+                        G.GAME.blind.loc_debuff_lines = {}
+		                G.FUNCS.HUD_blind_debuff(G.HUD_blind:get_UIE_by_ID('HUD_blind_debuff'))
+                        G.GAME.blind:set_blind(G.P_BLINDS[sdb])
+--                        G.GAME.blind:set_blind(G.P_BLINDS["bl_final_bell"])
+                    end
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.4,
+            func = function()
+				play_sound("timpani")
+				local card = SMODS.create_card({
+                    set = "Joker",
+                    area = G.jokers,
+                    rarity = "busterb_Grandiose",
+                    key_append = "busterb_Fantasy",
+                    allow_duplicates = true
+                })
+				card:add_to_deck()
+				G.jokers:emplace(card)
+				card:juice_up(0.3, 0.5)
+				return true
+            end
+        }))
+        delay(0.6)
+    else
+        G.E_MANAGER:add_event(Event({
+            trigger = 'after',
+            delay = 0.4,
+            func = function()
+				play_sound("timpani")
+				local card = SMODS.create_card({
+                    set = "Joker",
+                    area = G.jokers,
+                    rarity = "busterb_Grandiose",
+                    key_append = "busterb_Fantasy",
+                    allow_duplicates = true
+                })
+				card:add_to_deck()
+				G.jokers:emplace(card)
+				card:juice_up(0.3, 0.5)
+                return true
+            end
+        }))
+        delay(0.6)
     end
+	end,
+
 }
 
 SMODS.Consumable {
@@ -164,7 +282,11 @@ loc_vars = function(self, info_queue, card)
         if (layer == 'card' or layer == 'both') and card.sprite_facing == 'front' then
             card.children.center:draw_shader('booster', nil, card.ARGS.send_to_shader)
         end
-    end
+    end,
+    	force_use = function(self, card, area)
+		self:use(card, area)
+	end,
+
 }
 
 SMODS.Consumable {
@@ -545,8 +667,7 @@ SMODS.Consumable {
     end,
     demicolon_compat = true,
 	force_use = function(self, card, area)
-        if not G.GAME.blind.boss then
-        G.E_MANAGER:add_event(Event({
+    G.E_MANAGER:add_event(Event({
         trigger = "after",
         delay = 0.2,
         blocking = true,
@@ -555,6 +676,5 @@ SMODS.Consumable {
             return true
         end
     }))
-    end
 	end,
 }

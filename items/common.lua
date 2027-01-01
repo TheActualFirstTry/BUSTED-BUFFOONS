@@ -400,6 +400,7 @@ SMODS.Joker {
     key = "roz",
     atlas = "joker_c",
     blueprint_compat = false,
+    demicolon_compat = true,
     pools = { ["bustjokers"] = true, ["all_bb_joker"] = true },
     rarity = 1,
     cost = 2,

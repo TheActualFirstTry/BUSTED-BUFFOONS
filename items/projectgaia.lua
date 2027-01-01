@@ -167,10 +167,11 @@ local GaiaYap = {
   "Yo Hawaii",
   "Yo Thomas",
   "Yo Theia",
-  "Yo Not Mario",
+  "Yo Kori",
   "Yo Vessel",
   "Yo Hedera",
-  "Yo Jade",
+  "Yo SMG",
+  "Yo Crimbo",
   gaiatable1
 }
 

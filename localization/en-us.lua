@@ -98,6 +98,7 @@ return {
 			["k_busterb_kori_s"] = "Solar",
 			["k_busterb_added"] = "Added!",
 			["k_busterb_aiko_button"] = "Play My Mod",
+			["k_busterb_bls"] = "Blind Size",
 		},
 		["labels"] = {
 			["k_busterb_aiko_button"] = "Play My Mod",
@@ -314,6 +315,9 @@ return {
 			["sbe_busterb_hand_level"] = {
 				["text"] = {"Level up {C:attention}played hand{} by {C:attention}#1#"},
 			},
+			["sbe_busterb_all_values"] = {
+				["text"] = {"{X:dark_edition,C:white}X#1#{} values to", "{E:busterb_evil,C:busterb_epileptic}ALL CARDS{} {C:attention}present"},
+			},
 			["sbe_busterb_create_copy"] = {
 				["text"] = {"Create a {C:dark_edition}Negative{}",
 				"Copy of this card",
@@ -465,7 +469,10 @@ return {
 			["undiscovered_infinity"] = {
 				["name"] = "???",
 				["text"] = {
-					"Just find it idk",
+					"Purchase or use",
+					"this card in an",
+					"unseeded run to",
+					"learn what it does",
 				},
 			},
 			["p_busterb_pizzabox1"] = {
@@ -575,7 +582,10 @@ return {
 			["undiscovered_pizza"] = {
 				["name"] = "???",
 				["text"] = {
-					"Just find it idk",
+					"Purchase or use",
+					"this card in an",
+					"unseeded run to",
+					"learn what it does",
 				},
 			},
 			["price_tower"] = {
@@ -596,7 +606,10 @@ return {
 			["undiscovered_bootleg"] = {
 				["name"] = "???",
 				["text"] = {
-					"Just find it idk",
+					"Purchase or use",
+					"this card in an",
+					"unseeded run to",
+					"learn what it does",
 				},
 			},
 			["desc_busterb_mythical_blind"] = {
@@ -642,7 +655,8 @@ return {
 			["busterb_electronic"] =  {
 				['name'] = "Electronic",
                 ['text'] = {
-					"{C:purple}Forcetrigger{} this card"
+					"{C:purple}Forcetrigger{} this card",
+					"{C:inactive}(#1#)"
                 },
 			},
 		},
@@ -795,12 +809,12 @@ return {
 			["j_busterb_dreamena"] = {
 				["name"] = "{C:white,E:1}DREAM{} {C:hearts,E:1}ENA{}",
 				["text"] = {
-					"Random free Voucher in the shop",
-					"Gain {X:gold,C:white}X$#1#{} payout",
-					"{C:dark_edition}+#2#{} Joker Slots",
-					"and Consumable Slots",
-					"when a Voucher is redeemed",
-					"{C:inactive}(Currently: {}{C:money}$#3#{C:inactive}.){}",
+					"{C:money}Free{} Voucher {C:attention}each shop",
+					"Gain {X:money,C:white}X$#1#{} more Payout",
+					"{C:dark_edition}+#2#{} Joker Slots and",
+					"Consumable Slots for",
+					"{C:attention}every{} Voucher {C:attention}redeemed",
+					"{C:inactive}(Currently: {}{C:money}$#4#{C:inactive}.){}",
 				},
 			},
 			["j_busterb_igor"] = {
@@ -1380,11 +1394,11 @@ return {
 			["j_busterb_vessel"] = {
 				["name"] = {
 					"{s:2,E:busterb_vess}Unstable Vessel{}",
-					"{E:busterb_vessgrr}¤§¶Œßƒ{}      ",
+					"{E:busterb_vessgrr}¤{E:busterb_vessgrr}§{E:busterb_vessgrr}¶{E:busterb_vessgrr}Œ{E:busterb_vessgrr}ß{E:busterb_vessgrr}ƒ{}      ",
 				},
 				["text"] = {
 					"{C:busterb_grand,B:busterb_bbblack}Upgrade{} the {C:chips}Chips{} and {C:mult}Mult{} Operator",
-					"{C:busterb_bloodred,B:busterb_bbblack}^^#1#{C:blind} Blind Size{} each round",
+					"{C:slib_eblindsize,B:busterb_bbblack}^^#1#{C:blind} Blind Size{} each round",
 				}
 			},
 			["j_busterb_hedera"] = {
@@ -1451,7 +1465,7 @@ return {
 			["j_busterb_saitama"] = {
 				["name"] = "Saitama",
 				["text"] = {
-					"Prevents {C:spectral}Fantasy{}","from {C:red}destroying Jokers{},",
+					"Prevents {C:spectral}Fantasy{}'s debuff",
 					"Also prevents Jokers","from being {C:red}debuffed{}",
 				},
 			},
@@ -1530,7 +1544,8 @@ return {
 					{"Free {C:spectral}Mega Spectral Pack{}",
 					"in the shop",
 					"{C:busterb_gfreddy}Hidden Consumables{}",
-					"show up more often"},
+					"show up more often",
+					"{C:inactive}(Stacks additively)"},
 					{"Gain {B:slib_emult,C:white}^#2#{} Mult when a",
 					"{C:busterb_gfreddy}Hidden Consumable{} is used"},
 					{"When skipping a",
@@ -2161,19 +2176,27 @@ return {
 					"{C:busterb_technopotentgradient}Your wish is my command."
 				},
 			},
-
+			["undiscovered_machina"] = {
+				["name"] = "???",
+				["text"] = {
+					"Purchase or use",
+					"this card in an",
+					"unseeded run to",
+					"learn what it does",
+				},
+			},
 		},
 		["Spectral"] = {
 			["c_busterb_trial"] = {
 				["name"] = "Trial",
 				["text"] = {
-					"Turns the current",
-					"{C:attention}Boss Blind{} into a",
-					"random {C:busterb_gfreddy}Mythical{} Blind",
+					"Turns the {C:attention}current",
+					"Blind into a random",
+					"{C:busterb_gfreddy}Mythical{} Blind",
 				},
 			},
 			["c_busterb_eden"] = {
-				["name"] = "#2#",
+				["name"] = "Eden",
 				["text"] = {
 					"Add a {C:attention}Galaxy Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2181,7 +2204,7 @@ return {
 				},
 			},
 			["c_busterb_supernova"] = {
-				["name"] = "#2#",
+				["name"] = "Supernova",
 				["text"] = {
 					"Add a {C:attention}Sun Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2189,7 +2212,7 @@ return {
 				},
 			},
 			["c_busterb_gemini"] = {
-				["name"] = "#2#",
+				["name"] = "Gemini",
 				["text"] = {
 					"Add a {C:attention}Lime Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2197,7 +2220,7 @@ return {
 				},
 			},
 			["c_busterb_hearth"] = {
-				["name"] = "#2#",
+				["name"] = "Hearth",
 				["text"] = {
 					"Add a {C:attention}Pizza Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2205,7 +2228,7 @@ return {
 				},
 			},
 			["c_busterb_continuum"] = {
-				["name"] = "#2#",
+				["name"] = "Continuum",
 				["text"] = {
 					"Add a {C:attention}Burgundy Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2213,7 +2236,7 @@ return {
 				},
 			},
 			["c_busterb_spiral"] = {
-				["name"] = "#2#",
+				["name"] = "Spiral",
 				["text"] = {
 					"Add a {C:attention}Periwinkle Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2221,7 +2244,7 @@ return {
 				},
 			},
 			["c_busterb_chrysalis"] = {
-				["name"] = "#2#",
+				["name"] = "Chrysalis",
 				["text"] = {
 					"Add a {C:attention}Butterfly Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2229,7 +2252,7 @@ return {
 				},
 			},
 			["c_busterb_exaltation"] = {
-				["name"] = "#2#",
+				["name"] = "Exaltation",
 				["text"] = {
 					"Add a {C:attention}Gateway Seal{}",
                     "to {C:attention}#1#{} selected",
@@ -2240,7 +2263,9 @@ return {
 				["name"] = "Fantasy",
 				["text"] = {
 					"Creates a","{C:busterb_grand,E:2}Grandiose{} Joker",
-					"{C:inactive}Destroys all other Jokers",
+					"Changes the {C:attention}current{} Blind",
+					"into a {C:attention}Showdown Blind",
+					"with {B:slib_eblindsize,C:white}^#1#{} Blind Size",
 				},
 			},
 			["c_busterb_mugen"] = {
@@ -2255,7 +2280,7 @@ return {
 				["text"] = {
 					"Creates a",
 					"{V:1,E:2}Fantastic{} Joker",
-					"{C:inactive}(Must have room){}",
+					"{C:red}-1{} Joker Slot",
 				},
 			},
 			["c_busterb_slumber"] = {
@@ -2509,7 +2534,7 @@ return {
 			["c_busterb_manny"] = {
 				["name"] = "Manny",
 				["text"] = {
-					"Increase {C:attention}Interest{} by {C:money}X2.5",
+					"Increase {C:attention}Interest{} by {C:money}X#1#",
                     "sets money to {C:money}$0",
 					"{C:inactive}(Not interest cap)"
 				}

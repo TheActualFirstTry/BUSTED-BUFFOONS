@@ -1165,7 +1165,7 @@ SMODS.Joker {
     config = {
         extra = {
             joker_slots = 2,
-            money_multiplier = 2,
+            money_multiplier = 1,
             triggered = false,
             dollars = 4,
         },
@@ -1173,9 +1173,10 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
         return {
             vars = {
-                number_format(card.ability.extra.money_multiplier),
+                number_format(math.min(1e100,card.ability.extra.money_multiplier)),
                 math.min(100, card.ability.extra.joker_slots),
-				number_format(card.ability.extra.dollars)
+				number_format(card.ability.extra.dollars),
+				number_format(to_big(card.ability.extra.dollars * (math.max(#G.vouchers.cards+1,1)*math.min(1e100,card.ability.extra.money_multiplier)))),
             }
         }
     end,
@@ -1202,6 +1203,8 @@ SMODS.Joker {
         if (context.buying_card and context.card.ability.set == "Voucher") or context.forcetrigger then
             G.jokers:change_size(math.min(100, card.ability.extra.joker_slots))
             G.consumeables:change_size(math.min(100, card.ability.extra.joker_slots))
+            card.ability.extra.triggered = false
+--[[
             SMODS.scale_card(card, {
                 ref_table = card.ability.extra,
                 ref_value = "dollars",
@@ -1209,11 +1212,11 @@ SMODS.Joker {
                 operation = "X",
                 scaling_message = { message = "$"..card.ability.extra.dollars, sound = "busterb_cashregister", colour = G.C.GOLD }
             })
-            card.ability.extra.triggered = false
+--]]
         end
     end,
        calc_dollar_bonus = function(self, card)
-		return lenient_bignum(card.ability.extra.dollars)
+		return lenient_bignum(to_big(card.ability.extra.dollars * (math.max(#G.vouchers.cards+1,1)*math.min(1e100,card.ability.extra.money_multiplier))))
     end
 }
 -- Maxwell

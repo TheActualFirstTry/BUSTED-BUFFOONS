@@ -439,7 +439,53 @@ end
         loc_vars = g_loc_vars,
         attributes = { "value_manip" }
     }
-
+        Spectrallib.BonusEffect {
+        key = "all_values",
+        calculate = function(self, card, eff_table, context)
+            if (context.before or (context.main_scoring and context.cardarea == G.play)) or context.forcetrigger then
+            if BustB.current_mod.config.BustedBuffoons.aura == true and to_big(eff_table.config.extra) > to_big(2) then
+                          G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_bang")
+                           return true
+                       end
+                    }))
+                    delay(0.4)
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.2,
+                           func = function()
+                            play_sound("busterb_orch")
+                            G.ROOM.jiggle = G.ROOM.jiggle + 100
+                            attention_text({
+                text = "X".. tostring(number_format(eff_table.config.extra)),
+                scale = 2, 
+                hold = 2,
+                major = G.ROOM_ATTACH,
+                backdrop_colour = G.C.DARK_EDITION,
+                colour = G.C.WHITE,
+                align = 'cm',
+                offset = { x = 0, y = 0}
+              })
+                           return true
+                       end
+                    }))
+			card:juice_up(1, 0.2)
+            else
+                SMODS.calculate_effect({ message = "X".. number_format(eff_table.config.extra), colour = G.C.DARK_EDITION}, card)
+            end
+            for k,v in ipairs(G.I.CARD) do
+                if v ~= card then
+					Spectrallib.manipulate(v, { value = lenient_bignum(eff_table.config.extra) })
+                end
+            end
+        end
+        end,
+        loc_vars = g_loc_vars,
+        attributes = { "value_manip" }
+    }
         Spectrallib.BonusEffect {
         key = "forcetrigger",
         calculate = function(self, card, eff_table, context)
@@ -910,6 +956,7 @@ BustB.busted_effects = {
 --    {key = "busterb_x_selfmanip", min = 12, max = 150, factor = 0.1},
 --    {key = "busterb_e_selfmanip", min = 105, max = 1250, factor = 0.01},
 --    {key = "sbe_busterb_hyperasc", arrow = { min = 4, max = 10 }, num = { min = 4, max = 10 }},
+    {key = "sbe_busterb_all_values", min = 10, max = 110, factor = 0.1},
     {key = "sbe_busterb_edollars", min = 11, max = 100, factor = 0.1},
     {key = "sbe_busterb_op_1"},
     {key = "sbe_busterb_m_power"},
