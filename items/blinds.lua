@@ -241,7 +241,7 @@ SMODS.Blind {
                         if not SMODS.has_enhancement(v, 'm_busterb_bloodmarked') then
                             sable[#sable+1] = v                        
                         end
-                SMODS.destroy_cards(v)
+                SMODS.destroy_cards(sable)
             end
             SMODS.add_card{key="c_busterb_marksman"}
         end

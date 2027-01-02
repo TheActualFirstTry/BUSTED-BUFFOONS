@@ -24,7 +24,9 @@ loc_vars = function(self, info_queue, card)
 		return { vars = { colours = {HEX('b00b69')} } }
 	end,
     use = function(self, card, area, copier)
+    if not next(SMODS.find_card('j_busterb_saitama')) then
         G.jokers:change_size(-1)
+    end
         G.E_MANAGER:add_event(Event({
             trigger = 'after',
             delay = 0.4,
@@ -78,6 +80,7 @@ SMODS.Consumable {
     cost = 250,
     can_repeat_soul = true,
     soul_set = 'Spectral',
+    select_card = 'consumeables',
 loc_vars = function(self, info_queue, card)
 		return { vars = { number_format(G.GAME.sdb_mult), colours = {SMODS.Gradients["busterb_grand"]} } }
 	end,
@@ -640,6 +643,7 @@ SMODS.Consumable {
     hidden = true,
     soul_rate = 0.00001,
     cost = 100000,
+    select_card = 'consumeables',
     can_repeat_soul = true,
     soul_set = 'Spectral',
     loc_vars = function(self, info_queue, card)

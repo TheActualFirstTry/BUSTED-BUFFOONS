@@ -20,7 +20,8 @@ SMODS.Joker {
         }
     },
     loc_vars = function(self, info_queue, card)
-        info_queue[#info_queue+1] = {key = "c_busterb_Fantasy", set = "Spectral"}
+        info_queue[#info_queue+1] = {key = "c_busterb_dream", set = "Spectral"}
+        info_queue[#info_queue+1] = G.P_CENTERS.c_busterb_Fantasy
         return { vars = { } }
     end,
 
@@ -430,13 +431,14 @@ SMODS.Joker{
 			juice_card_until(card, eval, true)
 			card.gone = false
 			G.GAME.blind.chips = G.GAME.blind.chips ^ card.ability.immutable.boss_size
-			G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
+            play_sound("slib_eblindsize")
+            G.GAME.blind.chip_text = number_format(G.GAME.blind.chips)
 			G.HUD_blind:recalculate()
 			G.E_MANAGER:add_event(Event({
 				func = function()
 					G.E_MANAGER:add_event(Event({
 						func = function()
-							play_sound("busterb_pizzafacelaugh")
+							play_sound("busterb_pizzafacelaugh",1,1)
 							delay(0.4)
 							return true
 						end,

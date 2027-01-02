@@ -102,7 +102,7 @@ return {
 		},
 		["labels"] = {
 			["k_busterb_aiko_button"] = "Play My Mod",
-			["k_busterb_eldritch"] = "Eldritch",
+			["k_busterb_eldritch"] = "{E:busterb_evil}Eldritch",
 			["busterb_atomic"] = "Atomic",
 			["busterb_nuclear"] = "Nuclear",
 			["busterb_virus"] = "Infected",
@@ -426,7 +426,7 @@ return {
 				["text"] = {"{B:busterb_bbblack,C:slib_emult}#3##1##4##2#{} Mult"},
 			},
 			["sbe_busterb_hyperasc"] = {
-				["text"] = {"{B:busterb_bbblack,C:busterb_gfreddy}#3##1##4##2#{} Ascension Power"},
+				["text"] = {"{B:busterb_bbblack,C:slib_exp_asc}#3##1##4##2#{} Ascension Power"},
 			},
 			["sbe_busterb_hypermoney"] = {
 				["text"] = {"{B:busterb_bbblack,C:busterb_gfreddy}$#3##1##4##2#"},
@@ -1123,7 +1123,7 @@ return {
 			["j_busterb_pizzaface"] = {
 				["name"] = "Pizzaface",
 				["text"] = {
-					"{X:red,C:white}^#1#{} {C:attention}Boss Blind{} size",
+					"{X:slib_eblindsize,C:white}^#1#{} {C:attention}Boss Blind{} size",
 					"When {C:attention}Boss Blind{} is beaten",
 					"Create a {C:dark_edition}Negative {C:spectral}Fantasy{}",
 					"card and {C:red}self-destruct",
@@ -1437,7 +1437,7 @@ return {
 				["name"] = "{E:busterb_the,s:1.25}YELLOW DIAMOND{}",
 				["text"] = {
 					"All unscoring cards become {C:attention}Electric",
-					"And give {X:busterb_bbblack,C:busterb_gfreddy}^#1#{} Ascension Power",
+					"And give {X:slib_exp_asc,C:white}^#1#{} Ascension Power",
 					"{C:attention}Electric cards{} always score and",
 					"gain {C:gold}+#1# and {C:white,X:gold}X#2#{} Ascension Power"
 				},
@@ -1465,7 +1465,8 @@ return {
 			["j_busterb_saitama"] = {
 				["name"] = "Saitama",
 				["text"] = {
-					"Prevents {C:spectral}Fantasy{}'s debuff",
+					"Prevents the {C:red}negative effects{}",
+					"of {C:busterb_fantastic}Dream{} and {C:busterb_grand,E:1}Fantasy{}",
 					"Also prevents Jokers","from being {C:red}debuffed{}",
 				},
 			},

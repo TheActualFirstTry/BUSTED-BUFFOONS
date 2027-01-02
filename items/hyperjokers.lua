@@ -958,6 +958,9 @@ SMODS.Joker {
     },
     attributes = { "bustb_d", "all_bb", "bustj", "emult", "scaling" },
     config = {
+        extra = {
+            scale = 3,
+        },
         immutable = {
             scale = 3
         }
@@ -966,18 +969,18 @@ SMODS.Joker {
     loc_vars = function(self, info_queue, card)
         return {
             vars = { 
-                number_format(card.ability.immutable.scale),
-                number_format(card.ability.immutable.scale*1),
-                number_format(card.ability.immutable.scale*2),
-                number_format(card.ability.immutable.scale*3),
-                number_format(card.ability.immutable.scale*4),
+                number_format(card.ability.extra.scale),
+                number_format(card.ability.extra.scale*1),
+                number_format(card.ability.extra.scale*2),
+                number_format(card.ability.extra.scale*3),
+                number_format(card.ability.extra.scale*4),
             }
         }
     end,
     
     calculate = function(self, card, context)
     if context.scaling_card and context.scalar > 0 then
-            context.scalar_table[context.scalar_value] = context.scalar * card.ability.immutable.scale
+            context.scalar_table[context.scalar_value] = context.scalar * card.ability.extra.scale
             local new_scalar = context.scalar_table[context.scalar_value]
 				return {
             override_scalar = new_scalar,
@@ -1176,7 +1179,7 @@ SMODS.Joker {
                 number_format(math.min(1e100,card.ability.extra.money_multiplier)),
                 math.min(100, card.ability.extra.joker_slots),
 				number_format(card.ability.extra.dollars),
-				number_format(to_big(card.ability.extra.dollars * (math.max(#G.vouchers.cards+1,1)*math.min(1e100,card.ability.extra.money_multiplier)))),
+				number_format(to_big(card.ability.extra.dollars * (math.max(G.vouchers and #G.vouchers.cards+1 or 1,1)*math.min(1e100,card.ability.extra.money_multiplier)))),
             }
         }
     end,
